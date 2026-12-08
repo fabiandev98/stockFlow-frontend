@@ -14,6 +14,7 @@ import {
 import type { Product } from "~/types/product";
 import type { Sale, SalePayload } from "~/types/sale";
 import { formatPeso } from "~/utils/currency-format";
+import { formatQuantity } from "~/utils/quantity-format";
 
 interface SaleFormItem {
   key: number;
@@ -125,7 +126,7 @@ function availableToSell(item: SaleFormItem): number {
 }
 
 function availableLabel(item: SaleFormItem): string {
-  return `${availableToSell(item).toFixed(2)} u`;
+  return formatQuantity(availableToSell(item), "u");
 }
 
 function selectedQuantity(item: SaleFormItem): number {
@@ -137,7 +138,7 @@ function selectedQuantity(item: SaleFormItem): number {
 }
 
 function selectedQuantityLabel(item: SaleFormItem): string {
-  return `${selectedQuantity(item).toFixed(2)} u`;
+  return formatQuantity(selectedQuantity(item), "u");
 }
 
 function quantityExceedsAvailable(item: SaleFormItem): boolean {
@@ -232,216 +233,87 @@ async function onSubmit() {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-5" @submit="onSubmit">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <UFormField name="sale_date">
-        <template #label>
-          <SharedFormFieldLabel
-            :label="$t('sales.sale_date')"
-            :hint="$t('sales.hints.sale_date')"
-            required
-          />
-        </template>
+  <UForm :schema="schema" :state="state" class="space-y-6" @submit="onSubmit">
+    <div class="grid gap-4 lg:grid-cols-12">
+      <UFormField name="sale_date" class="lg:col-span-3">
+        <template #label><SharedFormFieldLabel :label="$t('sales.sale_date')" :hint="$t('sales.hints.sale_date')" required /></template>
         <UInput v-model="state.sale_date" type="date" class="w-full" />
       </UFormField>
 
-      <UFormField name="covers">
-        <template #label>
-          <SharedFormFieldLabel
-            :label="$t('sales.covers')"
-            :hint="$t('sales.hints.covers')"
-          />
-        </template>
-        <UInput
-          v-model.number="state.covers"
-          type="number"
-          min="1"
-          step="1"
-          class="w-full"
-        />
+      <UFormField name="covers" class="lg:col-span-2">
+        <template #label><SharedFormFieldLabel :label="$t('sales.covers')" :hint="$t('sales.hints.covers')" /></template>
+        <UInput v-model.number="state.covers" type="number" min="1" step="1" class="w-full" />
       </UFormField>
 
-      <UFormField :label="$t('sales.notes')" name="notes">
-        <UTextarea v-model="state.notes" class="w-full" />
+      <UFormField :label="$t('sales.notes')" name="notes" class="lg:col-span-7">
+        <UTextarea v-model="state.notes" :rows="2" class="w-full" />
       </UFormField>
     </div>
 
-    <div class="space-y-3">
+    <section class="space-y-3">
       <div class="flex items-center justify-between gap-3">
-        <h2 class="text-base font-medium">
-          {{ $t("sales.items") }}
-        </h2>
-        <UButton
-          type="button"
-          icon="i-lucide-plus"
-          variant="soft"
-          @click="addItem"
-        >
-          {{ $t("sales.add_item") }}
-        </UButton>
+        <h2 class="text-lg font-semibold text-highlighted">{{ $t("sales.items") }}</h2>
+        <UButton type="button" icon="i-lucide-plus" variant="soft" @click="addItem">{{ $t("sales.add_item") }}</UButton>
       </div>
 
-      <div
-        v-for="(item, index) in state.items"
-        :key="item.key"
-        class="relative grid grid-cols-1 lg:grid-cols-12 gap-3 items-end border border-neutral-200 rounded p-4 pr-14"
-      >
-        <UButton
-          type="button"
-          icon="i-lucide-trash"
-          color="error"
-          variant="ghost"
-          class="absolute right-3 top-3"
-          :disabled="state.items.length === 1"
-          @click="removeItem(index)"
-        />
+      <div class="overflow-x-auto rounded border border-default">
+        <div class="min-w-[58rem]">
+          <div class="grid grid-cols-[minmax(16rem,1fr)_8rem_8rem_10rem_9rem_2.5rem] gap-4 border-b border-default bg-muted/40 px-4 py-3 text-sm font-medium text-highlighted">
+            <span>{{ $t("sales.product") }}</span>
+            <span>{{ $t("sales.quantity") }}</span>
+            <span>{{ $t("sales.unit_price") }}</span>
+            <span>{{ $t("products.available_to_sell") }}</span>
+            <span class="text-right">{{ $t("sales.item_total") }}</span>
+            <span />
+          </div>
 
-        <UFormField
-          :name="`items.${index}.product_id`"
-          class="lg:col-span-5"
-        >
-          <template #label>
-            <SharedFormFieldLabel
-              :label="$t('sales.product')"
-              :hint="$t('sales.hints.product')"
-              required
-            />
-          </template>
-          <USelect
-            v-model="item.product_id"
-            :items="availableProductItems(item)"
-            value-key="id"
-            label-key="name"
-            class="w-full"
-          />
+          <div v-for="(item, index) in state.items" :key="item.key" class="grid grid-cols-[minmax(16rem,1fr)_8rem_8rem_10rem_9rem_2.5rem] gap-4 border-b border-default px-4 py-3 last:border-b-0">
+            <UFormField :name="`items.${index}.product_id`">
+              <USelect v-model="item.product_id" :items="availableProductItems(item)" value-key="id" label-key="name" class="w-full" :aria-label="$t('sales.product')" />
+            </UFormField>
+
+            <UFormField :name="`items.${index}.quantity`">
+              <UInput v-model.number="item.quantity" type="number" min="1" step="1" class="w-full" :aria-label="$t('sales.quantity')" :color="quantityExceedsAvailable(item) ? 'error' : 'neutral'" />
+            </UFormField>
+
+            <span class="self-center text-sm font-medium">{{ formatPeso(selectedProduct(item)?.sale_price) }}</span>
+            <div class="self-center">
+              <UBadge :color="quantityExceedsAvailable(item) ? 'error' : 'success'" variant="subtle">{{ availableLabel(item) }}</UBadge>
+            </div>
+            <span class="self-center text-right font-semibold text-highlighted">{{ itemTotal(item) }}</span>
+            <UButton type="button" icon="i-lucide-trash" color="error" variant="ghost" :aria-label="$t('common.delete')" :disabled="state.items.length === 1" @click="removeItem(index)" />
+
+            <p v-if="quantityExceedsAvailable(item)" class="col-span-6 text-sm text-error">
+              {{ $t("sales.quantity_exceeds_available_with_quantity", { available: availableLabel(item), selected: selectedQuantityLabel(item) }) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <UFormField name="discount_amount">
+          <template #label><SharedFormFieldLabel :label="$t('sales.discount_amount')" :hint="$t('sales.hints.discount_amount')" /></template>
+          <UInput v-model.number="state.discount_amount" type="number" min="0" step="0.01" class="w-full" :color="discountExceedsSubtotal ? 'error' : 'neutral'" />
+          <p v-if="discountExceedsSubtotal" class="mt-1 text-xs text-error">{{ $t("sales.discount_exceeds_subtotal") }}</p>
         </UFormField>
 
-        <UFormField
-          :name="`items.${index}.quantity`"
-          class="lg:col-span-2"
-        >
-          <template #label>
-            <SharedFormFieldLabel
-              :label="$t('sales.quantity')"
-              :hint="$t('sales.hints.quantity')"
-              required
-            />
-          </template>
-          <UInput
-            v-model.number="item.quantity"
-            type="number"
-            min="1"
-            step="1"
-            class="w-full"
-            :color="quantityExceedsAvailable(item) ? 'error' : 'neutral'"
-          />
+        <UFormField name="tax_rate">
+          <template #label><SharedFormFieldLabel :label="$t('sales.tax_rate')" :hint="$t('sales.hints.tax_rate')" /></template>
+          <UInput v-model.number="state.tax_rate" type="number" min="0" max="100" step="0.01" class="w-full" />
         </UFormField>
-
-        <div class="lg:col-span-2">
-          <p class="text-xs text-neutral-500">
-            {{ $t("sales.unit_price") }}
-          </p>
-          <p class="font-medium">
-            {{ formatPeso(selectedProduct(item)?.sale_price) }}
-          </p>
-        </div>
-
-        <div class="lg:col-span-3">
-          <p class="text-xs text-neutral-500">
-            {{ $t("products.available_to_sell") }}
-          </p>
-          <p
-            class="font-medium"
-            :class="quantityExceedsAvailable(item) ? 'text-error' : ''"
-          >
-            {{ availableLabel(item) }}
-          </p>
-          <p v-if="quantityExceedsAvailable(item)" class="mt-1 text-xs text-error">
-            {{
-              $t("sales.quantity_exceeds_available_with_quantity", {
-                available: availableLabel(item),
-                selected: selectedQuantityLabel(item),
-              })
-            }}
-          </p>
-        </div>
-
-        <div class="lg:col-span-12 flex items-center justify-end gap-3 border-t border-neutral-200 pt-3 mt-1">
-          <p class="text-xs text-neutral-500">
-            {{ $t("sales.item_total") }}
-          </p>
-          <p class="text-lg font-semibold text-highlighted">
-            {{ itemTotal(item) }}
-          </p>
-        </div>
       </div>
+
+      <UCard>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-sm"><span class="text-muted">{{ $t("sales.subtotal_amount") }}</span><span>{{ formatPeso(subtotalAmount) }}</span></div>
+          <div class="flex items-center justify-between text-sm"><span class="text-muted">{{ $t("sales.discount_amount") }}</span><span>-{{ formatPeso(state.discount_amount) }}</span></div>
+          <div class="flex items-center justify-between text-sm"><span class="text-muted">{{ $t("sales.tax_amount") }}</span><span>{{ formatPeso(taxAmount) }}</span></div>
+          <div class="flex items-center justify-between border-t border-default pt-3"><span class="font-semibold">{{ $t("sales.total_amount") }}</span><span class="text-xl font-semibold text-highlighted">{{ formatPeso(totalAmount) }}</span></div>
+          <UButton type="submit" block :loading="isSubmitting" :disabled="hasInsufficientStock || discountExceedsSubtotal" color="primary">{{ $t("sales.register_sale") }}</UButton>
+        </div>
+      </UCard>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
-      <UFormField name="discount_amount">
-        <template #label>
-          <SharedFormFieldLabel
-            :label="$t('sales.discount_amount')"
-            :hint="$t('sales.hints.discount_amount')"
-          />
-        </template>
-        <UInput
-          v-model.number="state.discount_amount"
-          type="number"
-          min="0"
-          step="0.01"
-          class="w-full"
-          :color="discountExceedsSubtotal ? 'error' : 'neutral'"
-        />
-        <p v-if="discountExceedsSubtotal" class="mt-1 text-xs text-error">
-          {{ $t("sales.discount_exceeds_subtotal") }}
-        </p>
-      </UFormField>
-
-      <UFormField name="tax_rate">
-        <template #label>
-          <SharedFormFieldLabel
-            :label="$t('sales.tax_rate')"
-            :hint="$t('sales.hints.tax_rate')"
-          />
-        </template>
-        <UInput
-          v-model.number="state.tax_rate"
-          type="number"
-          min="0"
-          max="100"
-          step="0.01"
-          class="w-full"
-        />
-      </UFormField>
-
-      <div class="md:col-span-2 space-y-2 rounded border border-neutral-200 p-4">
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-neutral-500">{{ $t("sales.subtotal_amount") }}</span>
-          <span>{{ formatPeso(subtotalAmount) }}</span>
-        </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-neutral-500">{{ $t("sales.discount_amount") }}</span>
-          <span>-{{ formatPeso(state.discount_amount) }}</span>
-        </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-neutral-500">{{ $t("sales.tax_amount") }}</span>
-          <span>{{ formatPeso(taxAmount) }}</span>
-        </div>
-        <div class="flex items-center justify-between border-t pt-2">
-          <span class="font-medium">{{ $t("sales.total_amount") }}</span>
-          <span class="text-lg font-semibold">{{ formatPeso(totalAmount) }}</span>
-        </div>
-      </div>
-    </div>
-
-    <UButton
-      type="submit"
-      :loading="isSubmitting"
-      :disabled="hasInsufficientStock || discountExceedsSubtotal"
-      color="primary"
-    >
-      {{ $t("common.submit") }}
-    </UButton>
   </UForm>
 </template>
