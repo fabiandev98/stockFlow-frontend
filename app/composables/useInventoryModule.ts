@@ -34,6 +34,17 @@ export function useInventoryModule() {
     return await inventoryRepo.alerts(expirationWindowDays);
   }
 
+  async function fetchExpiredStockBatches(params: {
+    page?: number;
+    perPage?: number;
+    filters?: Record<string, string | number | boolean>;
+  }): Promise<LaravelPaginationWrapper<InventoryStockBatch>> {
+    const queryString = buildQueryString(params);
+    const perPage = params.perPage ? `per_page=${params.perPage}` : "";
+
+    return await inventoryRepo.expiredBatches([queryString, perPage].filter(Boolean).join("&"));
+  }
+
   async function fetchStockBatches(params: {
     page?: number;
     perPage?: number;
@@ -108,6 +119,7 @@ export function useInventoryModule() {
   return {
     fetchInventoryMaterials,
     fetchInventoryAlerts,
+    fetchExpiredStockBatches,
     fetchStockBatches,
     fetchStockMovements,
     fetchProductBatches,

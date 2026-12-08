@@ -13,9 +13,22 @@ export interface InventoryMaterial extends Material {
 
 export type InventoryStockBatch = StockBatch;
 
+export interface InventoryAlertsSummary {
+  low_stock_materials_count: number;
+  expired_batches_count: number;
+  expired_material_batches_count: number;
+  expired_material_quantity: number;
+  expired_material_value: number;
+  expired_product_batches_count: number;
+  expired_product_quantity: number;
+  expired_product_value: number;
+  committed_value: number;
+  most_affected_supplier: string | null;
+}
+
 export interface InventoryAlerts {
+  summary: InventoryAlertsSummary;
   low_stock_materials: InventoryMaterial[];
-  expired_batches: InventoryStockBatch[];
   expired_product_batches: ProductBatch[];
   expiring_batches: InventoryStockBatch[];
   expiring_product_batches: ProductBatch[];

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { definePageMeta, useAsyncData, useI18n, useInventoryModule, useLocalePath, useState } from "#imports";
 import { PERMISSION } from "~/constants/permissions";
 import type { InventoryMaterial, InventoryStockBatch } from "~/types/inventory";
@@ -11,14 +11,35 @@ definePageMeta({ middleware: ["auth-guard"], permissions: [PERMISSION.INVENTORY_
 
 const lp = useLocalePath();
 const { t } = useI18n();
-const { fetchInventoryAlerts } = useInventoryModule();
+const { fetchExpiredStockBatches, fetchInventoryAlerts } = useInventoryModule();
 const filter = ref("");
 const expiryAge = ref<"all" | "recent" | "older">("all");
+const expiredBatchesPage = ref(1);
+const expiredBatchesPerPage = 10;
 const alertReferenceDay = useState("inventory-alerts-reference-day", () => {
   const now = new Date();
   return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 });
 const { data } = await useAsyncData("inventory-alerts", () => fetchInventoryAlerts());
+const expiredBatchFilters = computed<Record<string, string>>(() => {
+  const filters: Record<string, string> = {};
+  const query = filter.value.trim();
+
+  if (query) filters.global = query;
+  if (expiryAge.value !== "all") filters.expiry_age = expiryAge.value;
+
+  return filters;
+});
+const expiredBatchParams = computed(() => ({
+  page: expiredBatchesPage.value,
+  perPage: expiredBatchesPerPage,
+  filters: expiredBatchFilters.value,
+}));
+const { data: expiredBatchPage, pending: expiredBatchesPending } = await useAsyncData(
+  "inventory-expired-batches",
+  () => fetchExpiredStockBatches(expiredBatchParams.value),
+  { watch: [expiredBatchParams] },
+);
 
 function quantity(value: string | number | null | undefined, unit?: string): string {
   return `${Number(value ?? 0).toFixed(2)}${unit ? ` ${unit}` : ""}`;
@@ -35,28 +56,9 @@ function daysExpired(batch: Pick<InventoryStockBatch, "expiration_date">): numbe
 }
 function stockLabel(material: InventoryMaterial): string { return quantity(material.available_stock, material.unit); }
 
-const expiredBatches = computed(() => (data.value?.expired_batches ?? [])
-  .filter((batch) => {
-    const query = filter.value.trim().toLowerCase();
-    const matchesText = !query || `${batchMaterial(batch)} ${supplier(batch)}`.toLowerCase().includes(query);
-    const age = daysExpired(batch);
-    const matchesAge = expiryAge.value === "all" || (expiryAge.value === "recent" ? age <= 30 : age > 30);
-    return matchesText && matchesAge;
-  })
-  .sort((a, b) => batchValue(b) - batchValue(a) || daysExpired(b) - daysExpired(a)));
-const totalExpiredValue = computed(() =>
-  (data.value?.expired_batches ?? []).reduce((total, batch) => total + batchValue(batch), 0)
-  + (data.value?.expired_product_batches ?? []).reduce((total, batch) => total + productBatchValue(batch), 0)
-);
-const totalExpiredQuantity = computed(() =>
-  (data.value?.expired_batches ?? []).reduce((total, batch) => total + Number(batch.available_quantity), 0)
-  + (data.value?.expired_product_batches ?? []).reduce((total, batch) => total + Number(batch.available_quantity), 0)
-);
-const topSupplier = computed(() => {
-  const totals = new Map<string, number>();
-  for (const batch of data.value?.expired_batches ?? []) totals.set(supplier(batch), (totals.get(supplier(batch)) ?? 0) + batchValue(batch));
-  return [...totals.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "-";
-});
+const expiredBatches = computed(() => expiredBatchPage.value?.data ?? []);
+
+watch([filter, expiryAge], () => { expiredBatchesPage.value = 1; });
 const expiredProductBatches = computed(() => [...(data.value?.expired_product_batches ?? [])]
   .sort((a, b) => productBatchValue(b) - productBatchValue(a) || daysExpired(a) - daysExpired(b)));
 </script>
@@ -69,15 +71,15 @@ const expiredProductBatches = computed(() => [...(data.value?.expired_product_ba
     </div>
 
     <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      <DashboardMetricCard :label="$t('inventory.low_stock')" :value="String(data?.low_stock_materials.length ?? 0)" icon="i-lucide-package-search" />
-      <DashboardMetricCard :label="$t('inventory.expired_with_stock')" :value="String((data?.expired_batches.length ?? 0) + (data?.expired_product_batches.length ?? 0))" icon="i-lucide-circle-alert" />
-      <DashboardMetricCard :label="$t('inventory.committed_value')" :value="formatPeso(totalExpiredValue)" icon="i-lucide-badge-dollar-sign" />
-      <DashboardMetricCard :label="$t('inventory.most_affected_supplier')" :value="topSupplier" icon="i-lucide-truck" />
+      <DashboardMetricCard :label="$t('inventory.low_stock')" :value="String(data?.summary.low_stock_materials_count ?? 0)" icon="i-lucide-package-search" />
+      <DashboardMetricCard :label="$t('inventory.expired_with_stock')" :value="String(data?.summary.expired_batches_count ?? 0)" icon="i-lucide-circle-alert" />
+      <DashboardMetricCard :label="$t('inventory.committed_value')" :value="formatPeso(data?.summary.committed_value ?? 0)" icon="i-lucide-badge-dollar-sign" />
+      <DashboardMetricCard :label="$t('inventory.most_affected_supplier')" :value="data?.summary.most_affected_supplier ?? '-'" icon="i-lucide-truck" />
     </section>
 
     <section class="space-y-3">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <div><div class="flex items-center gap-1"><h2 class="text-lg font-semibold text-highlighted">{{ $t("inventory.expired_with_stock") }}</h2><UTooltip :text="$t('inventory.expired_stock_help')"><UButton icon="i-lucide-circle-help" color="neutral" variant="link" square :aria-label="$t('inventory.expired_stock_help')" /></UTooltip></div><p class="text-sm text-muted">{{ $t("inventory.expired_stock_summary", { quantity: quantity(totalExpiredQuantity) }) }}</p></div>
+        <div><div class="flex items-center gap-1"><h2 class="text-lg font-semibold text-highlighted">{{ $t("inventory.expired_with_stock") }}</h2><UTooltip :text="$t('inventory.expired_stock_help')"><UButton icon="i-lucide-circle-help" color="neutral" variant="link" square :aria-label="$t('inventory.expired_stock_help')" /></UTooltip></div><p class="text-sm text-muted">{{ $t("inventory.expired_stock_summary", { quantity: quantity(data?.summary.expired_material_quantity ?? 0) }) }}</p></div>
         <div class="flex flex-col gap-3 sm:flex-row"><UInput v-model="filter" icon="i-lucide-search" :placeholder="$t('inventory.filter_material_or_supplier')" /><USelect v-model="expiryAge" :items="[{ label: $t('inventory.all_expired'), value: 'all' }, { label: $t('inventory.expired_last_30_days'), value: 'recent' }, { label: $t('inventory.expired_over_30_days'), value: 'older' }]" /></div>
       </div>
       <UCard :ui="{ body: 'p-0 sm:p-0' }">
@@ -92,7 +94,10 @@ const expiredProductBatches = computed(() => [...(data.value?.expired_product_ba
           <p class="hidden text-sm text-muted md:block">{{ supplier(batch) }}</p>
           <UTooltip :text="$t('inventory.register_waste')"><UButton :to="lp(`/inventory/movements/create?batch=${batch.id}&type=expired`)" color="error" variant="link" icon="i-lucide-trash-2" size="sm" square class="justify-self-center" :aria-label="$t('inventory.register_waste')" /></UTooltip>
         </div>
-        <p v-if="!expiredBatches.length" class="p-6 text-center text-sm text-muted">{{ $t("inventory.expired_filter_empty") }}</p>
+        <p v-if="!expiredBatchesPending && !expiredBatches.length" class="p-6 text-center text-sm text-muted">{{ $t("inventory.expired_filter_empty") }}</p>
+        <div v-if="(expiredBatchPage?.meta.total ?? 0) > expiredBatchesPerPage" class="flex justify-end border-t border-default px-4 py-3">
+          <UPagination v-model:page="expiredBatchesPage" :items-per-page="expiredBatchesPerPage" :total="expiredBatchPage?.meta.total ?? 0" />
+        </div>
       </UCard>
     </section>
 

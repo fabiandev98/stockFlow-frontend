@@ -34,6 +34,16 @@ export class InventoryRepository extends Repository {
     );
   }
 
+  expiredBatches(queryString?: string) {
+    const endpoint = queryString
+      ? `/inventory/expired-batches?${queryString}`
+      : "/inventory/expired-batches";
+
+    return this.api<LaravelPaginationWrapper<InventoryStockBatch>>(endpoint, {
+      method: "GET",
+    });
+  }
+
   stockBatches(queryString?: string) {
     const endpoint = queryString
       ? `/stock-batches?${queryString}`
