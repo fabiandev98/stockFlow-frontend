@@ -10,10 +10,10 @@ const { processed } = useAuthenticatedMenu();
 <template>
   <main>
     <UMain as="section">
-      <UDashboardGroup>
-        <UDashboardSidebar id="default" collapsible>
-          <template #header>
-            <NavbarMainLogo />
+      <UDashboardGroup unit="px">
+        <UDashboardSidebar id="default" collapsible :default-size="264" :collapsed-size="72">
+          <template #header="{ collapsed }">
+            <NavbarMainLogo :collapsed="collapsed" />
           </template>
           <template #default="{ collapsed }">
             <UNavigationMenu

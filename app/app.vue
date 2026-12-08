@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { useLocaleHead } from "#imports";
+import { useHead, useLocaleHead } from "#imports";
 
 // Info directly taken from: https://i18n.nuxtjs.org/docs/guide/seo#requirements
 const i18nHead = useLocaleHead();
+
+useHead({
+  titleTemplate: (title) => title ? `${title} · AssiStock` : "AssiStock",
+  link: [
+    { rel: "icon", type: "image/svg+xml", href: "/brand/assistock-logo-symbol.svg" },
+    { rel: "preconnect", href: "https://fonts.googleapis.com" },
+    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" },
+    { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" },
+  ],
+});
 </script>
 <template>
   <UApp>

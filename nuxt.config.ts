@@ -49,8 +49,12 @@ export default defineNuxtConfig({
        * These must be defined in your @theme in main.css
        */
       colors: [
-        // "brand", // Custom brand color from main.css
-        // Add more custom colors as needed
+        "brand",
+        "mint",
+        "success",
+        "info",
+        "warning",
+        "error",
       ],
 
       /**

@@ -1,182 +1,106 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/**
- * ==========================================================================
- * lynx UI THEME - Base Theme Configuration
- * ==========================================================================
- * This file serves as a template for Nuxt UI theming
- * Customize these variables to match your brand
- */
-
-/* ==========================================================================
-   1. THEME CONFIGURATION - Design Tokens
-   ========================================================================== */
-
 @theme static {
-   /* --------------------------------------------------------------------------
-     Custom Brand Color Palette
-     Define all shades from 50 to 950 for each custom color
-     -------------------------------------------------------------------------- */
-   --color-brand-50: #f5f7fa;
-   --color-brand-100: #e4e8ee;
-   --color-brand-200: #c9d1d9;
-   --color-brand-300: #a0aec0;
-   --color-brand-400: #4b6b8a;
-   --color-brand-500: #243447;
-   --color-brand-600: #1a2533;
-   --color-brand-700: #141a23;
-   --color-brand-800: #0d1117;
-   --color-brand-900: #090c10;
-   --color-brand-950: #050608;
+  --color-brand-50: #e9f4f6;
+  --color-brand-100: #d3e9ed;
+  --color-brand-200: #a7d3db;
+  --color-brand-300: #77b8c4;
+  --color-brand-400: #479bab;
+  --color-brand-500: #237e8f;
+  --color-brand-600: #14697a;
+  --color-brand-700: #0f4c5c;
+  --color-brand-800: #0d3d4a;
+  --color-brand-900: #102a43;
+  --color-brand-950: #071d26;
 
-   /* --------------------------------------------------------------------------
-     Custom Accent Color (Optional)
-     Uncomment and customize if you need a secondary brand color
-     -------------------------------------------------------------------------- */
-   /* --color-accent-50: #fef2f2;
-  --color-accent-100: #fee2e2;
-  --color-accent-200: #fecaca;
-  --color-accent-300: #fca5a5;
-  --color-accent-400: #f87171;
-  --color-accent-500: #ef4444;
-  --color-accent-600: #dc2626;
-  --color-accent-700: #b91c1c;
-  --color-accent-800: #991b1b;
-  --color-accent-900: #7f1d1d;
-  --color-accent-950: #450a0a; */
+  --color-mint-50: #edfcfa;
+  --color-mint-100: #d5f7f3;
+  --color-mint-200: #aeede7;
+  --color-mint-300: #7cdfd6;
+  --color-mint-400: #55d2c7;
+  --color-mint-500: #2ec4b6;
+  --color-mint-600: #20afa4;
+  --color-mint-700: #168d83;
+  --color-mint-800: #136f69;
+  --color-mint-900: #115b56;
 
-   /* --------------------------------------------------------------------------
-     Custom Fonts
-     Loaded automatically by @nuxt/fonts module
-     -------------------------------------------------------------------------- */
-   --font-sans: ui-sans-serif, system-ui, sans-serif;
-   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+  --color-surface-50: #f7fafc;
+  --color-surface-100: #edf2f7;
+  --color-ink-400: #9fb3c8;
+  --color-ink-500: #829ab1;
+  --color-ink-600: #627d98;
+  --color-ink-700: #486581;
+  --color-ink-800: #334e68;
+  --color-ink-900: #102a43;
+  --color-ink-950: #071320;
 
-   /* --------------------------------------------------------------------------
-     Custom Breakpoints (Optional)
-     Uncomment to add extra large breakpoints
-     -------------------------------------------------------------------------- */
-   /* --breakpoint-3xl: 1920px;
-  --breakpoint-4xl: 2560px; */
+  --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-
-/* ==========================================================================
-   2. CSS VARIABLES - Design System Tokens
-   ========================================================================== */
 
 :root {
-   /* --------------------------------------------------------------------------
-     Base Background Color
-     The main background color of your application
-     -------------------------------------------------------------------------- */
-   --ui-bg: #ffffff;
+  --color-action-primary: #0f4c5c;
+  --color-action-primary-hover: #14697a;
+  --color-action-primary-pressed: #0d3d4a;
+  --color-action-accent: #2ec4b6;
+  --color-text-primary: #102a43;
+  --color-text-secondary: #627d98;
+  --color-text-muted: #829ab1;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-accent: #071d26;
+  --color-focus: #237e8f;
+  --color-success: #136f69;
+  --color-warning: #92400e;
+  --color-danger: #c2413b;
+  --color-info: #2563eb;
 
-   /* --------------------------------------------------------------------------
-     Background Variants
-     Customize different background states
-     -------------------------------------------------------------------------- */
-   --ui-bg-muted: var(--ui-color-neutral-50);
-   --ui-bg-elevated: var(--ui-color-neutral-100);
-   --ui-bg-accented: var(--ui-color-neutral-200);
-   --ui-bg-inverted: var(--ui-color-neutral-900);
-
-   /* --------------------------------------------------------------------------
-     Text Colors
-     Control text color hierarchy
-     -------------------------------------------------------------------------- */
-   --ui-text-dimmed: var(--ui-color-neutral-400);
-   --ui-text-muted: var(--ui-color-neutral-500);
-   --ui-text-toned: var(--ui-color-neutral-600);
-   --ui-text: var(--ui-color-neutral-700);
-   --ui-text-highlighted: var(--ui-color-neutral-900);
-   --ui-text-inverted: white;
-
-   /* --------------------------------------------------------------------------
-     Border Colors
-     Control border appearance
-     -------------------------------------------------------------------------- */
-   --ui-border: var(--ui-color-neutral-200);
-   --ui-border-muted: var(--ui-color-neutral-200);
-   --ui-border-accented: var(--ui-color-neutral-300);
-   --ui-border-inverted: var(--ui-color-neutral-900);
-
-   /* --------------------------------------------------------------------------
-     Semantic Colors
-     These are mapped to your theme colors in app.config.ts
-     Adjust the shade (500, 600, 700, etc.) to your preference
-     -------------------------------------------------------------------------- */
-   --ui-primary: var(--ui-color-primary-500);
-   --ui-secondary: var(--ui-color-secondary-500);
-   --ui-success: var(--ui-color-success-500);
-   --ui-info: var(--ui-color-info-500);
-   --ui-warning: var(--ui-color-warning-500);
-   --ui-error: var(--ui-color-error-500);
-
-   /* --------------------------------------------------------------------------
-     Border Radius
-     Base value for all rounded-* utilities (xs, sm, md, lg, xl, 2xl, 3xl)
-     -------------------------------------------------------------------------- */
-   --ui-radius: 0.5rem;
-   /* 8px - Modern, slightly rounded */
-
-   /* --------------------------------------------------------------------------
-     Container Width
-     Maximum width for Container component
-     -------------------------------------------------------------------------- */
-   --ui-container: 80rem;
-   /* 1280px (container-7xl) */
-
-   /* --------------------------------------------------------------------------
-     Header Height
-     Fixed height for Header component
-     -------------------------------------------------------------------------- */
-   --ui-header-height: --spacing(16);
-   /* 4rem / 64px */
+  --ui-bg: #f7fafc;
+  --ui-bg-muted: #edf2f7;
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: #d9e2ec;
+  --ui-bg-inverted: #071d26;
+  --ui-text-dimmed: #9fb3c8;
+  --ui-text-muted: #829ab1;
+  --ui-text-toned: #627d98;
+  --ui-text: #486581;
+  --ui-text-highlighted: #102a43;
+  --ui-text-inverted: #ffffff;
+  --ui-border: #d9e2ec;
+  --ui-border-muted: #d9e2ec;
+  --ui-border-accented: #bcccdc;
+  --ui-border-inverted: #071d26;
+  --ui-primary: #0f4c5c;
+  --ui-secondary: #237e8f;
+  --ui-success: #136f69;
+  --ui-info: #2563eb;
+  --ui-warning: #92400e;
+  --ui-error: #c2413b;
+  --ui-radius: 0.625rem;
+  --ui-container: 90rem;
+  --ui-header-height: --spacing(16);
 }
 
-/* ==========================================================================
-   3. DARK MODE CONFIGURATION
-   ========================================================================== */
+body {
+  @apply font-sans;
+  background-color: var(--ui-bg);
+  color: var(--ui-text-highlighted);
+  font-variant-numeric: tabular-nums;
+}
 
 .dark {
-   /* --------------------------------------------------------------------------
-     Dark Mode Background
-     -------------------------------------------------------------------------- */
-   --ui-bg: #090c10;
-   --ui-bg-muted: var(--ui-color-neutral-900);
-   --ui-bg-elevated: var(--ui-color-neutral-800);
-   --ui-bg-accented: var(--ui-color-neutral-700);
-   --ui-bg-inverted: white;
-
-   /* --------------------------------------------------------------------------
-     Dark Mode Text Colors
-     -------------------------------------------------------------------------- */
-   --ui-text-dimmed: var(--ui-color-neutral-500);
-   --ui-text-muted: var(--ui-color-neutral-400);
-   --ui-text-toned: var(--ui-color-neutral-300);
-   --ui-text: var(--ui-color-neutral-200);
-   --ui-text-highlighted: white;
-   --ui-text-inverted: var(--ui-color-neutral-900);
-
-   /* --------------------------------------------------------------------------
-     Dark Mode Borders
-     -------------------------------------------------------------------------- */
-   --ui-border: var(--ui-color-neutral-800);
-   --ui-border-muted: var(--ui-color-neutral-800);
-   --ui-border-accented: var(--ui-color-neutral-700);
-   --ui-border-inverted: white;
-
-   /* --------------------------------------------------------------------------
-     Dark Mode Semantic Colors (Optional adjustments)
-     Uncomment to use different shades in dark mode
-     -------------------------------------------------------------------------- */
-   /* --ui-primary: var(--ui-color-primary-400);
-  --ui-secondary: var(--ui-color-secondary-400); */
+  --ui-bg: #071d26;
+  --ui-bg-muted: #0d3d4a;
+  --ui-bg-elevated: #102a43;
+  --ui-bg-accented: #14697a;
+  --ui-bg-inverted: #ffffff;
+  --ui-text-dimmed: #a7d3db;
+  --ui-text-muted: #d3e9ed;
+  --ui-text-toned: #e9f4f6;
+  --ui-text: #ffffff;
+  --ui-text-highlighted: #ffffff;
+  --ui-text-inverted: #071d26;
+  --ui-border: #0d3d4a;
+  --ui-border-muted: #0d3d4a;
+  --ui-border-accented: #14697a;
+  --ui-border-inverted: #ffffff;
 }
-
-/* ==========================================================================
-   4. CUSTOM UTILITY CLASSES (Optional)
-   ========================================================================== */
-
-/* Add any custom utility classes here */
