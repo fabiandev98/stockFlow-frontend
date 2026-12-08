@@ -22,6 +22,7 @@
     "updated_at": "Actualizado el",
     "expires_on": "Vence",
     "filter": "Filtrar",
+    "search": "Buscar",
     "crud": {
       "resource_created": "{resource} creado",
       "resource_created_description": "{resource} se ha creado exitosamente.",
@@ -180,6 +181,48 @@
     ,"query_kpi": "Consultar KPI"
     ,"query_required": "Selecciona un día o un período para consultar los indicadores. Sólo se admiten fechas hasta hoy."
     ,"query_error": "No fue posible cargar el informe"
+    ,"cost_analysis_title": "Análisis de costos"
+    ,"cost_analysis_description": "Consulta los costos reales por origen durante el período seleccionado."
+    ,"category": "Categoría"
+    ,"all_cost_categories": "Todas las categorías"
+    ,"cost_categories_filter": "Origen del costo"
+    ,"selected_cost": "Costo seleccionado"
+    ,"operating_cost": "Costo operativo"
+    ,"cost_breakdown": "Desglose por origen"
+    ,"cost_breakdown_description": "Los importes se calculan con los lotes y movimientos registrados."
+    ,"cost_detail": "Detalle de costos"
+    ,"cost_detail_description": "Cada fila corresponde a un movimiento o documento que compone el costo del período."
+    ,"search_cost_entries": "Buscar por categoría, tipo, ítem o lote"
+    ,"cost_type": "Tipo"
+    ,"cost_item": "Ítem"
+    ,"cost_total": "Costo total"
+    ,"no_cost_entries": "No hay movimientos de costo para los filtros seleccionados."
+    ,"cost_analysis_note_title": "Cómo interpretar estos valores"
+    ,"cost_analysis_note": "Compras y producción representan movimientos de inventario, por lo que no se suman al costo operativo para evitar duplicar el costo de los materiales procesados."
+    ,"cost_categories": {
+      "sales": "Ventas",
+      "production": "Producción",
+      "waste": "Mermas y vencimientos",
+      "adjustments": "Ajustes de salida",
+      "purchases": "Compras"
+    }
+    ,"cost_categories_help": {
+      "sales": "Costo real de los lotes consumidos en ventas.",
+      "production": "Costo transferido de materias primas a materiales procesados.",
+      "waste": "Valor de lotes desperdiciados o vencidos.",
+      "adjustments": "Valor de salidas manuales y ajustes negativos.",
+      "purchases": "Valor de compras que entraron al inventario."
+    }
+    ,"cost_entry_types": {
+      "sale": "Venta",
+      "sale_return": "Devolución",
+      "processing": "Procesamiento",
+      "waste": "Merma",
+      "expired": "Vencimiento",
+      "manual_out": "Salida manual",
+      "adjustment_out": "Ajuste de salida",
+      "purchase": "Compra"
+    }
   },
   "users": {
     "menu_title": "Usuarios",

@@ -1,5 +1,7 @@
 import { DashboardRepository } from "~/repositories/dashboard-repository";
 import type {
+  CostAnalysis,
+  CostAnalysisParams,
   DashboardExecutiveSummary,
   DashboardSummary,
   DashboardSummaryParams,
@@ -14,12 +16,17 @@ export function useDashboardModule() {
     return await dashboardRepo.summary(params);
   }
 
+  async function fetchCostAnalysis(params: CostAnalysisParams): Promise<CostAnalysis> {
+    return await dashboardRepo.costAnalysis(params);
+  }
+
   async function fetchExecutiveSummary(params: DashboardSummaryParams): Promise<DashboardExecutiveSummary> {
     return await dashboardRepo.executiveSummary(params);
   }
 
   return {
     fetchSummary,
+    fetchCostAnalysis,
     fetchExecutiveSummary,
   };
 }

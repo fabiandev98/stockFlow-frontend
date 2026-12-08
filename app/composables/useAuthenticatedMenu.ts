@@ -38,6 +38,12 @@ export default function useAuthenticatedMenu() {
             to: "/dashboard/reports",
             permissions: PERMISSION.INVENTORY_READ,
           },
+          {
+            label: t("reports.cost_analysis_title"),
+            icon: "i-lucide-chart-no-axes-combined",
+            to: "/dashboard/cost-analysis",
+            permissions: PERMISSION.INVENTORY_READ,
+          },
         ],
       },
       {

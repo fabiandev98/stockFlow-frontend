@@ -81,3 +81,64 @@ export interface DashboardSummaryParams {
   end_date?: string;
   expiration_window_days?: number;
 }
+
+export type CostAnalysisCategory = "sales" | "production" | "waste" | "adjustments" | "purchases";
+
+export interface CostAnalysisSummary {
+  selected_total: string;
+  table_total: string;
+  operating_cost: string;
+  net_sales: string;
+  food_cost_percentage: string | null;
+}
+
+export interface CostAnalysisCategoryTotal {
+  key: CostAnalysisCategory;
+  total: string;
+}
+
+export interface CostAnalysisDetail {
+  item_name: string;
+  batch_id: number | null;
+  quantity: string;
+  unit: string;
+  unit_cost: string;
+  total_cost: string;
+}
+
+export interface CostAnalysisEntry {
+  operation_key: string;
+  operation_source: string;
+  operation_id: number;
+  operation_name: string;
+  operation_quantity: string | null;
+  occurred_on: string;
+  category: CostAnalysisCategory;
+  type: string;
+  reference_id: number;
+  total_cost: string;
+  details: CostAnalysisDetail[];
+}
+
+export interface CostAnalysis {
+  period: Pick<DashboardPeriod, "start_date" | "end_date">;
+  selected_categories: CostAnalysisCategory[];
+  summary: CostAnalysisSummary;
+  categories: CostAnalysisCategoryTotal[];
+  entries: CostAnalysisEntry[];
+  entries_meta: {
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+    from: number | null;
+    to: number | null;
+  };
+}
+
+export interface CostAnalysisParams extends Pick<DashboardSummaryParams, "start_date" | "end_date"> {
+  categories?: CostAnalysisCategory[];
+  global?: string;
+  page?: number;
+  per_page?: number;
+}

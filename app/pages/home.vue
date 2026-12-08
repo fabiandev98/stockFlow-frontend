@@ -86,6 +86,12 @@ const analysisLinks = computed(() => [
     to: lp("/dashboard/purchases"),
   },
   {
+    title: t("reports.cost_analysis_title"),
+    description: t("reports.cost_analysis_description"),
+    icon: "i-lucide-calculator",
+    to: lp("/dashboard/cost-analysis"),
+  },
+  {
     title: t("reports.title"),
     description: t("reports.description"),
     icon: "i-lucide-file-chart-column",

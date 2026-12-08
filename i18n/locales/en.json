@@ -22,6 +22,7 @@
     "updated_at": "Updated at",
     "expires_on": "Expires",
     "filter": "Filter",
+    "search": "Search",
     "crud": {
       "resource_created": "{resource} created",
       "resource_created_description": "{resource} has been successfully created.",
@@ -180,6 +181,48 @@
     ,"query_kpi": "Query KPI"
     ,"query_required": "Select a day or a period to query the indicators. Only dates up to today are allowed."
     ,"query_error": "The report could not be loaded"
+    ,"cost_analysis_title": "Cost analysis"
+    ,"cost_analysis_description": "Review actual costs by source for the selected period."
+    ,"category": "Category"
+    ,"all_cost_categories": "All categories"
+    ,"cost_categories_filter": "Cost source"
+    ,"selected_cost": "Selected cost"
+    ,"operating_cost": "Operating cost"
+    ,"cost_breakdown": "Breakdown by source"
+    ,"cost_breakdown_description": "Amounts are calculated from registered lots and movements."
+    ,"cost_detail": "Cost detail"
+    ,"cost_detail_description": "Each row is a movement or document that contributes to the period cost."
+    ,"search_cost_entries": "Search by category, type, item, or batch"
+    ,"cost_type": "Type"
+    ,"cost_item": "Item"
+    ,"cost_total": "Total cost"
+    ,"no_cost_entries": "There are no cost movements for the selected filters."
+    ,"cost_analysis_note_title": "How to interpret these values"
+    ,"cost_analysis_note": "Purchases and production are inventory movements, so they are not included in operating cost to avoid double counting processed materials."
+    ,"cost_categories": {
+      "sales": "Sales",
+      "production": "Production",
+      "waste": "Waste and expiry",
+      "adjustments": "Outbound adjustments",
+      "purchases": "Purchases"
+    }
+    ,"cost_categories_help": {
+      "sales": "Actual cost of lots consumed in sales.",
+      "production": "Cost transferred from raw materials to processed materials.",
+      "waste": "Value of wasted or expired lots.",
+      "adjustments": "Value of manual and negative adjustment outflows.",
+      "purchases": "Value of purchases received into inventory."
+    }
+    ,"cost_entry_types": {
+      "sale": "Sale",
+      "sale_return": "Return",
+      "processing": "Processing",
+      "waste": "Waste",
+      "expired": "Expired",
+      "manual_out": "Manual outflow",
+      "adjustment_out": "Outbound adjustment",
+      "purchase": "Purchase"
+    }
   },
   "users": {
     "menu_title": "Users",
