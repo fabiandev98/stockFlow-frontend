@@ -599,7 +599,7 @@
     "form_help": "Saving creates and activates a new version. Inventory consumption is synchronized with the product.",
     "active_recipe": "Active recipe",
     "create_recipe": "Create recipe",
-    "recipe_yield": "Recipe yield",
+    "recipe_yield": "Units produced",
     "yield_unit": "Yield unit",
     "target_food_cost": "Target food cost (%)",
     "ingredients": "Ingredients",

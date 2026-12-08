@@ -599,7 +599,7 @@
     "form_help": "Al guardar se crea y activa una nueva versión. El consumo de inventario se sincroniza con el producto.",
     "active_recipe": "Receta activa",
     "create_recipe": "Crear receta",
-    "recipe_yield": "Rendimiento de la receta",
+    "recipe_yield": "Unidades que produce",
     "yield_unit": "Unidad del rendimiento",
     "target_food_cost": "Costo de alimentos objetivo (%)",
     "ingredients": "Ingredientes",
