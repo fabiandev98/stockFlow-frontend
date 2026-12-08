@@ -64,7 +64,7 @@ function quantity(
 }
 
 async function handleCancel(): Promise<void> {
-  if (!data.value || isCancelling.value || cancellationReason.value.trim().length < 3) return;
+  if (!data.value || data.value.returns_count || isCancelling.value || cancellationReason.value.trim().length < 3) return;
 
   isCancelling.value = true;
   try {
@@ -100,6 +100,7 @@ async function handleReturn(): Promise<void> {
     await returnSale(data.value.id, { return_date: returnDate.value, reason: returnReason.value.trim(), items });
     await refresh();
     isReturnFormVisible.value = false;
+    isCancellationFormVisible.value = false;
     returnReason.value = "";
     toast.add({ title: t("sales.return_success"), color: "success" });
   } catch (error: unknown) {
@@ -125,7 +126,7 @@ async function handleReturn(): Promise<void> {
           {{ $t("sales.return_sale") }}
         </UButton>
         <UButton
-          v-if="data.status === 'completed' && userCan(PERMISSION.SALES_CANCEL)"
+          v-if="data.status === 'completed' && !data.returns_count && userCan(PERMISSION.SALES_CANCEL)"
           icon="i-lucide-ban"
           color="error"
           variant="soft"
@@ -138,6 +139,14 @@ async function handleReturn(): Promise<void> {
         </UButton>
       </div>
     </div>
+
+    <UAlert
+      v-if="data.status === 'completed' && data.returns_count && userCan(PERMISSION.SALES_CANCEL)"
+      color="info"
+      variant="subtle"
+      icon="i-lucide-info"
+      :description="$t('sales.cannot_cancel_returned_sale')"
+    />
 
     <div
       v-if="data.status === 'cancelled'"

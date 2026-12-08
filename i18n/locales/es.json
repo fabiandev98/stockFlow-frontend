@@ -477,6 +477,7 @@
     "cancelled_success": "La venta fue anulada y se restauró su inventario.",
     "cancellation_reason": "Motivo de anulación",
     "cancellation_hint": "Esta acción restaura los lotes originales del inventario y no se puede deshacer.",
+    "cannot_cancel_returned_sale": "Esta venta tiene devoluciones y no se puede anular porque eso duplicaría el inventario restituido.",
     "confirm_cancellation": "Confirmar anulación",
     "no_sales": "No se encontraron ventas.",
     "hints": {

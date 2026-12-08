@@ -476,6 +476,7 @@
     "cancelled_at": "Cancelled on {date}",
     "cancelled_success": "The sale was cancelled and its inventory was restored.",
     "cancellation_reason": "Cancellation reason",
+    "cannot_cancel_returned_sale": "This sale has returns and cannot be cancelled because that would restore the returned stock twice.",
     "cancellation_hint": "This action restores the original inventory lots and cannot be undone.",
     "confirm_cancellation": "Confirm cancellation",
     "no_sales": "No sales found.",

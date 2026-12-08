@@ -58,6 +58,7 @@ export interface Sale {
   cancellation_reason: string | null;
   notes: string | null;
   items_count?: number;
+  returns_count?: number;
   items?: SaleItem[];
   created_at: string;
   updated_at: string;
