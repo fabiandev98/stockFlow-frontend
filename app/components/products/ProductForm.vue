@@ -144,27 +144,14 @@ const productKindHelp = computed<string>(() =>
     : t("products.simple_help")
 );
 
-function selectedMaterial(
-  composition: ProductFormComposition
-): Material | undefined {
-  return materialItems.value.find(
-    (material) => material.id === composition.material_id
-  );
-}
-
-function compositionMaterialItems(index: number) {
-  return materialItems.value.map((material) => ({
-    ...material,
-    disabled: state.compositions.some((composition, compositionIndex) => compositionIndex !== index && composition.material_id === material.id),
-  }));
-}
-
-function handleMaterialChange(composition: ProductFormComposition): void {
-  const material = selectedMaterial(composition);
+function handleMaterialChange({ index, materialId }: { index: number; materialId: number | null }): void {
+  const material = materialItems.value.find((item) => item.id === materialId);
   if (material) {
-    composition.unit = material.unit;
+    state.compositions[index].unit = material.unit;
   }
 }
+
+function updateCompositions(compositions: ProductFormComposition[]): void { state.compositions = compositions; }
 
 function addComposition(): void {
   if (!canAddComposition.value) return;
@@ -321,89 +308,27 @@ async function onSubmit() {
       </p>
     </UFormField>
 
-    <div v-if="state.is_composed" class="space-y-3">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-base font-medium">
-          {{ $t("products.compositions") }}
-        </h2>
-        <UButton
-          type="button"
-          icon="i-lucide-plus"
-          variant="soft"
-          :disabled="!canAddComposition"
-          @click="addComposition"
-        >
-          {{ $t("products.add_composition") }}
-        </UButton>
-      </div>
-
-      <div
-        v-for="(composition, index) in state.compositions"
-        :key="composition.key"
-        class="grid grid-cols-1 items-end gap-3 rounded-lg border border-default bg-elevated/30 p-4 lg:grid-cols-12"
-      >
-        <UFormField
-          :name="`compositions.${index}.material_id`"
-          class="lg:col-span-5"
-        >
-          <template #label>
-            <SharedFormFieldLabel
-              :label="$t('products.material')"
-              :hint="$t('products.hints.composition_material')"
-              required
-            />
-          </template>
-          <USelect
-            v-model="composition.material_id"
-            :items="compositionMaterialItems(index)"
-            value-key="id"
-            label-key="name"
-            class="w-full"
-            @update:model-value="handleMaterialChange(composition)"
-          />
-        </UFormField>
-
-        <UFormField
-          :name="`compositions.${index}.quantity_required`"
-          class="lg:col-span-3"
-        >
-          <template #label>
-            <SharedFormFieldLabel
-              :label="$t('products.quantity_required')"
-              :hint="$t('products.hints.quantity_required')"
-              required
-            />
-          </template>
-          <UInput
-            v-model.number="composition.quantity_required"
-            type="number"
-            min="0.01"
-            step="0.01"
-            class="w-full"
-          />
-        </UFormField>
-
-        <UFormField
-          :label="$t('products.unit')"
-          :name="`compositions.${index}.unit`"
-          class="lg:col-span-3"
-          required
-        >
-          <UInput v-model="composition.unit" class="w-full" disabled />
-        </UFormField>
-
-        <div class="lg:col-span-1 flex justify-end">
-          <UButton
-            type="button"
-            icon="i-lucide-trash"
-            color="error"
-            variant="ghost"
-            :disabled="state.compositions.length === 1"
-            @click="removeComposition(index)"
-          />
-        </div>
-      </div>
-    </div>
+    <SharedMaterialCompositionList
+      v-if="state.is_composed"
+      :items="state.compositions"
+      :materials="materialItems"
+      :title="$t('products.compositions')"
+      :add-label="$t('products.add_composition')"
+      :material-label="$t('products.material')"
+      :quantity-label="$t('products.quantity_required')"
+      :unit-label="$t('products.unit')"
+      :action-label="$t('common.delete')"
+      quantity-key="quantity_required"
+      field-prefix="compositions"
+      :can-add="canAddComposition"
+      prevent-duplicates
+      :minimum="0.01"
+      :step="0.01"
+      @add="addComposition"
+      @remove="removeComposition"
+      @update:items="updateCompositions"
+      @material-change="handleMaterialChange"
+    />
 
     <UButton type="submit" :loading="isSubmitting" color="primary">
       {{ isUpdating ? $t("common.save_changes") : $t("common.submit") }}
