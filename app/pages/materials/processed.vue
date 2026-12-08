@@ -51,7 +51,7 @@ function fetchProcessedMaterials(params: Parameters<typeof fetchInventoryMateria
     <template #available_stock-cell="{ row }">{{ quantity(row.original.available_stock, row.original.unit) }}</template>
     <template #average_processing_yield-cell="{ row }">{{ row.original.average_processing_yield ? `${Number(row.original.average_processing_yield).toFixed(2)}%` : "-" }}</template>
     <template #next_expiration_date-cell="{ row }">{{ row.original.next_expiration_date ? formatDisplayDate(row.original.next_expiration_date) : $t("purchases.not_perishable") }}</template>
-    <template #status-cell="{ row }"><UBadge :color="row.original.is_low_stock ? 'error' : 'success'" variant="soft">{{ row.original.is_low_stock ? $t("inventory.low_stock") : $t("inventory.in_stock") }}</UBadge></template>
+    <template #status-cell="{ row }"><UBadge :color="row.original.is_low_stock ? 'error' : 'success'" variant="subtle" :class="row.original.is_low_stock ? 'bg-error/10 text-error ring-error/25' : 'bg-mint-100 text-mint-900 ring-mint-200'">{{ row.original.is_low_stock ? $t("inventory.low_stock") : $t("inventory.in_stock") }}</UBadge></template>
     <template #action-cell="{ row }">
       <ButtonUpdate v-if="userCan(PERMISSION.MATERIALS_UPDATE)" :route="lp('/materials/edit-' + row.original.id)" />
     </template>

@@ -109,11 +109,11 @@ function drop(droppedPosition: number): void {
         {
           'bg-neutral-100': !dragging,
           'bg-sky-600 text-white': role.id === selected,
-          'border border-dashed border-green-900':
+          'border border-dashed border-mint-900':
             dragging && role.id !== selected && role.hierarchy > userHierarchy,
-          'bg-green-100':
+          'bg-mint-100':
             dragging && iDragging !== index && role.hierarchy > userHierarchy,
-          'bg-green-300':
+          'bg-mint-300':
             dragging && iEnter === role.id && role.hierarchy > userHierarchy,
         },
       ]"

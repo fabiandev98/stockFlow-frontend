@@ -63,7 +63,11 @@ function quantity(value: string | number | null | undefined, unit?: string): str
     </template>
 
     <template #status-cell="{ row }">
-      <UBadge :color="row.original.is_low_stock ? 'error' : 'success'" variant="soft">
+      <UBadge
+        :color="row.original.is_low_stock ? 'error' : 'success'"
+        variant="subtle"
+        :class="row.original.is_low_stock ? 'bg-error/10 text-error ring-error/25' : 'bg-mint-100 text-mint-900 ring-mint-200'"
+      >
         {{
           row.original.is_low_stock
             ? $t("inventory.low_stock")

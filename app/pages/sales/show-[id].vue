@@ -318,7 +318,11 @@ async function handleReturn(): Promise<void> {
                   {{ movement.material?.name ?? `#${movement.material_id}` }}
                 </p>
                 <div class="flex items-center gap-2">
-                  <UBadge :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'" variant="soft">
+                  <UBadge
+                    :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'"
+                    variant="subtle"
+                    :class="movement.type === 'sale_return' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
+                  >
                     {{ $t(`inventory.movement_types.${movement.type}`) }}
                   </UBadge>
                   <UBadge color="neutral" variant="soft">{{ $t("inventory.batch") }} #{{ movement.stock_batch_id }}</UBadge>
@@ -365,7 +369,11 @@ async function handleReturn(): Promise<void> {
                   {{ movement.product?.name ?? `#${movement.product_id}` }}
                 </p>
                 <div class="flex items-center gap-2">
-                  <UBadge :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'" variant="soft">
+                  <UBadge
+                    :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'"
+                    variant="subtle"
+                    :class="movement.type === 'sale_return' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
+                  >
                     {{ $t(`inventory.movement_types.${movement.type}`) }}
                   </UBadge>
                   <UBadge color="neutral" variant="soft">{{ $t("inventory.batch") }} #{{ movement.product_batch_id }}</UBadge>

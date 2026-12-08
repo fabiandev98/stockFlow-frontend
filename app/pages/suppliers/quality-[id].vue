@@ -185,7 +185,15 @@ async function removeSupplierNote(noteId: number): Promise<void> {
           </thead>
           <tbody>
             <tr v-for="note in data.notes" :key="note.id" class="border-b border-default last:border-0">
-              <td class="px-3 py-3"><UBadge :color="note.rating === 'good' ? 'success' : note.rating === 'regular' ? 'warning' : 'error'">{{ $t(`suppliers.ratings.${note.rating}`) }}</UBadge></td>
+              <td class="px-3 py-3">
+                <UBadge
+                  :color="note.rating === 'good' ? 'success' : note.rating === 'regular' ? 'warning' : 'error'"
+                  variant="subtle"
+                  :class="note.rating === 'good' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
+                >
+                  {{ $t(`suppliers.ratings.${note.rating}`) }}
+                </UBadge>
+              </td>
               <td class="px-3 py-3 font-medium">{{ note.issue_type ? $t(`suppliers.issue_types.${note.issue_type}`) : $t("suppliers.no_issue") }}</td>
               <td class="max-w-xl px-3 py-3 text-muted">{{ note.note || "—" }}</td>
               <td class="whitespace-nowrap px-3 py-3 text-right text-muted">{{ formatDisplayDate(note.created_at) }}</td>

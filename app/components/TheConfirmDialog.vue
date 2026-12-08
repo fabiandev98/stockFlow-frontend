@@ -18,20 +18,35 @@ const emit = defineEmits<{
 
 <template>
   <UModal :title="title" :close="false" :dismissible="false">
+    <template #header>
+      <div class="flex items-center gap-3">
+        <div
+          v-if="(variant ?? 'error') === 'error'"
+          class="flex size-10 shrink-0 items-center justify-center rounded-full bg-error/10 text-error"
+        >
+          <UIcon name="i-lucide-triangle-alert" class="size-5" />
+        </div>
+        <span class="text-xl font-bold text-highlighted">{{ title }}</span>
+      </div>
+    </template>
+
     <template #body>
-      {{ message }}
+      <p class="text-base leading-6 text-toned">
+        {{ message }}
+      </p>
     </template>
 
     <template #footer>
-      <div class="flex gap-2 justify-end w-full">
+      <div class="flex w-full justify-end gap-3">
         <UButton
           variant="outline"
-          color="neutral"
+          color="brand"
+          class="min-h-10 px-4"
           @click="emit('close', false)"
         >
           {{ cancelText ?? $t("common.cancel") }}
         </UButton>
-        <UButton :color="variant ?? 'error'" @click="emit('close', true)">
+        <UButton :color="variant ?? 'error'" class="min-h-10 px-4" @click="emit('close', true)">
           {{ confirmText ?? $t("common.confirm") }}
         </UButton>
       </div>

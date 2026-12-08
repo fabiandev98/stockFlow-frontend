@@ -133,7 +133,10 @@ async function handleDelete(
     </template>
 
     <template #is_active-cell="{ row }">
-      <UBadge :color="row.original.is_active ? 'success' : 'neutral'">
+      <UBadge
+        :color="row.original.is_active ? 'success' : 'neutral'"
+        :class="row.original.is_active ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
+      >
         {{ row.original.is_active ? $t("products.active") : $t("products.inactive") }}
       </UBadge>
     </template>

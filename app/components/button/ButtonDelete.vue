@@ -12,7 +12,10 @@ const emit = defineEmits<{
   <UButton
     icon="i-lucide-trash"
     color="error"
+    variant="ghost"
     size="sm"
+    square
+    class="cursor-pointer hover:bg-error/10"
     :loading="loading"
     @click="emit('click')"
   />

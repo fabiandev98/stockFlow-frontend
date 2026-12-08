@@ -25,7 +25,15 @@ const columns: TableColumn<Recipe>[] = [
     <SharedLazyLoadedDatatable :columns="columns" :fetch-function="fetchRecipes" data-key="recipes" :empty-message="$t('recipes.empty')" global-filter-enabled>
       <template #sale_price-cell="{ row }">{{ formatPeso(row.original.product?.sale_price ?? 0) }}</template>
       <template #cost_per_unit-cell="{ row }">{{ formatPeso(row.original.cost_per_unit) }}</template>
-      <template #food_cost_percentage-cell="{ row }"><UBadge :color="row.original.target_food_cost_percentage && row.original.food_cost_percentage > Number(row.original.target_food_cost_percentage) ? 'error' : 'success'">{{ Number(row.original.food_cost_percentage).toFixed(2) }}%</UBadge></template>
+      <template #food_cost_percentage-cell="{ row }">
+        <UBadge
+          :color="row.original.target_food_cost_percentage && row.original.food_cost_percentage > Number(row.original.target_food_cost_percentage) ? 'error' : 'success'"
+          variant="subtle"
+          :class="row.original.target_food_cost_percentage && row.original.food_cost_percentage > Number(row.original.target_food_cost_percentage) ? 'bg-error/10 text-error ring-error/25' : 'bg-mint-100 text-mint-900 ring-mint-200'"
+        >
+          {{ Number(row.original.food_cost_percentage).toFixed(2) }}%
+        </UBadge>
+      </template>
       <template #gross_margin_per_unit-cell="{ row }">{{ formatPeso(row.original.gross_margin_per_unit) }}</template>
       <template #action-cell="{ row }"><UButton icon="i-lucide-chef-hat" variant="soft" :to="lp('/recipes/edit-' + row.original.product_id)">{{ $t("common.edit") }}</UButton></template>
     </SharedLazyLoadedDatatable>
