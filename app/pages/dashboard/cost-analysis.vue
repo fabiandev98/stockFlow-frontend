@@ -32,7 +32,7 @@ onMounted(() => { isClientReady.value = true; });
 const { data: analysis, pending } = useLazyAsyncData(
   "cost-analysis",
   () => fetchCostAnalysis(analysisParams.value),
-  { watch: [analysisParams], server: false, dedupe: "defer" },
+  { watch: [analysisParams], server: false, dedupe: "cancel" },
 );
 </script>
 

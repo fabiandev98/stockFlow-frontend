@@ -80,6 +80,7 @@
     "period": "Period",
     "start_date": "Start date",
     "end_date": "End date",
+    "invalid_date_range": "The end date must be on or after the start date",
     "expiration_window_days": "Expiration days",
     "configure_view": "Configure view",
     "configure_view_with_count": "Configure view ({visible}/{total})",

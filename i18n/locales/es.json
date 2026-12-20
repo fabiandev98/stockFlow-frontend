@@ -80,6 +80,7 @@
     "period": "Período",
     "start_date": "Fecha inicial",
     "end_date": "Fecha final",
+    "invalid_date_range": "La fecha final debe ser igual o posterior a la inicial",
     "expiration_window_days": "Días para vencimiento",
     "configure_view": "Configurar vista",
     "configure_view_with_count": "Configurar vista ({visible}/{total})",

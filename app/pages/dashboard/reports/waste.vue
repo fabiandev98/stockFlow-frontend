@@ -22,7 +22,7 @@ const { data: pageData, pending } = useLazyAsyncData("waste-detail", async () =>
     fetchProductStockMovements({ filters }),
   ]);
   return { summary, materialMovements, productMovements };
-}, { watch: [params], server: false, dedupe: "defer" });
+}, { watch: [params], server: false, dedupe: "cancel" });
 
 const summary = computed(() => pageData.value?.summary);
 const materialMovements = computed(() => pageData.value?.materialMovements);

@@ -34,6 +34,12 @@ const periodOptions = computed(() => [
   { label: t("dashboard.periods.custom"), value: "custom" },
 ]);
 
+const rangeError = computed(() =>
+  props.startDate && props.endDate && props.startDate > props.endDate
+    ? t("dashboard.invalid_date_range")
+    : undefined
+);
+
 const selectedPeriod = computed({
   get: () => props.period,
   set: (value: DashboardPeriodPreset) => emit("update:period", value),
@@ -66,6 +72,7 @@ const selectedPeriod = computed({
     <UFormField
       v-if="period === 'custom'"
       :label="$t('dashboard.end_date')"
+      :error="rangeError"
       class="lg:w-44"
     >
       <UInput

@@ -63,7 +63,7 @@ const { data: report, pending, error, execute } = useLazyAsyncData<ReportData | 
     ]);
     return { current, previous };
   },
-  { server: false, immediate: false, dedupe: "defer" },
+  { server: false, immediate: false, dedupe: "cancel" },
 );
 
 async function applyQuery(): Promise<void> {
