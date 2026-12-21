@@ -90,25 +90,32 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchMaterialCategories"
-    data-key="material-categories"
-    :empty-message="t('material_categories.no_categories')"
-    global-filter-enabled
-  >
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <ButtonDelete
-          v-if="userCan(PERMISSION.MATERIAL_CATEGORIES_DELETE)"
-          :loading="isDeleting"
-          @click="handleDelete(row.original, refresh)"
-        />
-        <ButtonUpdate
-          v-if="userCan(PERMISSION.MATERIAL_CATEGORIES_UPDATE)"
-          :route="lp('/material-categories/edit-' + row.original.id)"
-        />
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.material_categories.index.title')"
+      :description="$t('pages.material_categories.index.description')"
+      :actions="[{ label: $t('pages.material_categories.create.title'), to: '/material-categories/create', permission: PERMISSION.MATERIAL_CATEGORIES_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchMaterialCategories"
+      data-key="material-categories"
+      :empty-message="t('material_categories.no_categories')"
+      global-filter-enabled
+    >
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <ButtonDelete
+            v-if="userCan(PERMISSION.MATERIAL_CATEGORIES_DELETE)"
+            :loading="isDeleting"
+            @click="handleDelete(row.original, refresh)"
+          />
+          <ButtonUpdate
+            v-if="userCan(PERMISSION.MATERIAL_CATEGORIES_UPDATE)"
+            :route="lp('/material-categories/edit-' + row.original.id)"
+          />
+        </div>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

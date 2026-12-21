@@ -32,28 +32,35 @@ const columns: TableColumn<Sale>[] = [
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchSales"
-    data-key="sales"
-    :empty-message="t('sales.no_sales')"
-    global-filter-enabled
-  >
-    <template #sale_date-cell="{ row }">
-      {{ formatDisplayDate(row.original.sale_date) }}
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.sales.index.title')"
+      :description="$t('pages.sales.index.description')"
+      :actions="[{ label: $t('pages.sales.create.title'), to: '/sales/create', permission: PERMISSION.SALES_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchSales"
+      data-key="sales"
+      :empty-message="t('sales.no_sales')"
+      global-filter-enabled
+    >
+      <template #sale_date-cell="{ row }">
+        {{ formatDisplayDate(row.original.sale_date) }}
+      </template>
 
-    <template #total_amount-cell="{ row }">
-      {{ formatPeso(row.original.total_amount) }}
-    </template>
+      <template #total_amount-cell="{ row }">
+        {{ formatPeso(row.original.total_amount) }}
+      </template>
 
-    <template #action-cell="{ row }">
-      <UButton
-        icon="i-lucide-eye"
-        color="neutral"
-        size="sm"
-        :to="lp('/sales/show-' + row.original.id)"
-      />
-    </template>
-  </SharedLazyLoadedDatatable>
+      <template #action-cell="{ row }">
+        <UButton
+          icon="i-lucide-eye"
+          color="neutral"
+          size="sm"
+          :to="lp('/sales/show-' + row.original.id)"
+        />
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

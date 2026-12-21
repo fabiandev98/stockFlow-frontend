@@ -101,57 +101,64 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchUsers"
-    data-key="users"
-    :empty-message="t('users.no_users')"
-    :expandable="true"
-    :global-filter-enabled="true"
-  >
-    <!-- Actions column -->
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <template v-if="roleCan(row.original.role.hierarchy)">
-          <ButtonDelete
-            v-if="userCan(PERMISSION.USERS_DELETE)"
-            :loading="isDeleting"
-            @click="handleDelete(row.original, refresh)"
-          />
-          <ButtonUpdate
-            v-if="userCan(PERMISSION.USERS_UPDATE)"
-            :route="lp('/users/edit-' + row.original.id)"
-          />
-        </template>
-      </div>
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.users.index.title')"
+      :description="$t('pages.users.index.description')"
+      :actions="[{ label: $t('pages.users.create.title'), to: '/users/create', permission: PERMISSION.USERS_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchUsers"
+      data-key="users"
+      :empty-message="t('users.no_users')"
+      :expandable="true"
+      :global-filter-enabled="true"
+    >
+      <!-- Actions column -->
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <template v-if="roleCan(row.original.role.hierarchy)">
+            <ButtonDelete
+              v-if="userCan(PERMISSION.USERS_DELETE)"
+              :loading="isDeleting"
+              @click="handleDelete(row.original, refresh)"
+            />
+            <ButtonUpdate
+              v-if="userCan(PERMISSION.USERS_UPDATE)"
+              :route="lp('/users/edit-' + row.original.id)"
+            />
+          </template>
+        </div>
+      </template>
 
-    <!-- Expanded row content -->
-    <template #expanded="{ row }">
-      <div class="">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <span class="font-medium text-gray-700">{{ t('common.id') }}:</span>
-            <span class="ml-2">{{ row.original.id }}</span>
-          </div>
-          <div>
-            <span class="font-medium text-gray-700">{{ t('users.name') }}:</span>
-            <span class="ml-2">{{ row.original.name }}</span>
-          </div>
-          <div>
-            <span class="font-medium text-gray-700">{{ t('users.email') }}:</span>
-            <span class="ml-2">{{ row.original.email }}</span>
-          </div>
-          <div>
-            <span class="font-medium text-gray-700">{{ t('users.role') }}:</span>
-            <span class="ml-2">{{ row.original.role.name }}</span>
-          </div>
-          <div v-if="row.original.created_at">
-            <span class="font-medium text-gray-700">{{ t('common.created_at') }}:</span>
-            <span class="ml-2">{{ new Date(row.original.created_at).toLocaleString() }}</span>
+      <!-- Expanded row content -->
+      <template #expanded="{ row }">
+        <div class="">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <span class="font-medium text-gray-700">{{ t('common.id') }}:</span>
+              <span class="ml-2">{{ row.original.id }}</span>
+            </div>
+            <div>
+              <span class="font-medium text-gray-700">{{ t('users.name') }}:</span>
+              <span class="ml-2">{{ row.original.name }}</span>
+            </div>
+            <div>
+              <span class="font-medium text-gray-700">{{ t('users.email') }}:</span>
+              <span class="ml-2">{{ row.original.email }}</span>
+            </div>
+            <div>
+              <span class="font-medium text-gray-700">{{ t('users.role') }}:</span>
+              <span class="ml-2">{{ row.original.role.name }}</span>
+            </div>
+            <div v-if="row.original.created_at">
+              <span class="font-medium text-gray-700">{{ t('common.created_at') }}:</span>
+              <span class="ml-2">{{ new Date(row.original.created_at).toLocaleString() }}</span>
+            </div>
           </div>
         </div>
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

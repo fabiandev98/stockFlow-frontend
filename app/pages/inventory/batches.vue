@@ -55,59 +55,65 @@ function batchStatusLabel(status: string): string {
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchStockBatches"
-    data-key="stock-batches"
-    :empty-message="t('inventory.no_batches')"
-    global-filter-enabled
-  >
-    <template #material-cell="{ row }">
-      {{ row.original.material?.name ?? `#${row.original.material_id}` }}
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.inventory.batches.title')"
+      :description="$t('pages.inventory.batches.description')"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchStockBatches"
+      data-key="stock-batches"
+      :empty-message="t('inventory.no_batches')"
+      global-filter-enabled
+    >
+      <template #material-cell="{ row }">
+        {{ row.original.material?.name ?? `#${row.original.material_id}` }}
+      </template>
 
-    <template #purchase-cell="{ row }">
-      <span v-if="row.original.purchase_item?.purchase">
-        #{{ row.original.purchase_item.purchase.id }}
-        <span v-if="row.original.purchase_item.purchase.supplier">
-          - {{ row.original.purchase_item.purchase.supplier.name }}
+      <template #purchase-cell="{ row }">
+        <span v-if="row.original.purchase_item?.purchase">
+          #{{ row.original.purchase_item.purchase.id }}
+          <span v-if="row.original.purchase_item.purchase.supplier">
+            - {{ row.original.purchase_item.purchase.supplier.name }}
+          </span>
         </span>
-      </span>
-      <span v-else>-</span>
-    </template>
+        <span v-else>-</span>
+      </template>
 
-    <template #initial_quantity-cell="{ row }">
-      {{ quantity(row.original.initial_quantity, row.original.material?.unit) }}
-    </template>
+      <template #initial_quantity-cell="{ row }">
+        {{ quantity(row.original.initial_quantity, row.original.material?.unit) }}
+      </template>
 
-    <template #available_quantity-cell="{ row }">
-      {{ quantity(row.original.available_quantity, row.original.material?.unit) }}
-    </template>
+      <template #available_quantity-cell="{ row }">
+        {{ quantity(row.original.available_quantity, row.original.material?.unit) }}
+      </template>
 
-    <template #unit_cost-cell="{ row }">
-      {{ formatPeso(row.original.unit_cost) }}
-    </template>
+      <template #unit_cost-cell="{ row }">
+        {{ formatPeso(row.original.unit_cost) }}
+      </template>
 
-    <template #received_date-cell="{ row }">
-      {{ formatDisplayDate(row.original.received_date) }}
-    </template>
+      <template #received_date-cell="{ row }">
+        {{ formatDisplayDate(row.original.received_date) }}
+      </template>
 
-    <template #expiration_date-cell="{ row }">
-      {{
-        row.original.expiration_date
-          ? formatDisplayDate(row.original.expiration_date)
-          : $t("purchases.not_perishable")
-      }}
-    </template>
+      <template #expiration_date-cell="{ row }">
+        {{
+          row.original.expiration_date
+            ? formatDisplayDate(row.original.expiration_date)
+            : $t("purchases.not_perishable")
+        }}
+      </template>
 
-    <template #status-cell="{ row }">
-      <UBadge
-        :color="batchStatusColor(row.original.status)"
-        variant="subtle"
-        :class="row.original.status === 'available' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
-      >
-        {{ batchStatusLabel(row.original.status) }}
-      </UBadge>
-    </template>
-  </SharedLazyLoadedDatatable>
+      <template #status-cell="{ row }">
+        <UBadge
+          :color="batchStatusColor(row.original.status)"
+          variant="subtle"
+          :class="row.original.status === 'available' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
+        >
+          {{ batchStatusLabel(row.original.status) }}
+        </UBadge>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

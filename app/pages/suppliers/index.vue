@@ -92,26 +92,33 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchSuppliers"
-    data-key="suppliers"
-    :empty-message="t('suppliers.no_suppliers')"
-    global-filter-enabled
-  >
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <ButtonDelete
-          v-if="userCan(PERMISSION.SUPPLIERS_DELETE)"
-          :loading="isDeleting"
-          @click="handleDelete(row.original, refresh)"
-        />
-        <ButtonUpdate
-          v-if="userCan(PERMISSION.SUPPLIERS_UPDATE)"
-          :route="lp('/suppliers/edit-' + row.original.id)"
-        />
-        <UTooltip :text="$t('suppliers.quality_metrics')"><UButton :to="lp('/suppliers/quality-' + row.original.id)" icon="i-lucide-chart-no-axes-combined" color="neutral" variant="link" square :aria-label="$t('suppliers.quality_metrics')" /></UTooltip>
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.suppliers.index.title')"
+      :description="$t('pages.suppliers.index.description')"
+      :actions="[{ label: $t('pages.suppliers.create.title'), to: '/suppliers/create', permission: PERMISSION.SUPPLIERS_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchSuppliers"
+      data-key="suppliers"
+      :empty-message="t('suppliers.no_suppliers')"
+      global-filter-enabled
+    >
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <ButtonDelete
+            v-if="userCan(PERMISSION.SUPPLIERS_DELETE)"
+            :loading="isDeleting"
+            @click="handleDelete(row.original, refresh)"
+          />
+          <ButtonUpdate
+            v-if="userCan(PERMISSION.SUPPLIERS_UPDATE)"
+            :route="lp('/suppliers/edit-' + row.original.id)"
+          />
+          <UTooltip :text="$t('suppliers.quality_metrics')"><UButton :to="lp('/suppliers/quality-' + row.original.id)" icon="i-lucide-chart-no-axes-combined" color="neutral" variant="link" square :aria-label="$t('suppliers.quality_metrics')" /></UTooltip>
+        </div>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

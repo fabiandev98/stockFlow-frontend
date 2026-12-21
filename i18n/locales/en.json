@@ -613,5 +613,167 @@
     "cost_per_unit": "Cost per unit",
     "food_cost": "Food cost",
     "gross_margin": "Gross margin"
+  },
+  "pages": {
+    "sales": {
+      "index": {
+        "title": "Sales",
+        "description": "Browse registered sales and open each one to see its detail, cancel it or register returns."
+      },
+      "create": {
+        "title": "New sale",
+        "description": "Add the products sold; stock is deducted automatically when you register it."
+      }
+    },
+    "purchases": {
+      "index": {
+        "title": "Purchases",
+        "description": "What you receive from your suppliers. Each purchase creates inventory batches."
+      },
+      "create": {
+        "title": "New purchase",
+        "description": "Register the products or materials received, their cost and the quality of the delivery."
+      },
+      "edit": {
+        "title": "Edit purchase",
+        "description": "It can only be edited while its batches have not been used."
+      }
+    },
+    "products": {
+      "index": {
+        "title": "Products",
+        "description": "What you sell: price, category and available units."
+      },
+      "create": {
+        "title": "New product",
+        "description": "Set the sale price and whether it is sold as is or prepared with a recipe."
+      },
+      "edit": {
+        "title": "Edit product",
+        "description": "Change the price, the category or how it is prepared."
+      }
+    },
+    "product_categories": {
+      "index": {
+        "title": "Product categories",
+        "description": "Group products to filter them and analyze sales."
+      },
+      "create": {
+        "title": "New product category",
+        "description": "Create a group to organize your products."
+      },
+      "edit": {
+        "title": "Edit product category",
+        "description": "Change the category name or description."
+      }
+    },
+    "materials": {
+      "index": {
+        "title": "Materials",
+        "description": "Raw materials and supplies, with the minimum stock that triggers alerts."
+      },
+      "create": {
+        "title": "New material",
+        "description": "Set the unit, the minimum stock and whether the material expires or is processed."
+      },
+      "edit": {
+        "title": "Edit material",
+        "description": "Change the details, the minimum stock or the composition of the material."
+      },
+      "processed": {
+        "title": "Processed materials",
+        "description": "Materials obtained by transforming raw materials, with their average yield."
+      }
+    },
+    "material_categories": {
+      "index": {
+        "title": "Material categories",
+        "description": "Group materials to filter them and analyze costs."
+      },
+      "create": {
+        "title": "New material category",
+        "description": "Create a group to organize your materials."
+      },
+      "edit": {
+        "title": "Edit material category",
+        "description": "Change the category name or description."
+      }
+    },
+    "suppliers": {
+      "index": {
+        "title": "Suppliers",
+        "description": "Contact details and delivery quality of each supplier."
+      },
+      "create": {
+        "title": "New supplier",
+        "description": "Register the supplier's contact details."
+      },
+      "edit": {
+        "title": "Edit supplier",
+        "description": "Update the supplier's contact details."
+      }
+    },
+    "users": {
+      "index": {
+        "title": "Users",
+        "description": "People with access to the system and the role of each one."
+      },
+      "create": {
+        "title": "New user",
+        "description": "Create access for a person and assign a role."
+      },
+      "edit": {
+        "title": "Edit user",
+        "description": "Change the user's details, role or password."
+      },
+      "profile": {
+        "title": "My profile",
+        "description": "Update your details and your password."
+      }
+    },
+    "roles": {
+      "index": {
+        "title": "Roles",
+        "description": "Define what each type of user can see and do."
+      },
+      "create": {
+        "title": "New role",
+        "description": "Choose the permissions and the role's position in the hierarchy."
+      },
+      "edit": {
+        "title": "Edit role",
+        "description": "Change the permissions or the role's position in the hierarchy."
+      }
+    },
+    "inventory": {
+      "summary": {
+        "title": "Inventory summary",
+        "description": "Available stock of each material and its next expiration."
+      },
+      "batches": {
+        "title": "Batches",
+        "description": "Each stock entry with its cost and expiration. Batches that expire first are used first."
+      },
+      "movements": {
+        "title": "Inventory movements",
+        "description": "History of material entries, outputs, waste and adjustments."
+      },
+      "movements_create": {
+        "title": "New movement",
+        "description": "Register an entry, waste or stock adjustment for a material."
+      },
+      "product_movements": {
+        "title": "Product waste",
+        "description": "Finished products written off due to damage, expiration or another cause."
+      },
+      "product_movements_create": {
+        "title": "Register product waste",
+        "description": "Write off units of a finished product."
+      },
+      "process_material": {
+        "title": "Process material",
+        "description": "Turn raw material batches into a processed material and compute the actual yield."
+      }
+    }
   }
 }

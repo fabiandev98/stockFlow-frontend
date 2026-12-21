@@ -16,5 +16,13 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <SupplierForm @success="handleSubmit" />
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.suppliers.create.title')"
+      :description="$t('pages.suppliers.create.description')"
+      back="/suppliers"
+      :back-permission="PERMISSION.SUPPLIERS_READ"
+    />
+    <SupplierForm @success="handleSubmit" />
+  </div>
 </template>

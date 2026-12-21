@@ -6,4 +6,12 @@ import { PERMISSION } from "~/constants/permissions";
 definePageMeta({ middleware: ["auth-guard"], permissions: [PERMISSION.STOCK_MOVEMENTS_CREATE] });
 </script>
 
-<template><MaterialProcessingCompositionForm /></template>
+<template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.inventory.process_material.title')"
+      :description="$t('pages.inventory.process_material.description')"
+    />
+    <MaterialProcessingCompositionForm />
+  </div>
+</template>

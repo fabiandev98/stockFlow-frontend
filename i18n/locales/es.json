@@ -613,5 +613,167 @@
     "cost_per_unit": "Costo por unidad",
     "food_cost": "Costo de alimentos",
     "gross_margin": "Margen bruto"
+  },
+  "pages": {
+    "sales": {
+      "index": {
+        "title": "Ventas",
+        "description": "Consulta las ventas registradas y abre cada una para ver el detalle, anularla o registrar devoluciones."
+      },
+      "create": {
+        "title": "Nueva venta",
+        "description": "Agrega los productos vendidos; el stock se descuenta automáticamente al registrarla."
+      }
+    },
+    "purchases": {
+      "index": {
+        "title": "Compras",
+        "description": "Lo que recibes de tus proveedores. Cada compra crea lotes en el inventario."
+      },
+      "create": {
+        "title": "Nueva compra",
+        "description": "Registra los productos o materiales recibidos, su costo y la calidad de la entrega."
+      },
+      "edit": {
+        "title": "Editar compra",
+        "description": "Solo se puede editar mientras sus lotes no se hayan usado."
+      }
+    },
+    "products": {
+      "index": {
+        "title": "Productos",
+        "description": "Lo que vendes: precio, categoría y unidades disponibles."
+      },
+      "create": {
+        "title": "Nuevo producto",
+        "description": "Define el precio de venta y si se vende tal cual o se prepara con una receta."
+      },
+      "edit": {
+        "title": "Editar producto",
+        "description": "Cambia el precio, la categoría o la forma en que se prepara."
+      }
+    },
+    "product_categories": {
+      "index": {
+        "title": "Categorías de productos",
+        "description": "Agrupa los productos para filtrarlos y analizar las ventas."
+      },
+      "create": {
+        "title": "Nueva categoría de productos",
+        "description": "Crea un grupo para organizar tus productos."
+      },
+      "edit": {
+        "title": "Editar categoría de productos",
+        "description": "Cambia el nombre o la descripción de la categoría."
+      }
+    },
+    "materials": {
+      "index": {
+        "title": "Materiales",
+        "description": "Materias primas e insumos, con el stock mínimo que activa las alertas."
+      },
+      "create": {
+        "title": "Nuevo material",
+        "description": "Define la unidad, el stock mínimo y si el material vence o se procesa."
+      },
+      "edit": {
+        "title": "Editar material",
+        "description": "Cambia los datos, el stock mínimo o la composición del material."
+      },
+      "processed": {
+        "title": "Materiales procesados",
+        "description": "Materiales que se obtienen al transformar materias primas, con su rendimiento promedio."
+      }
+    },
+    "material_categories": {
+      "index": {
+        "title": "Categorías de materiales",
+        "description": "Agrupa los materiales para filtrarlos y analizar los costos."
+      },
+      "create": {
+        "title": "Nueva categoría de materiales",
+        "description": "Crea un grupo para organizar tus materiales."
+      },
+      "edit": {
+        "title": "Editar categoría de materiales",
+        "description": "Cambia el nombre o la descripción de la categoría."
+      }
+    },
+    "suppliers": {
+      "index": {
+        "title": "Proveedores",
+        "description": "Datos de contacto y calidad de las entregas de cada proveedor."
+      },
+      "create": {
+        "title": "Nuevo proveedor",
+        "description": "Registra los datos de contacto del proveedor."
+      },
+      "edit": {
+        "title": "Editar proveedor",
+        "description": "Actualiza los datos de contacto del proveedor."
+      }
+    },
+    "users": {
+      "index": {
+        "title": "Usuarios",
+        "description": "Personas con acceso al sistema y el rol de cada una."
+      },
+      "create": {
+        "title": "Nuevo usuario",
+        "description": "Crea el acceso de una persona y asígnale un rol."
+      },
+      "edit": {
+        "title": "Editar usuario",
+        "description": "Cambia los datos, el rol o la contraseña del usuario."
+      },
+      "profile": {
+        "title": "Mi perfil",
+        "description": "Actualiza tus datos y tu contraseña."
+      }
+    },
+    "roles": {
+      "index": {
+        "title": "Roles",
+        "description": "Define qué puede ver y hacer cada tipo de usuario."
+      },
+      "create": {
+        "title": "Nuevo rol",
+        "description": "Elige los permisos y la posición del rol en la jerarquía."
+      },
+      "edit": {
+        "title": "Editar rol",
+        "description": "Cambia los permisos o la posición del rol en la jerarquía."
+      }
+    },
+    "inventory": {
+      "summary": {
+        "title": "Resumen de inventario",
+        "description": "Stock disponible de cada material y su próximo vencimiento."
+      },
+      "batches": {
+        "title": "Lotes",
+        "description": "Cada entrada de stock con su costo y vencimiento. Se consumen primero los que vencen antes."
+      },
+      "movements": {
+        "title": "Movimientos de inventario",
+        "description": "Historial de entradas, salidas, mermas y ajustes de materiales."
+      },
+      "movements_create": {
+        "title": "Nuevo movimiento",
+        "description": "Registra una entrada, una merma o un ajuste de stock de un material."
+      },
+      "product_movements": {
+        "title": "Mermas de productos",
+        "description": "Productos terminados dados de baja por daño, vencimiento u otra causa."
+      },
+      "product_movements_create": {
+        "title": "Registrar merma de producto",
+        "description": "Da de baja unidades de un producto terminado."
+      },
+      "process_material": {
+        "title": "Procesar material",
+        "description": "Convierte lotes de materia prima en un material procesado y calcula el rendimiento real."
+      }
+    }
   }
 }

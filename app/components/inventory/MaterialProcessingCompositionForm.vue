@@ -95,8 +95,7 @@ async function submit(): Promise<void> {
 <template>
   <form class="space-y-6" @submit.prevent="submit">
     <div class="rounded-xl border border-default p-5">
-      <h2 class="font-semibold">{{ $t("inventory.process_material") }}</h2><p class="mt-1 text-sm text-muted">{{ $t("inventory.process_material_description") }}</p>
-      <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-2">
         <UFormField :label="$t('inventory.processed_material')"><USelect v-model="selectedMaterialId" :items="availableMaterials" value-key="id" label-key="name" :placeholder="$t('inventory.select_processed_material')" :loading="loadingMaterialId !== null" class="w-full" @update:model-value="addProcessedMaterial" /></UFormField>
         <UFormField :label="$t('inventory.movement_date')" required><UInput v-model="state.processed_at" type="date" class="w-full" /></UFormField>
       </div>

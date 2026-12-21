@@ -111,57 +111,64 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchSellableProducts"
-    data-key="products"
-    :empty-message="t('products.no_products')"
-    global-filter-enabled
-  >
-    <template #sale_price-cell="{ row }">
-      {{ formatPeso(row.original.sale_price) }}
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.products.index.title')"
+      :description="$t('pages.products.index.description')"
+      :actions="[{ label: $t('pages.products.create.title'), to: '/products/create', permission: PERMISSION.PRODUCTS_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchSellableProducts"
+      data-key="products"
+      :empty-message="t('products.no_products')"
+      global-filter-enabled
+    >
+      <template #sale_price-cell="{ row }">
+        {{ formatPeso(row.original.sale_price) }}
+      </template>
 
-    <template #is_composed-cell="{ row }">
-      <UBadge :color="row.original.is_composed ? 'primary' : 'neutral'">
-        {{
-          row.original.is_composed
-            ? $t("products.composed")
-            : $t("products.simple")
-        }}
-      </UBadge>
-    </template>
+      <template #is_composed-cell="{ row }">
+        <UBadge :color="row.original.is_composed ? 'primary' : 'neutral'">
+          {{
+            row.original.is_composed
+              ? $t("products.composed")
+              : $t("products.simple")
+          }}
+        </UBadge>
+      </template>
 
-    <template #is_active-cell="{ row }">
-      <UBadge
-        :color="row.original.is_active ? 'success' : 'neutral'"
-        :class="row.original.is_active ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
-      >
-        {{ row.original.is_active ? $t("products.active") : $t("products.inactive") }}
-      </UBadge>
-    </template>
-
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <ButtonDelete
-          v-if="userCan(PERMISSION.PRODUCTS_DELETE)"
-          :loading="isDeleting"
-          @click="handleDelete(row.original, refresh)"
-        />
-        <ButtonUpdate
-          v-if="userCan(PERMISSION.PRODUCTS_UPDATE)"
-          :route="lp('/products/edit-' + row.original.id)"
-        />
-        <UButton
-          v-if="row.original.is_composed && userCan(PERMISSION.PRODUCTS_UPDATE)"
-          icon="i-lucide-chef-hat"
-          color="primary"
-          variant="soft"
-          :to="lp('/recipes/edit-' + row.original.id)"
+      <template #is_active-cell="{ row }">
+        <UBadge
+          :color="row.original.is_active ? 'success' : 'neutral'"
+          :class="row.original.is_active ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
         >
-          {{ $t("recipes.title") }}
-        </UButton>
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+          {{ row.original.is_active ? $t("products.active") : $t("products.inactive") }}
+        </UBadge>
+      </template>
+
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <ButtonDelete
+            v-if="userCan(PERMISSION.PRODUCTS_DELETE)"
+            :loading="isDeleting"
+            @click="handleDelete(row.original, refresh)"
+          />
+          <ButtonUpdate
+            v-if="userCan(PERMISSION.PRODUCTS_UPDATE)"
+            :route="lp('/products/edit-' + row.original.id)"
+          />
+          <UButton
+            v-if="row.original.is_composed && userCan(PERMISSION.PRODUCTS_UPDATE)"
+            icon="i-lucide-chef-hat"
+            color="primary"
+            variant="soft"
+            :to="lp('/recipes/edit-' + row.original.id)"
+          >
+            {{ $t("recipes.title") }}
+          </UButton>
+        </div>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

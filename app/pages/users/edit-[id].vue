@@ -123,25 +123,33 @@ function handlePasswordError(error: unknown) {
 </script>
 
 <template>
-  <div class="space-y-8">
-    <UserForm
-      mode="edit"
-      :user="user"
-      :show-role-field="true"
-      :available-roles="availableRoles"
-      @submit-success="handleSubmit"
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.users.edit.title')"
+      :description="$t('pages.users.edit.description')"
+      back="/users"
+      :back-permission="PERMISSION.USERS_READ"
     />
-
-    <div v-if="canUpdatePassword()">
-      <h2 class="text-lg font-medium mb-3">
-        {{ $t("auth.update_password_submit") }}
-      </h2>
-      <UserPasswordForm
-        :user-id="user.id"
-        :require-current-password="authStore.user?.id === user.id"
-        @submit-success="handlePasswordSubmit"
-        @submit-error="handlePasswordError"
+    <div class="space-y-8">
+      <UserForm
+        mode="edit"
+        :user="user"
+        :show-role-field="true"
+        :available-roles="availableRoles"
+        @submit-success="handleSubmit"
       />
+
+      <div v-if="canUpdatePassword()">
+        <h2 class="text-lg font-medium mb-3">
+          {{ $t("auth.update_password_submit") }}
+        </h2>
+        <UserPasswordForm
+          :user-id="user.id"
+          :require-current-password="authStore.user?.id === user.id"
+          @submit-success="handlePasswordSubmit"
+          @submit-error="handlePasswordError"
+        />
+      </div>
     </div>
   </div>
 </template>
