@@ -413,6 +413,28 @@
     "no_suppliers": "No suppliers found."
   },
   "purchases": {
+    "register": "Register purchase",
+    "save": "Save changes",
+    "search_item": "Add material or product",
+    "search_item_placeholder": "Search for a material or product to add it",
+    "no_items": "No items yet. Search for them above to add them.",
+    "expires": "Expiration",
+    "does_not_expire": "Does not expire",
+    "expiration_optional": "Optional",
+    "expiration_default": "Empty: after {days} days",
+    "sections": {
+      "details": "Purchase details",
+      "details_help": "Who you bought from and when.",
+      "items": "What did you buy?",
+      "items_help": "Each item enters the inventory as a new batch."
+    },
+    "validation": {
+      "purchase_date": "Choose the purchase date.",
+      "quantity": "Enter 0.01 or more.",
+      "unit_cost": "Enter a cost of 0 or more.",
+      "expiration_date": "Enter when it expires.",
+      "items": "Add at least one material or product."
+    },
     "menu_title": "Purchases",
     "index": "Purchase list",
     "resource_name": "Purchase",

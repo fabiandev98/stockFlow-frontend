@@ -413,6 +413,28 @@
     "no_suppliers": "No se encontraron proveedores."
   },
   "purchases": {
+    "register": "Registrar compra",
+    "save": "Guardar cambios",
+    "search_item": "Agregar material o producto",
+    "search_item_placeholder": "Busca un material o producto para agregarlo",
+    "no_items": "Aún no hay ítems. Búscalos arriba para agregarlos.",
+    "expires": "Vencimiento",
+    "does_not_expire": "No vence",
+    "expiration_optional": "Opcional",
+    "expiration_default": "Vacío: a los {days} días",
+    "sections": {
+      "details": "Datos de la compra",
+      "details_help": "A quién le compraste y cuándo.",
+      "items": "¿Qué compraste?",
+      "items_help": "Cada ítem entra al inventario como un lote nuevo."
+    },
+    "validation": {
+      "purchase_date": "Elige la fecha de la compra.",
+      "quantity": "Escribe 0,01 o más.",
+      "unit_cost": "Escribe un costo de 0 o más.",
+      "expiration_date": "Escribe cuándo vence.",
+      "items": "Agrega al menos un material o producto."
+    },
     "menu_title": "Compras",
     "index": "Lista de compras",
     "resource_name": "Compra",
