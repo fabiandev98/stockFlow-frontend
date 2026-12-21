@@ -17,6 +17,7 @@ import type { Material } from "~/types/material";
 import type { Product } from "~/types/product";
 import type { Purchase, PurchasePayload } from "~/types/purchase";
 import { formatPeso } from "~/utils/currency-format";
+import { todayInputDate } from "~/utils/date-format";
 
 type PurchaseItemType = "material" | "product";
 
@@ -84,10 +85,6 @@ const schema = z.object({
     .min(1),
 });
 
-function today(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 function createItem(item?: Partial<PurchaseFormItem>): PurchaseFormItem {
   return {
     key: nextItemKey.value++,
@@ -108,7 +105,7 @@ const state = reactive<{
   items: PurchaseFormItem[];
 }>({
   supplier_id: props.purchase?.supplier_id ?? null,
-  purchase_date: props.purchase?.purchase_date?.slice(0, 10) ?? today(),
+  purchase_date: props.purchase?.purchase_date?.slice(0, 10) ?? todayInputDate(),
   notes: props.purchase?.notes ?? null,
   items:
     props.purchase?.items?.map((item) =>
@@ -245,7 +242,7 @@ async function onSubmit() {
     if (!isUpdating.value) {
       Object.assign(state, {
         supplier_id: null,
-        purchase_date: today(),
+        purchase_date: todayInputDate(),
         notes: null,
         items: [],
       });

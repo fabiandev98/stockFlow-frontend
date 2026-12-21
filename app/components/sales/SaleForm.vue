@@ -14,6 +14,7 @@ import {
 import type { Product } from "~/types/product";
 import type { Sale, SalePayload } from "~/types/sale";
 import { formatPeso } from "~/utils/currency-format";
+import { todayInputDate } from "~/utils/date-format";
 import { formatQuantity } from "~/utils/quantity-format";
 
 interface SaleFormItem {
@@ -54,13 +55,6 @@ const schema = z.object({
     .min(1),
 });
 
-function today(): string {
-  const now = new Date();
-  const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
-
-  return localDate.toISOString().slice(0, 10);
-}
-
 function createItem(item?: Partial<SaleFormItem>): SaleFormItem {
   return {
     key: nextItemKey.value++,
@@ -77,7 +71,7 @@ const state = reactive<{
   notes: string | null;
   items: SaleFormItem[];
 }>({
-  sale_date: today(),
+  sale_date: todayInputDate(),
   covers: null,
   discount_amount: 0,
   tax_rate: 0,
@@ -206,7 +200,7 @@ async function onSubmit() {
     emit("success", result);
 
     Object.assign(state, {
-      sale_date: today(),
+      sale_date: todayInputDate(),
       covers: null,
       discount_amount: 0,
       tax_rate: 0,

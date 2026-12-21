@@ -16,7 +16,7 @@ import { FetchError } from "ofetch";
 import { HTTP_STATUS } from "~/constants/http-statuses";
 import { PERMISSION } from "~/constants/permissions";
 import { formatPeso } from "~/utils/currency-format";
-import { formatDisplayDate } from "~/utils/date-format";
+import { formatDisplayDate, todayInputDate } from "~/utils/date-format";
 
 definePageMeta({
   middleware: ["auth-guard"],
@@ -40,7 +40,7 @@ const cancellationReason = ref("");
 const isReturnFormVisible = ref(false);
 const isReturning = ref(false);
 const returnReason = ref("");
-const returnDate = ref(new Date().toISOString().slice(0, 10));
+const returnDate = ref(todayInputDate());
 const returnItems = ref<Array<{ sale_item_id: number; quantity: number; disposition: "restock" | "waste" }>>([]);
 
 if (error.value || data.value === null) {

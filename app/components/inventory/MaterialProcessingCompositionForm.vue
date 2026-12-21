@@ -3,7 +3,7 @@ import { computed, navigateTo, reactive, ref, useAsyncData, useI18n, useInventor
 import { FetchError } from "ofetch";
 import type { Material, ProcessedMaterialComponent } from "~/types/material";
 import type { StockBatch } from "~/types/purchase";
-import { formatDisplayDate } from "~/utils/date-format";
+import { formatDisplayDate, todayInputDate } from "~/utils/date-format";
 import { formatQuantity } from "~/utils/quantity-format";
 
 type InputRow = { key: number; material_id: number; stock_batch_id: number | null; quantity: number };
@@ -19,7 +19,7 @@ const loadingMaterialId = ref<number | null>(null);
 const selectedMaterialId = ref<number | null>(null);
 const nextKey = ref(1);
 const items = ref<ProcessingItem[]>([]);
-const state = reactive({ processed_at: new Date().toISOString().slice(0, 10), notes: null as string | null });
+const state = reactive({ processed_at: todayInputDate(), notes: null as string | null });
 const { data: materials } = await useAsyncData("material-processing-materials", () => fetchMaterials({}));
 const { data: stockBatches } = await useAsyncData("material-processing-stock-batches", () => fetchStockBatches({ filters: { status: "available" }, perPage: 250 }));
 
