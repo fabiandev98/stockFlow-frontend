@@ -276,7 +276,7 @@ async function onSubmit() {
       </UFormField>
 
       <div>
-        <p class="text-xs text-neutral-500">
+        <p class="text-xs text-muted">
           {{ $t("products.formatted_sale_price") }}
         </p>
         <p class="font-medium">

@@ -62,7 +62,7 @@ const detailColumns = computed<TableColumn<CostAnalysisDetail>[]>(() => [
       <template #category-cell="{ row }"><UBadge color="neutral" variant="subtle">{{ $t(`reports.cost_categories.${row.original.category}`) }}</UBadge></template>
       <template #operation_name-cell="{ row }"><span class="font-medium text-highlighted">{{ row.original.operation_name }}</span></template>
       <template #quantity-cell="{ row }"><span class="text-muted">{{ row.original.operation_quantity ? formatQuantity(row.original.operation_quantity) : "-" }}</span></template>
-      <template #total_cost-cell="{ row }"><span class="font-semibold" :class="Number(row.original.total_cost) < 0 ? 'text-mint-900' : 'text-highlighted'">{{ formatPeso(row.original.total_cost) }}</span></template>
+      <template #total_cost-cell="{ row }"><span class="font-semibold" :class="Number(row.original.total_cost) < 0 ? 'text-success' : 'text-highlighted'">{{ formatPeso(row.original.total_cost) }}</span></template>
       <template #quantity-footer><span class="font-semibold text-highlighted">{{ $t("dashboard.table.total") }}</span></template>
       <template #total_cost-footer><span class="font-semibold text-highlighted">{{ formatPeso(props.analysis.summary.table_total) }}</span></template>
       <template #expanded="{ row }">

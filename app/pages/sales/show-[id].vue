@@ -116,7 +116,7 @@ async function handleReturn(): Promise<void> {
         <h1 class="text-2xl font-semibold">
           {{ title }}
         </h1>
-        <p class="text-sm text-neutral-500">
+        <p class="text-sm text-muted">
           {{ formatDisplayDate(data.sale_date) }}
         </p>
       </div>
@@ -196,8 +196,8 @@ async function handleReturn(): Promise<void> {
     </UCard>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("sales.registered_by") }}
         </p>
         <p class="font-medium">
@@ -205,8 +205,8 @@ async function handleReturn(): Promise<void> {
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("sales.covers") }}
         </p>
         <p class="font-medium">
@@ -214,8 +214,8 @@ async function handleReturn(): Promise<void> {
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("sales.items_count") }}
         </p>
         <p class="font-medium">
@@ -223,8 +223,8 @@ async function handleReturn(): Promise<void> {
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("sales.total_amount") }}
         </p>
         <p class="font-medium">
@@ -233,17 +233,17 @@ async function handleReturn(): Promise<void> {
       </div>
     </div>
 
-    <div class="border border-neutral-200 rounded p-4 space-y-2">
+    <div class="border border-default rounded p-4 space-y-2">
       <div class="flex items-center justify-between text-sm">
-        <span class="text-neutral-500">{{ $t("sales.subtotal_amount") }}</span>
+        <span class="text-muted">{{ $t("sales.subtotal_amount") }}</span>
         <span>{{ formatPeso(data.subtotal_amount) }}</span>
       </div>
       <div class="flex items-center justify-between text-sm">
-        <span class="text-neutral-500">{{ $t("sales.discount_amount") }}</span>
+        <span class="text-muted">{{ $t("sales.discount_amount") }}</span>
         <span>-{{ formatPeso(data.discount_amount) }}</span>
       </div>
       <div class="flex items-center justify-between text-sm">
-        <span class="text-neutral-500">
+        <span class="text-muted">
           {{ $t("sales.tax_amount_with_rate", { rate: data.tax_rate }) }}
         </span>
         <span>{{ formatPeso(data.tax_amount) }}</span>
@@ -254,8 +254,8 @@ async function handleReturn(): Promise<void> {
       </div>
     </div>
 
-    <div v-if="data.notes" class="border border-neutral-200 rounded p-4">
-      <p class="text-xs text-neutral-500">
+    <div v-if="data.notes" class="border border-default rounded p-4">
+      <p class="text-xs text-muted">
         {{ $t("sales.notes") }}
       </p>
       <p class="mt-1 text-sm">
@@ -271,11 +271,11 @@ async function handleReturn(): Promise<void> {
       <div
         v-for="item in data.items ?? []"
         :key="item.id"
-        class="border border-neutral-200 rounded p-4 space-y-4"
+        class="border border-default rounded p-4 space-y-4"
       >
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("sales.product") }}
             </p>
             <p class="font-medium">
@@ -284,7 +284,7 @@ async function handleReturn(): Promise<void> {
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("sales.quantity") }}
             </p>
             <p class="font-medium">
@@ -293,7 +293,7 @@ async function handleReturn(): Promise<void> {
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("sales.unit_price") }}
             </p>
             <p class="font-medium">
@@ -302,7 +302,7 @@ async function handleReturn(): Promise<void> {
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("sales.item_total") }}
             </p>
             <p class="font-medium">
@@ -320,7 +320,7 @@ async function handleReturn(): Promise<void> {
             <div
               v-for="movement in item.stock_movements"
               :key="movement.id"
-              class="border border-neutral-200 rounded p-3"
+              class="border border-default rounded p-3"
             >
               <div class="flex items-center justify-between gap-3">
                 <p class="font-medium">
@@ -330,7 +330,6 @@ async function handleReturn(): Promise<void> {
                   <UBadge
                     :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'"
                     variant="subtle"
-                    :class="movement.type === 'sale_return' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
                   >
                     {{ $t(`inventory.movement_types.${movement.type}`) }}
                   </UBadge>
@@ -340,7 +339,7 @@ async function handleReturn(): Promise<void> {
 
               <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("sales.quantity") }}
                   </p>
                   <p class="text-sm">
@@ -349,7 +348,7 @@ async function handleReturn(): Promise<void> {
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("inventory.movement_date") }}
                   </p>
                   <p class="text-sm">
@@ -357,7 +356,7 @@ async function handleReturn(): Promise<void> {
                   </p>
                 </div>
               </div>
-              <p v-if="movement.reason" class="mt-3 text-xs text-neutral-500">{{ movement.reason }}</p>
+              <p v-if="movement.reason" class="mt-3 text-xs text-muted">{{ movement.reason }}</p>
             </div>
           </div>
         </div>
@@ -371,7 +370,7 @@ async function handleReturn(): Promise<void> {
             <div
               v-for="movement in item.product_stock_movements"
               :key="movement.id"
-              class="border border-neutral-200 rounded p-3"
+              class="border border-default rounded p-3"
             >
               <div class="flex items-center justify-between gap-3">
                 <p class="font-medium">
@@ -381,7 +380,6 @@ async function handleReturn(): Promise<void> {
                   <UBadge
                     :color="movement.type === 'sale' ? 'error' : movement.type === 'sale_return' ? 'success' : 'warning'"
                     variant="subtle"
-                    :class="movement.type === 'sale_return' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
                   >
                     {{ $t(`inventory.movement_types.${movement.type}`) }}
                   </UBadge>
@@ -391,7 +389,7 @@ async function handleReturn(): Promise<void> {
 
               <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("sales.quantity") }}
                   </p>
                   <p class="text-sm">
@@ -400,7 +398,7 @@ async function handleReturn(): Promise<void> {
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("inventory.movement_date") }}
                   </p>
                   <p class="text-sm">
@@ -408,7 +406,7 @@ async function handleReturn(): Promise<void> {
                   </p>
                 </div>
               </div>
-              <p v-if="movement.reason" class="mt-3 text-xs text-neutral-500">{{ movement.reason }}</p>
+              <p v-if="movement.reason" class="mt-3 text-xs text-muted">{{ movement.reason }}</p>
             </div>
           </div>
         </div>

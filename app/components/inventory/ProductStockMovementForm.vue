@@ -116,8 +116,8 @@ async function onSubmit() {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <UFormField :label="$t('purchases.quantity')" name="quantity" required>
         <UInput v-model.number="state.quantity" type="number" min="0.01" step="0.01" class="w-full" />
-        <p v-if="selectedBatch" class="mt-1 text-xs text-neutral-500">{{ $t('inventory.available_quantity_hint', { quantity: availableStockLabel }) }}</p>
-        <p v-if="exceedsAvailableStock" class="mt-1 text-xs text-red-600">{{ $t('inventory.quantity_exceeds_available', { available: availableStockLabel }) }}</p>
+        <p v-if="selectedBatch" class="mt-1 text-xs text-muted">{{ $t('inventory.available_quantity_hint', { quantity: availableStockLabel }) }}</p>
+        <p v-if="exceedsAvailableStock" class="mt-1 text-xs text-error">{{ $t('inventory.quantity_exceeds_available', { available: availableStockLabel }) }}</p>
       </UFormField>
       <UFormField :label="$t('inventory.movement_date')" name="movement_date">
         <UInput v-model="state.movement_date" type="datetime-local" class="w-full" />

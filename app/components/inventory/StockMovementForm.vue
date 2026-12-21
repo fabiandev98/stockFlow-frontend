@@ -199,14 +199,14 @@ async function onSubmit() {
           step="0.01"
           class="w-full"
         />
-        <p v-if="selectedBatch" class="mt-1 text-xs text-neutral-500">
+        <p v-if="selectedBatch" class="mt-1 text-xs text-muted">
           {{
             $t("inventory.available_quantity_hint", {
               quantity: availableStockLabel,
             })
           }}
         </p>
-        <p v-if="exceedsAvailableStock" class="mt-1 text-xs text-red-600">
+        <p v-if="exceedsAvailableStock" class="mt-1 text-xs text-error">
           {{
             $t("inventory.quantity_exceeds_available", {
               available: availableStockLabel,

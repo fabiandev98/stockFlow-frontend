@@ -309,7 +309,7 @@ async function onSubmit() {
     </div>
 
     <div class="flex items-center justify-between border-t pt-4">
-      <p class="text-sm text-neutral-500">
+      <p class="text-sm text-muted">
         {{ $t("purchases.total_cost") }}
       </p>
       <p class="text-lg font-semibold">

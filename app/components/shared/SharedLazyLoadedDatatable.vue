@@ -263,7 +263,7 @@ const computedColumns = computed(() => {
       <!-- Empty state -->
       <template #empty-state>
         <div class="flex flex-col items-center justify-center py-12">
-          <span class="text-sm text-gray-500">{{ emptyMessage }}</span>
+          <span class="text-sm text-muted">{{ emptyMessage }}</span>
         </div>
       </template>
 
@@ -282,7 +282,7 @@ const computedColumns = computed(() => {
       v-if="data && totalPages > 1"
       class="flex justify-between items-center"
     >
-      <div class="text-sm text-gray-500">
+      <div class="text-sm text-muted">
         {{
           $t("common.pagination_results", {
             from: data.meta.from ?? 0,

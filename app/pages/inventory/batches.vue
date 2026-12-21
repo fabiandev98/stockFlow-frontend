@@ -109,7 +109,6 @@ function batchStatusLabel(status: string): string {
         <UBadge
           :color="batchStatusColor(row.original.status)"
           variant="subtle"
-          :class="row.original.status === 'available' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
         >
           {{ batchStatusLabel(row.original.status) }}
         </UBadge>

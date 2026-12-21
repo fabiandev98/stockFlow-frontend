@@ -189,7 +189,6 @@ async function removeSupplierNote(noteId: number): Promise<void> {
                 <UBadge
                   :color="note.rating === 'good' ? 'success' : note.rating === 'regular' ? 'warning' : 'error'"
                   variant="subtle"
-                  :class="note.rating === 'good' ? 'bg-mint-100 text-mint-900 ring-mint-200' : undefined"
                 >
                   {{ $t(`suppliers.ratings.${note.rating}`) }}
                 </UBadge>

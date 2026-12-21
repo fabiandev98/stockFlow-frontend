@@ -44,37 +44,39 @@
   --color-action-primary-pressed: #0d3d4a;
   --color-action-accent: #2ec4b6;
   --color-text-primary: #102a43;
-  --color-text-secondary: #627d98;
-  --color-text-muted: #829ab1;
+  --color-text-secondary: #486581;
+  --color-text-muted: #526a80;
   --color-text-on-primary: #ffffff;
   --color-text-on-accent: #071d26;
-  --color-focus: #237e8f;
-  --color-success: #136f69;
-  --color-warning: #92400e;
-  --color-danger: #c2413b;
-  --color-info: #2563eb;
+  --color-focus: #1c6f7f;
+  --color-success: #13713a;
+  --color-warning: #a14a08;
+  --color-danger: #b83a34;
+  --color-info: #1d56d8;
 
   --ui-bg: #f7fafc;
   --ui-bg-muted: #edf2f7;
   --ui-bg-elevated: #ffffff;
   --ui-bg-accented: #d9e2ec;
   --ui-bg-inverted: #071d26;
-  --ui-text-dimmed: #9fb3c8;
-  --ui-text-muted: #829ab1;
-  --ui-text-toned: #627d98;
-  --ui-text: #486581;
+  /* Text tones meet WCAG AA (4.5:1) on the app background; dimmed is for placeholders. */
+  --ui-text-dimmed: #6b839b;
+  --ui-text-muted: #526a80;
+  --ui-text-toned: #486581;
+  --ui-text: #334e68;
   --ui-text-highlighted: #102a43;
   --ui-text-inverted: #ffffff;
-  --ui-border: #d9e2ec;
+  --ui-border: #cfdae5;
   --ui-border-muted: #d9e2ec;
-  --ui-border-accented: #bcccdc;
+  --ui-border-accented: #7a92a9;
   --ui-border-inverted: #071d26;
+  /* State colors also meet 4.5:1 as badge text over their own 10% tint. */
   --ui-primary: #0f4c5c;
-  --ui-secondary: #237e8f;
-  --ui-success: #136f69;
-  --ui-info: #2563eb;
-  --ui-warning: #92400e;
-  --ui-error: #c2413b;
+  --ui-secondary: #1c6f7f;
+  --ui-success: #13713a;
+  --ui-info: #1d56d8;
+  --ui-warning: #a14a08;
+  --ui-error: #b83a34;
   --ui-radius: 0.625rem;
   --ui-container: 90rem;
   --ui-header-height: --spacing(16);
@@ -88,19 +90,27 @@ body {
 }
 
 .dark {
-  --ui-bg: #071d26;
-  --ui-bg-muted: #0d3d4a;
-  --ui-bg-elevated: #102a43;
-  --ui-bg-accented: #14697a;
+  --ui-bg: #0a1b23;
+  --ui-bg-muted: #10262f;
+  --ui-bg-elevated: #17323d;
+  --ui-bg-accented: #22444f;
   --ui-bg-inverted: #ffffff;
-  --ui-text-dimmed: #a7d3db;
-  --ui-text-muted: #d3e9ed;
-  --ui-text-toned: #e9f4f6;
-  --ui-text: #ffffff;
+  --ui-text-dimmed: #8099a5;
+  --ui-text-muted: #a3b8c2;
+  --ui-text-toned: #c5d4db;
+  --ui-text: #dde8ed;
   --ui-text-highlighted: #ffffff;
-  --ui-text-inverted: #071d26;
-  --ui-border: #0d3d4a;
-  --ui-border-muted: #0d3d4a;
-  --ui-border-accented: #14697a;
+  --ui-text-inverted: #0a1b23;
+  --ui-border: #29495a;
+  --ui-border-muted: #1d3744;
+  --ui-border-accented: #54798a;
   --ui-border-inverted: #ffffff;
+
+  /* The light-mode teal is unreadable on the dark background (1.8:1). */
+  --ui-primary: #55d2c7;
+  --ui-secondary: #77b8c4;
+  --ui-success: #5fd08a;
+  --ui-info: #7cb0f7;
+  --ui-warning: #f0b849;
+  --ui-error: #f58a85;
 }

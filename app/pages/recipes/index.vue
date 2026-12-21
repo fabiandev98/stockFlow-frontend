@@ -29,7 +29,6 @@ const columns: TableColumn<Recipe>[] = [
         <UBadge
           :color="row.original.target_food_cost_percentage && row.original.food_cost_percentage > Number(row.original.target_food_cost_percentage) ? 'error' : 'success'"
           variant="subtle"
-          :class="row.original.target_food_cost_percentage && row.original.food_cost_percentage > Number(row.original.target_food_cost_percentage) ? 'bg-error/10 text-error ring-error/25' : 'bg-mint-100 text-mint-900 ring-mint-200'"
         >
           {{ Number(row.original.food_cost_percentage).toFixed(2) }}%
         </UBadge>

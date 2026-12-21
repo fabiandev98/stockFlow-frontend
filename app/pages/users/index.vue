@@ -137,23 +137,23 @@ async function handleDelete(
         <div class="">
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <span class="font-medium text-gray-700">{{ t('common.id') }}:</span>
+              <span class="font-medium text-toned">{{ t('common.id') }}:</span>
               <span class="ml-2">{{ row.original.id }}</span>
             </div>
             <div>
-              <span class="font-medium text-gray-700">{{ t('users.name') }}:</span>
+              <span class="font-medium text-toned">{{ t('users.name') }}:</span>
               <span class="ml-2">{{ row.original.name }}</span>
             </div>
             <div>
-              <span class="font-medium text-gray-700">{{ t('users.email') }}:</span>
+              <span class="font-medium text-toned">{{ t('users.email') }}:</span>
               <span class="ml-2">{{ row.original.email }}</span>
             </div>
             <div>
-              <span class="font-medium text-gray-700">{{ t('users.role') }}:</span>
+              <span class="font-medium text-toned">{{ t('users.role') }}:</span>
               <span class="ml-2">{{ row.original.role.name }}</span>
             </div>
             <div v-if="row.original.created_at">
-              <span class="font-medium text-gray-700">{{ t('common.created_at') }}:</span>
+              <span class="font-medium text-toned">{{ t('common.created_at') }}:</span>
               <span class="ml-2">{{ new Date(row.original.created_at).toLocaleString() }}</span>
             </div>
           </div>

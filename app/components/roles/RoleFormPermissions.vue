@@ -35,7 +35,7 @@ function togglePermission(id: Permission, checked: boolean) {
           <div
             v-for="permissionModule in column"
             :key="permissionModule.module"
-            class="p-2 mb-2 rounded-md border border-neutral-300"
+            class="p-2 mb-2 rounded-md border border-default"
           >
             <p class="text-center m-0 uppercase font-medium">
               {{ permissionModule.module }}

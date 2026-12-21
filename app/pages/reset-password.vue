@@ -101,7 +101,7 @@ async function handleSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <UContainer class="flex items-center justify-center px-4 sm:px-6 lg:px-8">
-    <div class="w-full max-w-md bg-white dark:bg-gray-900 rounded-lg p-6">
+    <div class="w-full max-w-md bg-elevated rounded-lg p-6">
       <h1 class="text-2xl font-semibold text-center mb-6">
         {{ $t("auth.reset_password") }}
       </h1>

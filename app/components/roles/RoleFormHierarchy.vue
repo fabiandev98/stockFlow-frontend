@@ -99,7 +99,7 @@ function drop(droppedPosition: number): void {
 }
 </script>
 <template>
-  <ul class="slist p-1 border rounded border-neutral-300">
+  <ul class="slist p-1 border rounded border-default">
     <li
       v-for="(role, index) in availableRoles"
       :key="role.id"
@@ -107,13 +107,13 @@ function drop(droppedPosition: number): void {
       :draggable="role.id === selected"
       :class="[
         {
-          'bg-neutral-100': !dragging,
-          'bg-sky-600 text-white': role.id === selected,
-          'border border-dashed border-mint-900':
+          'bg-muted': !dragging,
+          'bg-primary text-inverted': role.id === selected,
+          'border border-dashed border-primary':
             dragging && role.id !== selected && role.hierarchy > userHierarchy,
-          'bg-mint-100':
+          'bg-primary/10':
             dragging && iDragging !== index && role.hierarchy > userHierarchy,
-          'bg-mint-300':
+          'bg-primary/25':
             dragging && iEnter === role.id && role.hierarchy > userHierarchy,
         },
       ]"

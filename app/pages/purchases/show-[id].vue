@@ -57,7 +57,7 @@ function quantity(
         <h1 class="text-2xl font-semibold">
           {{ title }}
         </h1>
-        <p class="text-sm text-neutral-500">
+        <p class="text-sm text-muted">
           {{ formatDisplayDate(data.purchase_date) }}
         </p>
       </div>
@@ -68,8 +68,8 @@ function quantity(
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("purchases.supplier") }}
         </p>
         <p class="font-medium">
@@ -77,8 +77,8 @@ function quantity(
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("purchases.registered_by") }}
         </p>
         <p class="font-medium">
@@ -86,8 +86,8 @@ function quantity(
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("purchases.items_count") }}
         </p>
         <p class="font-medium">
@@ -95,8 +95,8 @@ function quantity(
         </p>
       </div>
 
-      <div class="border border-neutral-200 rounded p-4">
-        <p class="text-xs text-neutral-500">
+      <div class="border border-default rounded p-4">
+        <p class="text-xs text-muted">
           {{ $t("purchases.total_cost") }}
         </p>
         <p class="font-medium">
@@ -105,8 +105,8 @@ function quantity(
       </div>
     </div>
 
-    <div v-if="data.notes" class="border border-neutral-200 rounded p-4">
-      <p class="text-xs text-neutral-500">
+    <div v-if="data.notes" class="border border-default rounded p-4">
+      <p class="text-xs text-muted">
         {{ $t("purchases.notes") }}
       </p>
       <p class="mt-1 text-sm">
@@ -122,11 +122,11 @@ function quantity(
       <div
         v-for="item in data.items ?? []"
         :key="item.id"
-        class="border border-neutral-200 rounded p-4 space-y-4"
+        class="border border-default rounded p-4 space-y-4"
       >
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ item.product ? $t("purchases.product") : $t("purchases.material") }}
             </p>
             <p class="font-medium">
@@ -139,7 +139,7 @@ function quantity(
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("purchases.quantity") }}
             </p>
             <p class="font-medium">
@@ -148,7 +148,7 @@ function quantity(
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("purchases.unit_cost") }}
             </p>
             <p class="font-medium">
@@ -157,7 +157,7 @@ function quantity(
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("purchases.item_total") }}
             </p>
             <p class="font-medium">
@@ -166,7 +166,7 @@ function quantity(
           </div>
 
           <div>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-muted">
               {{ $t("purchases.expiration_date") }}
             </p>
             <p class="font-medium">
@@ -188,7 +188,7 @@ function quantity(
             <div
               v-for="batch in item.stock_batches"
               :key="batch.id"
-              class="border border-neutral-200 rounded p-3"
+              class="border border-default rounded p-3"
             >
               <div class="flex items-center justify-between gap-3">
                 <p class="font-medium">
@@ -201,7 +201,7 @@ function quantity(
 
               <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.initial_quantity") }}
                   </p>
                   <p class="text-sm">
@@ -210,7 +210,7 @@ function quantity(
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.available_quantity") }}
                   </p>
                   <p class="text-sm">
@@ -219,7 +219,7 @@ function quantity(
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.expiration_date") }}
                   </p>
                   <p class="text-sm">
@@ -244,7 +244,7 @@ function quantity(
             <div
               v-for="batch in item.product_batches"
               :key="batch.id"
-              class="border border-neutral-200 rounded p-3"
+              class="border border-default rounded p-3"
             >
               <div class="flex items-center justify-between gap-3">
                 <p class="font-medium">
@@ -257,7 +257,7 @@ function quantity(
 
               <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.initial_quantity") }}
                   </p>
                   <p class="text-sm">
@@ -266,7 +266,7 @@ function quantity(
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.available_quantity") }}
                   </p>
                   <p class="text-sm">
@@ -275,7 +275,7 @@ function quantity(
                 </div>
 
                 <div>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-xs text-muted">
                     {{ $t("purchases.expiration_date") }}
                   </p>
                   <p class="text-sm">
