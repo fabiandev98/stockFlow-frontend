@@ -29,6 +29,12 @@
     "search_failed": "No se pudo buscar. Intenta de nuevo.",
     "no_results": "Sin resultados",
     "search_more": "Mostrando {shown} de {total}. Escribe para encontrar los demás.",
+    "unsaved_changes": {
+      "title": "Tienes cambios sin guardar",
+      "message": "Si sales ahora, se perderá lo que escribiste.",
+      "leave": "Salir sin guardar",
+      "stay": "Seguir editando"
+    },
     "crud": {
       "resource_created": "{resource} creado",
       "resource_created_description": "{resource} se ha creado exitosamente.",
@@ -317,10 +323,31 @@
   "products": {
     "menu_title": "Productos",
     "index": "Lista de productos",
+    "create": "Crear producto",
+    "save": "Guardar cambios",
+    "is_active_help": "Los productos inactivos no aparecen al registrar ventas.",
+    "compositions_help": "Lo que se descuenta del inventario por cada unidad vendida.",
+    "sections": {
+      "kind": "¿Cómo se vende?",
+      "kind_help": "Define de dónde sale el stock de este producto.",
+      "basics": "Datos básicos",
+      "basics_help": "Cómo se llama, dónde se agrupa y cuánto cuesta."
+    },
+    "kind": {
+      "composed": "Se prepara",
+      "composed_help": "Lleva una receta. Cada venta descuenta sus materiales.",
+      "simple": "Se vende tal cual",
+      "simple_help": "Se compra listo, como una gaseosa. Su stock viene de las compras."
+    },
+    "validation": {
+      "name": "Escribe un nombre de al menos 2 letras.",
+      "sale_price": "Escribe un precio de 0 o más.",
+      "material": "Elige un material.",
+      "quantity": "La cantidad debe ser 0,01 o más."
+    },
     "name": "Nombre",
     "category": "Categoría",
     "sale_price": "Precio de venta",
-    "formatted_sale_price": "Precio formateado",
     "type": "Tipo",
     "product_type": "Tipo de producto",
     "assign_fefo": "Asignar FEFO",
@@ -329,9 +356,7 @@
     "is_composed": "Se compone de materiales",
     "composed": "Compuesto",
     "simple": "Simple",
-    "composed_help": "Este producto descuenta materiales cuando se vende.",
     "duplicate_composition_material": "Un material solo puede agregarse una vez.",
-    "simple_help": "Este producto se compra y se vende directamente. Su stock viene de las compras.",
     "available_to_sell": "Disponible para vender",
     "is_active": "Activo",
     "active": "Activo",
@@ -346,7 +371,6 @@
     "hints": {
       "name": "Nombre visible en ventas, compras y reportes.",
       "sale_price": "Precio por defecto al registrar ventas.",
-      "product_type": "Simple se compra directo; compuesto consume materiales.",
       "composition_material": "Material que se descuenta cuando se vende este producto.",
       "quantity_required": "Cantidad de material necesaria para producir una unidad."
     }

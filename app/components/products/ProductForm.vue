@@ -11,9 +11,12 @@ import {
   useProductModule,
   useRemoteOptions,
   useToast,
+  useUnsavedChanges,
 } from "#imports";
+import { PERMISSION } from "~/constants/permissions";
 import type { Product, ProductPayload } from "~/types/product";
 import { formatPeso } from "~/utils/currency-format";
+import { focusFirstError } from "~/utils/form-errors";
 
 interface ProductFormComposition {
   key: number;
@@ -55,32 +58,34 @@ const materials = await useRemoteOptions(
 
 const schema = z.object({
   product_category_id: z.number().nullable(),
-  name: z.string().min(2),
-  sale_price: z.number().min(0),
+  name: z.string().trim().min(2, t("products.validation.name")),
+  sale_price: z
+    .number({ error: t("products.validation.sale_price") })
+    .min(0, t("products.validation.sale_price")),
   is_composed: z.boolean(),
   is_active: z.boolean(),
   compositions: z.array(
     z.object({
       material_id: z.number().nullable(),
-      quantity_required: z.number().min(0.01),
+      quantity_required: z
+        .number({ error: t("products.validation.quantity") })
+        .min(0.01, t("products.validation.quantity")),
       unit: z.string().min(1),
     })
   ),
-}).refine(
-  (data) =>
-    !data.is_composed ||
-    (data.compositions.length > 0 &&
-      data.compositions.every((composition) => composition.material_id !== null)),
-  {
-    path: ["compositions"],
-    message: "Composed products require at least one material",
-  }
-).superRefine((data, context) => {
+}).superRefine((data, context) => {
   if (!data.is_composed) return;
 
   const selectedIds = new Set<number>();
   data.compositions.forEach((composition, index) => {
-    if (composition.material_id === null) return;
+    if (composition.material_id === null) {
+      context.addIssue({
+        code: "custom",
+        message: t("products.validation.material"),
+        path: ["compositions", index, "material_id"],
+      });
+      return;
+    }
 
     if (selectedIds.has(composition.material_id)) {
       context.addIssue({
@@ -128,7 +133,13 @@ const state = reactive<{
     ) ?? [createComposition()],
 });
 
-const canAddComposition = computed(() => state.compositions.filter((composition) => composition.material_id !== null).length < materials.initial.total);
+const { markSaved } = useUnsavedChanges(state);
+
+const canAddComposition = computed(
+  () =>
+    state.compositions.filter((composition) => composition.material_id !== null)
+      .length < materials.initial.total
+);
 const formattedSalePrice = computed<string>(() => formatPeso(state.sale_price));
 const productKind = computed<ProductKind>({
   get: () => (state.is_composed ? "composed" : "simple"),
@@ -137,14 +148,17 @@ const productKind = computed<ProductKind>({
   },
 });
 const productKindItems = computed(() => [
-  { label: t("products.composed"), value: "composed" },
-  { label: t("products.simple"), value: "simple" },
+  {
+    label: t("products.kind.composed"),
+    description: t("products.kind.composed_help"),
+    value: "composed",
+  },
+  {
+    label: t("products.kind.simple"),
+    description: t("products.kind.simple_help"),
+    value: "simple",
+  },
 ]);
-const productKindHelp = computed<string>(() =>
-  state.is_composed
-    ? t("products.composed_help")
-    : t("products.simple_help")
-);
 
 function handleMaterialChange({ index, materialId }: { index: number; materialId: number | null }): void {
   const material = materials.find(materialId);
@@ -203,18 +217,8 @@ async function onSubmit() {
       color: "success",
     });
 
+    markSaved();
     emit("success", result);
-
-    if (!isUpdating.value) {
-      Object.assign(state, {
-        product_category_id: null,
-        name: "",
-        sale_price: 0,
-        is_composed: true,
-        is_active: true,
-        compositions: [createComposition()],
-      });
-    }
   } catch (error: unknown) {
     toast.add({
       title: t("common.generic_error_title"),
@@ -235,103 +239,110 @@ async function onSubmit() {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-5" @submit="onSubmit">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <UFormField name="name">
-        <template #label>
-          <SharedFormFieldLabel
+  <!-- "relative" keeps the hidden inputs of radios and switches inside the scroll area. -->
+  <UForm
+    :schema="schema"
+    :state="state"
+    class="relative space-y-6"
+    @submit="onSubmit"
+    @error="focusFirstError"
+  >
+    <div class="max-w-4xl space-y-6">
+      <SharedFormSection
+        :title="$t('products.sections.kind')"
+        :description="$t('products.sections.kind_help')"
+      >
+        <UFormField name="is_composed">
+          <URadioGroup
+            v-model="productKind"
+            :items="productKindItems"
+            variant="card"
+            :aria-label="$t('products.product_type')"
+            :ui="{ fieldset: 'grid gap-3 sm:grid-cols-2', item: 'cursor-pointer' }"
+          />
+        </UFormField>
+      </SharedFormSection>
+
+      <SharedFormSection
+        :title="$t('products.sections.basics')"
+        :description="$t('products.sections.basics_help')"
+      >
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <UFormField
             :label="$t('products.name')"
-            :hint="$t('products.hints.name')"
+            :help="$t('products.hints.name')"
+            name="name"
             required
-          />
-        </template>
-        <UInput v-model="state.name" class="w-full" />
-      </UFormField>
+          >
+            <UInput v-model="state.name" class="w-full" />
+          </UFormField>
 
-      <UFormField :label="$t('products.category')" name="product_category_id">
-        <SharedRemoteSelect
-          v-model="state.product_category_id"
-          :source="categories"
-          :label="(category) => category.name"
-        />
-      </UFormField>
-    </div>
+          <UFormField
+            :label="$t('products.category')"
+            name="product_category_id"
+          >
+            <SharedRemoteSelect
+              v-model="state.product_category_id"
+              :source="categories"
+              :label="(category) => category.name"
+            />
+          </UFormField>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-      <UFormField name="sale_price">
-        <template #label>
-          <SharedFormFieldLabel
+          <UFormField
             :label="$t('products.sale_price')"
-            :hint="$t('products.hints.sale_price')"
+            :help="`${formattedSalePrice} · ${$t('products.hints.sale_price')}`"
+            name="sale_price"
             required
-          />
-        </template>
-        <UInput
-          v-model.number="state.sale_price"
-          type="number"
-          min="0"
-          step="0.01"
-          class="w-full"
-        />
-      </UFormField>
+          >
+            <UInput
+              v-model.number="state.sale_price"
+              type="number"
+              min="0"
+              step="0.01"
+              icon="i-lucide-dollar-sign"
+              class="w-full"
+            />
+          </UFormField>
+        </div>
 
-      <div>
-        <p class="text-xs text-muted">
-          {{ $t("products.formatted_sale_price") }}
-        </p>
-        <p class="font-medium">
-          {{ formattedSalePrice }}
-        </p>
-      </div>
+        <UFormField name="is_active">
+          <USwitch
+            v-model="state.is_active"
+            :label="$t('products.is_active')"
+            :description="$t('products.is_active_help')"
+          />
+        </UFormField>
+      </SharedFormSection>
+
+      <SharedMaterialCompositionList
+        v-if="state.is_composed"
+        :items="state.compositions"
+        :materials="materials"
+        :title="$t('products.compositions')"
+        :description="$t('products.compositions_help')"
+        :add-label="$t('products.add_composition')"
+        :material-label="$t('products.material')"
+        :quantity-label="$t('products.quantity_required')"
+        :unit-label="$t('products.unit')"
+        :action-label="$t('common.delete')"
+        quantity-key="quantity_required"
+        field-prefix="compositions"
+        :can-add="canAddComposition"
+        prevent-duplicates
+        :minimum="0.01"
+        :step="0.01"
+        @add="addComposition"
+        @remove="removeComposition"
+        @update:items="updateCompositions"
+        @material-change="handleMaterialChange"
+      />
     </div>
 
-    <UFormField name="is_active">
-      <UCheckbox v-model="state.is_active" :label="$t('products.is_active')" />
-    </UFormField>
-
-    <UFormField name="is_composed">
-      <template #label>
-        <SharedFormFieldLabel
-          :label="$t('products.product_type')"
-          :hint="$t('products.hints.product_type')"
-        />
-      </template>
-      <USelect
-        v-model="productKind"
-        :items="productKindItems"
-        value-key="value"
-        label-key="label"
-        class="w-full md:max-w-sm"
-      />
-      <p class="text-sm text-muted mt-2">
-        {{ productKindHelp }}
-      </p>
-    </UFormField>
-
-    <SharedMaterialCompositionList
-      v-if="state.is_composed"
-      :items="state.compositions"
-      :materials="materials"
-      :title="$t('products.compositions')"
-      :add-label="$t('products.add_composition')"
-      :material-label="$t('products.material')"
-      :quantity-label="$t('products.quantity_required')"
-      :unit-label="$t('products.unit')"
-      :action-label="$t('common.delete')"
-      quantity-key="quantity_required"
-      field-prefix="compositions"
-      :can-add="canAddComposition"
-      prevent-duplicates
-      :minimum="0.01"
-      :step="0.01"
-      @add="addComposition"
-      @remove="removeComposition"
-      @update:items="updateCompositions"
-      @material-change="handleMaterialChange"
+    <SharedFormActions
+      :submit-label="isUpdating ? $t('products.save') : $t('products.create')"
+      :loading="isSubmitting"
+      cancel-to="/products"
+      :cancel-permission="PERMISSION.PRODUCTS_READ"
     />
-
-    <UButton type="submit" :loading="isSubmitting" color="primary">
-      {{ isUpdating ? $t("common.save_changes") : $t("common.submit") }}
-    </UButton>
   </UForm>
 </template>

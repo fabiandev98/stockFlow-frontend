@@ -29,6 +29,12 @@
     "search_failed": "The search failed. Try again.",
     "no_results": "No results",
     "search_more": "Showing {shown} of {total}. Type to find the rest.",
+    "unsaved_changes": {
+      "title": "You have unsaved changes",
+      "message": "If you leave now, what you entered will be lost.",
+      "leave": "Leave without saving",
+      "stay": "Keep editing"
+    },
     "crud": {
       "resource_created": "{resource} created",
       "resource_created_description": "{resource} has been successfully created.",
@@ -317,10 +323,31 @@
   "products": {
     "menu_title": "Products",
     "index": "Product list",
+    "create": "Create product",
+    "save": "Save changes",
+    "is_active_help": "Inactive products are not listed when registering sales.",
+    "compositions_help": "What is taken from stock for each unit sold.",
+    "sections": {
+      "kind": "How is it sold?",
+      "kind_help": "Defines where this product's stock comes from.",
+      "basics": "Basic details",
+      "basics_help": "Its name, category and price."
+    },
+    "kind": {
+      "composed": "It is prepared",
+      "composed_help": "It has a recipe. Each sale consumes its materials.",
+      "simple": "It is sold as is",
+      "simple_help": "It is bought ready to sell, like a soda. Its stock comes from purchases."
+    },
+    "validation": {
+      "name": "Enter a name with at least 2 letters.",
+      "sale_price": "Enter a price of 0 or more.",
+      "material": "Choose a material.",
+      "quantity": "The quantity must be 0.01 or more."
+    },
     "name": "Name",
     "category": "Category",
     "sale_price": "Sale price",
-    "formatted_sale_price": "Formatted price",
     "type": "Type",
     "product_type": "Product type",
     "assign_fefo": "Assign FEFO",
@@ -329,9 +356,7 @@
     "is_composed": "Composed from materials",
     "composed": "Composed",
     "simple": "Simple",
-    "composed_help": "This product consumes materials when it is sold.",
     "duplicate_composition_material": "A material can only be added once.",
-    "simple_help": "This product is purchased and sold directly. Its stock comes from purchases.",
     "available_to_sell": "Available to sell",
     "is_active": "Active",
     "active": "Active",
@@ -346,7 +371,6 @@
     "hints": {
       "name": "Name shown in sales, purchases, and reports.",
       "sale_price": "Default price used when registering sales.",
-      "product_type": "Simple products are bought directly; composed products consume materials.",
       "composition_material": "Material consumed when this product is sold.",
       "quantity_required": "Amount of material needed to produce one unit of this product."
     }
