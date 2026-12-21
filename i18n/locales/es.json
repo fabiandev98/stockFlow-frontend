@@ -468,6 +468,29 @@
     }
   },
   "sales": {
+    "search_product": "Agregar producto",
+    "search_product_placeholder": "Busca un producto para agregarlo",
+    "no_products_in_stock": "Ningún producto con stock coincide.",
+    "no_items": "Aún no hay productos. Búscalos arriba para agregarlos.",
+    "price_each": "{price} c/u",
+    "available": "Disponible: {quantity}",
+    "only_available": "Solo hay {quantity} disponibles",
+    "sections": {
+      "products": "¿Qué se vendió?",
+      "products_help": "Solo aparecen los productos con stock. Si eliges uno que ya está en la lista, se suma una unidad.",
+      "payment": "Descuento e impuesto",
+      "payment_help": "Déjalos en 0 si no aplican.",
+      "details": "Detalles de la venta",
+      "details_help": "Cuándo fue y a cuántas personas se atendió."
+    },
+    "validation": {
+      "sale_date": "Elige la fecha de la venta.",
+      "covers": "Escribe un número entero de 1 o más, o déjalo vacío.",
+      "discount_amount": "Escribe un descuento de 0 o más.",
+      "tax_rate": "Escribe un porcentaje entre 0 y 100.",
+      "quantity": "Escribe un número entero de 1 o más.",
+      "items": "Agrega al menos un producto."
+    },
     "menu_title": "Ventas",
     "index": "Lista de ventas",
     "resource_name": "Venta",

@@ -468,6 +468,29 @@
     }
   },
   "sales": {
+    "search_product": "Add product",
+    "search_product_placeholder": "Search for a product to add it",
+    "no_products_in_stock": "No product in stock matches.",
+    "no_items": "No products yet. Search for them above to add them.",
+    "price_each": "{price} each",
+    "available": "Available: {quantity}",
+    "only_available": "Only {quantity} available",
+    "sections": {
+      "products": "What was sold?",
+      "products_help": "Only products in stock are listed. Choosing one that is already listed adds one unit.",
+      "payment": "Discount and tax",
+      "payment_help": "Leave them at 0 if they do not apply.",
+      "details": "Sale details",
+      "details_help": "When it happened and how many people were served."
+    },
+    "validation": {
+      "sale_date": "Choose the sale date.",
+      "covers": "Enter a whole number of 1 or more, or leave it empty.",
+      "discount_amount": "Enter a discount of 0 or more.",
+      "tax_rate": "Enter a percentage between 0 and 100.",
+      "quantity": "Enter a whole number of 1 or more.",
+      "items": "Add at least one product."
+    },
     "menu_title": "Sales",
     "index": "Sale list",
     "resource_name": "Sale",

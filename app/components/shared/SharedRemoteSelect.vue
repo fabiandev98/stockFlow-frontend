@@ -19,8 +19,10 @@ const props = withDefaults(
     /** Records already used in other rows: shown, but not selectable. */
     takenIds?: (number | null)[];
     placeholder?: string;
+    /** Shown when nothing matches, e.g. if the source leaves some records out. */
+    emptyText?: string;
   }>(),
-  { description: undefined, takenIds: () => [], placeholder: undefined }
+  { description: undefined, takenIds: () => [], placeholder: undefined, emptyText: undefined }
 );
 
 const emit = defineEmits<{ "update:modelValue": [id: number] }>();
@@ -115,7 +117,7 @@ onBeforeUnmount(() => {
     <template #empty>
       <template v-if="status === 'searching'">{{ $t("common.searching") }}</template>
       <template v-else-if="status === 'failed'">{{ $t("common.search_failed") }}</template>
-      <template v-else>{{ $t("common.no_results") }}</template>
+      <template v-else>{{ emptyText ?? $t("common.no_results") }}</template>
     </template>
 
     <template #content-bottom>
