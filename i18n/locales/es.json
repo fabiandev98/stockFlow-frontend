@@ -23,6 +23,12 @@
     "expires_on": "Vence",
     "filter": "Filtrar",
     "search": "Buscar",
+    "search_placeholder": "Escribe para buscar…",
+    "select_placeholder": "Selecciona una opción",
+    "searching": "Buscando…",
+    "search_failed": "No se pudo buscar. Intenta de nuevo.",
+    "no_results": "Sin resultados",
+    "search_more": "Mostrando {shown} de {total}. Escribe para encontrar los demás.",
     "crud": {
       "resource_created": "{resource} creado",
       "resource_created_description": "{resource} se ha creado exitosamente.",

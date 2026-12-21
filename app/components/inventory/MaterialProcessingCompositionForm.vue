@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, navigateTo, reactive, ref, useAsyncData, useI18n, useInventoryModule, useLocalePath, useMaterialModule, useToast } from "#imports";
+import { computed, navigateTo, reactive, ref, useAsyncData, useI18n, useInventoryModule, useLocalePath, useMaterialModule, useRemoteOptions, useToast } from "#imports";
 import { FetchError } from "ofetch";
 import type { Material, ProcessedMaterialComponent } from "~/types/material";
 import type { StockBatch } from "~/types/purchase";
@@ -20,10 +20,10 @@ const selectedMaterialId = ref<number | null>(null);
 const nextKey = ref(1);
 const items = ref<ProcessingItem[]>([]);
 const state = reactive({ processed_at: todayInputDate(), notes: null as string | null });
-const { data: materials } = await useAsyncData("material-processing-materials", () => fetchMaterials({}));
+const processedMaterials = await useRemoteOptions("material-processing-materials", (filters) => fetchMaterials({ filters: { processing_type: "processed", ...filters } }));
 const { data: stockBatches } = await useAsyncData("material-processing-stock-batches", () => fetchStockBatches({ filters: { status: "available" }, perPage: 250 }));
 
-const availableMaterials = computed(() => (materials.value?.data ?? []).filter((material) => material.processing_type === "processed" && !items.value.some((item) => item.material.id === material.id)));
+const addedMaterialIds = computed(() => items.value.map((item) => item.material.id));
 const batches = computed<StockBatch[]>(() => stockBatches.value?.data ?? []);
 function components(item: ProcessingItem): ProcessedMaterialComponent[] { return item.material.processing_components ?? []; }
 function expected(component: ProcessedMaterialComponent, item: ProcessingItem): number { return Math.round(Number(component.quantity_per_unit) * item.output_quantity * 10000) / 10000; }
@@ -96,7 +96,7 @@ async function submit(): Promise<void> {
   <form class="space-y-6" @submit.prevent="submit">
     <div class="rounded-xl border border-default p-5">
       <div class="grid gap-4 md:grid-cols-2">
-        <UFormField :label="$t('inventory.processed_material')"><USelect v-model="selectedMaterialId" :items="availableMaterials" value-key="id" label-key="name" :placeholder="$t('inventory.select_processed_material')" :loading="loadingMaterialId !== null" class="w-full" @update:model-value="addProcessedMaterial" /></UFormField>
+        <UFormField :label="$t('inventory.processed_material')"><SharedRemoteSelect v-model="selectedMaterialId" :source="processedMaterials" :label="(material) => material.name" :taken-ids="addedMaterialIds" :placeholder="$t('inventory.select_processed_material')" :loading="loadingMaterialId !== null" @update:model-value="addProcessedMaterial" /></UFormField>
         <UFormField :label="$t('inventory.movement_date')" required><UInput v-model="state.processed_at" type="date" class="w-full" /></UFormField>
       </div>
     </div>

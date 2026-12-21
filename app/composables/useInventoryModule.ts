@@ -56,6 +56,10 @@ export function useInventoryModule() {
     return await inventoryRepo.stockBatches([queryString, perPage].filter(Boolean).join("&"));
   }
 
+  async function fetchStockBatchById(id: number): Promise<InventoryStockBatch> {
+    return await inventoryRepo.stockBatchById(id);
+  }
+
   async function fetchStockMovements(params: {
     page?: number;
     filters?: Record<string, string | number | boolean>;
@@ -74,6 +78,10 @@ export function useInventoryModule() {
     const queryString = buildQueryString(params);
     const perPage = params.perPage ? `per_page=${params.perPage}` : "";
     return await inventoryRepo.productBatches([queryString, perPage].filter(Boolean).join("&"));
+  }
+
+  async function fetchProductBatchById(id: number): Promise<ProductBatch> {
+    return await inventoryRepo.productBatchById(id);
   }
 
   async function fetchProductStockMovements(params: {
@@ -121,8 +129,10 @@ export function useInventoryModule() {
     fetchInventoryAlerts,
     fetchExpiredStockBatches,
     fetchStockBatches,
+    fetchStockBatchById,
     fetchStockMovements,
     fetchProductBatches,
+    fetchProductBatchById,
     fetchProductStockMovements,
     fetchProductWasteMovements,
     createStockMovement,

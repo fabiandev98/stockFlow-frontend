@@ -5,14 +5,13 @@ import {
   computed,
   reactive,
   ref,
-  useAsyncData,
   useI18n,
   useMaterialModule,
   useProductCategoryModule,
   useProductModule,
+  useRemoteOptions,
   useToast,
 } from "#imports";
-import type { Material } from "~/types/material";
 import type { Product, ProductPayload } from "~/types/product";
 import { formatPeso } from "~/utils/currency-format";
 
@@ -43,11 +42,15 @@ const isUpdating = computed<boolean>(() => !!props.product);
 const isSubmitting = ref<boolean>(false);
 const nextCompositionKey = ref<number>(1);
 
-const { data: categories } = await useAsyncData("product-form-categories", () =>
-  fetchProductCategories({})
+const categories = await useRemoteOptions(
+  "product-form-categories",
+  (filters) => fetchProductCategories({ filters }),
+  [props.product?.category]
 );
-const { data: materials } = await useAsyncData("product-form-materials", () =>
-  fetchMaterials({})
+const materials = await useRemoteOptions(
+  "product-form-materials",
+  (filters) => fetchMaterials({ filters }),
+  props.product?.compositions?.map((composition) => composition.material)
 );
 
 const schema = z.object({
@@ -125,8 +128,7 @@ const state = reactive<{
     ) ?? [createComposition()],
 });
 
-const materialItems = computed<Material[]>(() => materials.value?.data ?? []);
-const canAddComposition = computed(() => state.compositions.filter((composition) => composition.material_id !== null).length < materialItems.value.length);
+const canAddComposition = computed(() => state.compositions.filter((composition) => composition.material_id !== null).length < materials.initial.total);
 const formattedSalePrice = computed<string>(() => formatPeso(state.sale_price));
 const productKind = computed<ProductKind>({
   get: () => (state.is_composed ? "composed" : "simple"),
@@ -145,7 +147,7 @@ const productKindHelp = computed<string>(() =>
 );
 
 function handleMaterialChange({ index, materialId }: { index: number; materialId: number | null }): void {
-  const material = materialItems.value.find((item) => item.id === materialId);
+  const material = materials.find(materialId);
   if (material) {
     state.compositions[index].unit = material.unit;
   }
@@ -247,12 +249,10 @@ async function onSubmit() {
       </UFormField>
 
       <UFormField :label="$t('products.category')" name="product_category_id">
-        <USelect
+        <SharedRemoteSelect
           v-model="state.product_category_id"
-          :items="categories?.data ?? []"
-          value-key="id"
-          label-key="name"
-          class="w-full"
+          :source="categories"
+          :label="(category) => category.name"
         />
       </UFormField>
     </div>
@@ -311,7 +311,7 @@ async function onSubmit() {
     <SharedMaterialCompositionList
       v-if="state.is_composed"
       :items="state.compositions"
-      :materials="materialItems"
+      :materials="materials"
       :title="$t('products.compositions')"
       :add-label="$t('products.add_composition')"
       :material-label="$t('products.material')"

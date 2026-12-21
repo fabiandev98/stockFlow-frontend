@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, reactive, ref, useAsyncData, useI18n, useMaterialModule, useRecipeModule, useToast } from "#imports";
+import { computed, reactive, ref, useI18n, useMaterialModule, useRecipeModule, useRemoteOptions, useToast } from "#imports";
 import { FetchError } from "ofetch";
-import type { Material } from "~/types/material";
 import type { Product } from "~/types/product";
 import type { Recipe, RecipePayload } from "~/types/recipe";
 
@@ -15,8 +14,10 @@ const { fetchMaterials } = useMaterialModule();
 const { saveRecipe } = useRecipeModule();
 const saving = ref(false);
 const nextKey = ref(1);
-const { data: materials } = await useAsyncData("recipe-materials", () => fetchMaterials({}));
-const materialItems = computed<Material[]>(() => materials.value?.data ?? []);
+const materials = await useRemoteOptions("recipe-materials", (filters) => fetchMaterials({ filters }), [
+  ...(props.recipe?.ingredients ?? []).map((ingredient) => ingredient.material),
+  ...(props.product.compositions ?? []).map((composition) => composition.material),
+]);
 const recipeUnitItems = computed(() => ["g", "kg", "ml", "l", "oz", "lb", "u", "box", "pack"].map((value) => ({
   value,
   label: t(`materials.units.${value}`),
@@ -70,7 +71,7 @@ async function submit(): Promise<void> {
 
     <SharedMaterialCompositionList
       :items="state.ingredients"
-      :materials="materialItems"
+      :materials="materials"
       :title="$t('recipes.ingredients')"
       :add-label="$t('recipes.add_ingredient')"
       :material-label="$t('recipes.material')"

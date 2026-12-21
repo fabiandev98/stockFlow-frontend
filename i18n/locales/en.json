@@ -23,6 +23,12 @@
     "expires_on": "Expires",
     "filter": "Filter",
     "search": "Search",
+    "search_placeholder": "Type to search…",
+    "select_placeholder": "Select an option",
+    "searching": "Searching…",
+    "search_failed": "The search failed. Try again.",
+    "no_results": "No results",
+    "search_more": "Showing {shown} of {total}. Type to find the rest.",
     "crud": {
       "resource_created": "{resource} created",
       "resource_created_description": "{resource} has been successfully created.",

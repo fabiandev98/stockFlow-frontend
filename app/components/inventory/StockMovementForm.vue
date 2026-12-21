@@ -10,6 +10,7 @@ import {
   useI18n,
   useInventoryModule,
   useLocalePath,
+  useRemoteOptions,
   useRoute,
   useToast,
 } from "#imports";
@@ -18,19 +19,30 @@ import type {
   StockMovementPayload,
   StockMovementType,
 } from "~/types/inventory";
+import { formatDisplayDate } from "~/utils/date-format";
 import { formatQuantity } from "~/utils/quantity-format";
 
 const { t } = useI18n();
 const lp = useLocalePath();
 const route = useRoute();
 const toast = useToast();
-const { fetchStockBatches, createStockMovement } = useInventoryModule();
+const { fetchStockBatches, fetchStockBatchById, createStockMovement } = useInventoryModule();
 
 const isSubmitting = ref<boolean>(false);
 
-const { data: stockBatches } = await useAsyncData(
+// The alerts screen links here with the batch to discard already chosen.
+const requestedBatchId = Number(route.query.batch) || null;
+const { data: requestedBatch } = await useAsyncData(
+  `stock-movement-form-batch-${requestedBatchId}`,
+  async () =>
+    requestedBatchId ? await fetchStockBatchById(requestedBatchId) : null
+);
+
+const stockBatches = await useRemoteOptions(
   "stock-movement-form-batches",
-  () => fetchStockBatches({ filters: { status: "available" } })
+  (filters) =>
+    fetchStockBatches({ filters: { status: "available", ...filters } }),
+  [requestedBatch.value]
 );
 
 const schema = z.object({
@@ -42,17 +54,12 @@ const schema = z.object({
 });
 
 const state = reactive<StockMovementPayload>({
-  stock_batch_id: null,
+  stock_batch_id: requestedBatch.value?.id ?? null,
   type: "adjustment_out",
   quantity: 1,
   reason: null,
   movement_date: null,
 });
-
-const requestedBatchId = Number(route.query.batch);
-if (Number.isInteger(requestedBatchId) && requestedBatchId > 0) {
-  state.stock_batch_id = requestedBatchId;
-}
 
 if (route.query.type === "expired" || route.query.type === "waste") {
   state.type = route.query.type;
@@ -74,17 +81,8 @@ const movementTypes = computed(() =>
   }))
 );
 
-const batchItems = computed(() =>
-  (stockBatches.value?.data ?? []).map((batch) => ({
-    label: batchLabel(batch),
-    value: batch.id,
-  }))
-);
-
 const selectedBatch = computed<InventoryStockBatch | undefined>(() =>
-  (stockBatches.value?.data ?? []).find(
-    (batch) => batch.id === state.stock_batch_id
-  )
+  stockBatches.find(state.stock_batch_id)
 );
 
 const availableQuantity = computed<number>(() =>
@@ -111,6 +109,12 @@ function batchLabel(batch: InventoryStockBatch): string {
   const unit = batch.material?.unit ?? "";
 
   return `#${batch.id} - ${material} (${quantity} ${unit})`;
+}
+
+function batchExpiration(batch: InventoryStockBatch): string | undefined {
+  return batch.expiration_date
+    ? `${t("common.expires_on")}: ${formatDisplayDate(batch.expiration_date)}`
+    : undefined;
 }
 
 function nullableText(value: string | null): string | null {
@@ -170,12 +174,11 @@ async function onSubmit() {
   <UForm :schema="schema" :state="state" class="space-y-5" @submit="onSubmit">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <UFormField :label="$t('inventory.batch')" name="stock_batch_id" required>
-        <USelect
+        <SharedRemoteSelect
           v-model="state.stock_batch_id"
-          :items="batchItems"
-          value-key="value"
-          label-key="label"
-          class="w-full"
+          :source="stockBatches"
+          :label="batchLabel"
+          :description="batchExpiration"
         />
       </UFormField>
 

@@ -6,8 +6,8 @@ import {
   computed,
   reactive,
   ref,
-  useAsyncData,
   useI18n,
+  useRemoteOptions,
   useToast,
 } from "#imports";
 import { useMaterialCategoryModule } from "~/composables/useMaterialCategoryModule";
@@ -30,10 +30,19 @@ const { createMaterial, fetchMaterials, updateMaterial } = useMaterialModule();
 const isUpdating = computed<boolean>(() => !!props.material);
 const isSubmitting = ref<boolean>(false);
 
-const { data: categories } = await useAsyncData("material-categories-form", () =>
-  fetchMaterialCategories({})
+const categories = await useRemoteOptions(
+  "material-categories-form",
+  (filters) => fetchMaterialCategories({ filters }),
+  [props.material?.category]
 );
-const { data: materials } = await useAsyncData("materials-processing-components", () => fetchMaterials({}));
+const rawMaterials = await useRemoteOptions(
+  "materials-processing-components",
+  (filters) =>
+    fetchMaterials({ filters: { processing_type: "raw", ...filters } }),
+  props.material?.processing_components?.map(
+    (component) => component.raw_material
+  )
+);
 
 const unitItems = [
   { label: t("materials.units.g"), value: "g" },
@@ -88,18 +97,13 @@ const state = reactive<Schema>({
   processing_components: props.material?.processing_components?.map((component) => ({ raw_material_id: component.raw_material_id, quantity_per_unit: Number(component.quantity_per_unit) })) ?? [],
 });
 
-const rawMaterials = computed(() => (materials.value?.data ?? []).filter((material) => material.processing_type === "raw" && material.id !== props.material?.id));
-const canAddProcessingComponent = computed(() => state.processing_components.filter((component) => component.raw_material_id !== null).length < rawMaterials.value.length);
-
-function rawMaterialItems(index: number) {
-  return rawMaterials.value.map((material) => ({
-    ...material,
-    disabled: state.processing_components.some((component, componentIndex) => componentIndex !== index && component.raw_material_id === material.id),
-  }));
-}
+const selectedRawMaterialIds = computed(() => state.processing_components.map((component) => component.raw_material_id));
+const canAddProcessingComponent = computed(() => selectedRawMaterialIds.value.filter((id) => id !== null).length < rawMaterials.initial.total);
+// A material can not be made from itself.
+const unavailableRawMaterialIds = computed(() => [...selectedRawMaterialIds.value, props.material?.id ?? null]);
 
 function rawMaterialUnit(rawMaterialId: number | null): string {
-  return rawMaterials.value.find((material) => material.id === rawMaterialId)?.unit ?? "—";
+  return rawMaterials.find(rawMaterialId)?.unit ?? "—";
 }
 
 function addProcessingComponent(): void {
@@ -203,12 +207,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         :label="$t('materials.category')"
         name="material_category_id"
       >
-        <USelect
+        <SharedRemoteSelect
           v-model="state.material_category_id"
-          :items="categories?.data ?? []"
-          value-key="id"
-          label-key="name"
-          class="w-full"
+          :source="categories"
+          :label="(category) => category.name"
         />
       </UFormField>
 
@@ -246,7 +248,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <div class="flex items-center justify-between gap-3"><div><h2 class="font-semibold">{{ $t("materials.processing_components") }}</h2><p class="mt-1 text-sm text-muted">{{ $t("materials.processing_components_help") }}</p></div><UButton type="button" icon="i-lucide-plus" variant="soft" :disabled="!canAddProcessingComponent" @click="addProcessingComponent">{{ $t("materials.add_raw_material") }}</UButton></div>
       <p v-if="!state.processing_components.length" class="text-sm text-warning">{{ $t("materials.processing_components_required") }}</p>
       <div v-for="(component, index) in state.processing_components" :key="index" class="grid items-end gap-3 md:grid-cols-[minmax(14rem,2fr)_minmax(10rem,1fr)_minmax(5rem,.45fr)_auto]">
-        <UFormField :label="$t('materials.raw_material')" required><USelect v-model="component.raw_material_id" :items="rawMaterialItems(index)" value-key="id" label-key="name" class="w-full" /></UFormField>
+        <UFormField :label="$t('materials.raw_material')" required><SharedRemoteSelect v-model="component.raw_material_id" :source="rawMaterials" :label="(material) => material.name" :taken-ids="unavailableRawMaterialIds" /></UFormField>
         <UFormField :label="$t('materials.quantity_per_processed_unit')" required><UInput v-model.number="component.quantity_per_unit" type="number" min="0.0001" step="0.0001" class="w-full" /></UFormField>
         <UFormField :label="$t('materials.unit')"><UInput :model-value="rawMaterialUnit(component.raw_material_id)" disabled class="w-full" /></UFormField>
         <UButton type="button" icon="i-lucide-trash-2" color="error" variant="ghost" @click="removeProcessingComponent(index)" />
