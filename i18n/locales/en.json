@@ -4,6 +4,8 @@
     "404": "Not found"
   },
   "common": {
+    "save_failed": "Could not save",
+    "connection_error": "Could not reach the server. Check your connection and try again.",
     "generic_error_title": "Error",
     "generic_unknown_error": "An unknown error occurred. Contact support.",
     "generic_error": "An error occurred: {context}",
@@ -238,6 +240,7 @@
     }
   },
   "users": {
+    "name_required": "Enter the name.",
     "menu_title": "Users",
     "index": "User list",
     "profile": "Profile",

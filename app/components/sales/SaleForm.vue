@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { z } from "zod";
-import { FetchError } from "ofetch";
 import {
   computed,
   reactive,
@@ -17,6 +16,7 @@ import type { Product } from "~/types/product";
 import type { Sale, SalePayload } from "~/types/sale";
 import { formatPeso } from "~/utils/currency-format";
 import { todayInputDate } from "~/utils/date-format";
+import { apiErrorMessage } from "~/utils/api-errors";
 import { focusFirstError } from "~/utils/form-errors";
 import { formatQuantity } from "~/utils/quantity-format";
 
@@ -198,15 +198,8 @@ async function onSubmit() {
     emit("success", result);
   } catch (error: unknown) {
     toast.add({
-      title: t("common.generic_error_title"),
-      description:
-        error instanceof FetchError
-          ? t("common.generic_error", {
-              context: `${error.statusCode} - ${
-                error.data?.message ?? error.message
-              }`,
-            })
-          : t("common.generic_unknown_error"),
+      title: t("common.save_failed"),
+      description: apiErrorMessage(error, t),
       color: "error",
     });
   } finally {

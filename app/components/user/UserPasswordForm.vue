@@ -46,9 +46,9 @@ type PasswordFormData = {
 };
 
 const state = reactive<Partial<UpdateUserPasswordPayload>>({
-  current_password: undefined,
-  password: undefined,
-  password_confirmation: undefined,
+  current_password: "",
+  password: "",
+  password_confirmation: "",
 });
 
 const form = useTemplateRef("passwordForm");
@@ -74,9 +74,9 @@ async function handleSubmit(event: FormSubmitEvent<PasswordFormData>) {
       password_confirmation: event.data.password_confirmation,
     });
 
-    state.current_password = undefined;
-    state.password = undefined;
-    state.password_confirmation = undefined;
+    state.current_password = "";
+    state.password = "";
+    state.password_confirmation = "";
 
     emit("submit-success");
   } catch (error: unknown) {

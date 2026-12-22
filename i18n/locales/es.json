@@ -4,6 +4,8 @@
     "404": "No encontrado"
   },
   "common": {
+    "save_failed": "No se pudo guardar",
+    "connection_error": "No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.",
     "generic_error_title": "Error",
     "generic_unknown_error": "Ha ocurrido un error desconocido, contacte al soporte.",
     "generic_error": "Ocurrió un error: {context}",
@@ -238,6 +240,7 @@
     }
   },
   "users": {
+    "name_required": "Escribe el nombre.",
     "menu_title": "Usuarios",
     "index": "Lista de usuarios",
     "profile": "Perfil",
