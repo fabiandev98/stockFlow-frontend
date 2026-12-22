@@ -258,7 +258,7 @@
       "create": "Crear rol",
       "sections": {
         "basics": "Datos del rol",
-        "basics_help": "Un nombre que describa el puesto, como Cajero o Cocina.",
+        "basics_help": "Un nombre que describa el puesto, como Ventas o Bodega.",
         "permissions": "Permisos",
         "permissions_help": "Lo que podrá ver y hacer quien tenga este rol.",
         "hierarchy": "Jerarquía",
@@ -291,9 +291,9 @@
         "stock_help": "Cuándo avisar por stock bajo y cómo vence."
       },
       "kinds": {
-        "raw": "Se compra y luego se usa o se procesa, como la papa sin pelar.",
-        "processed": "Se obtiene al transformar materias primas, como la papa pelada.",
-        "ready_to_use": "Se compra y se usa tal cual, como una salsa embotellada."
+        "raw": "Se compra para usarlo o para transformarlo en otro material.",
+        "processed": "Se obtiene al transformar una o más materias primas.",
+        "ready_to_use": "Se compra y se usa tal cual, sin transformarlo."
       },
       "is_perishable_help": "Actívalo si el material tiene fecha de vencimiento.",
       "validation": {
@@ -352,7 +352,7 @@
     "form": {
       "create": "Crear categoría",
       "section": "Datos de la categoría",
-      "section_help": "Un nombre corto, como Lácteos o Verduras.",
+      "section_help": "Un nombre corto que agrupe materiales parecidos, como Insumos o Empaques.",
       "validation": {
         "name": "Escribe un nombre de al menos 2 letras."
       }
@@ -368,7 +368,7 @@
     "form": {
       "create": "Crear categoría",
       "section": "Datos de la categoría",
-      "section_help": "Un nombre corto, como Bebidas o Postres.",
+      "section_help": "Un nombre corto que agrupe productos parecidos.",
       "validation": {
         "name": "Escribe un nombre de al menos 2 letras."
       }
@@ -394,10 +394,10 @@
       "basics_help": "Cómo se llama, dónde se agrupa y cuánto cuesta."
     },
     "kind": {
-      "composed": "Se prepara",
-      "composed_help": "Lleva una receta. Cada venta descuenta sus materiales.",
+      "composed": "Se elabora",
+      "composed_help": "Se hace con materiales. Cada venta los descuenta del inventario.",
       "simple": "Se vende tal cual",
-      "simple_help": "Se compra listo, como una gaseosa. Su stock viene de las compras."
+      "simple_help": "Se compra listo para vender. Su stock viene de las compras."
     },
     "validation": {
       "name": "Escribe un nombre de al menos 2 letras.",
@@ -572,7 +572,7 @@
       "payment": "Descuento e impuesto",
       "payment_help": "Déjalos en 0 si no aplican.",
       "details": "Detalles de la venta",
-      "details_help": "Cuándo fue y a cuántas personas se atendió."
+      "details_help": "Cuándo fue la venta y notas adicionales."
     },
     "validation": {
       "sale_date": "Elige la fecha de la venta.",
@@ -769,9 +769,9 @@
     "form": {
       "sections": {
         "yield": "Rendimiento",
-        "yield_help": "Cuánto produce esta receta y el costo de alimentos que esperas.",
-        "instructions": "Preparación",
-        "instructions_help": "Opcional. Los pasos para preparar la receta."
+        "yield_help": "Cuánto produce y qué porcentaje del precio esperas que cueste.",
+        "instructions": "Instrucciones",
+        "instructions_help": "Opcional. Los pasos para elaborar el producto."
       },
       "validation": {
         "yield_quantity": "Escribe un número entero de 1 o más.",
@@ -837,11 +837,11 @@
       },
       "create": {
         "title": "Nuevo producto",
-        "description": "Define el precio de venta y si se vende tal cual o se prepara con una receta."
+        "description": "Define el precio de venta y si se vende tal cual o se elabora con materiales."
       },
       "edit": {
         "title": "Editar producto",
-        "description": "Cambia el precio, la categoría o la forma en que se prepara."
+        "description": "Cambia el precio, la categoría o los materiales con que se elabora."
       }
     },
     "product_categories": {
