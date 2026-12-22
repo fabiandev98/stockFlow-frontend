@@ -254,6 +254,21 @@
     "no_users": "No se encontraron usuarios."
   },
   "roles": {
+    "form": {
+      "create": "Crear rol",
+      "sections": {
+        "basics": "Datos del rol",
+        "basics_help": "Un nombre que describa el puesto, como Cajero o Cocina.",
+        "permissions": "Permisos",
+        "permissions_help": "Lo que podrá ver y hacer quien tenga este rol.",
+        "hierarchy": "Jerarquía",
+        "hierarchy_help": "Arrastra el rol a su lugar en la lista."
+      },
+      "validation": {
+        "name": "Escribe un nombre de al menos 3 letras.",
+        "hierarchy": "Arrastra el rol a su lugar en la jerarquía."
+      }
+    },
     "menu_title": "Roles",
     "index": "Lista de roles",
     "name": "Nombre",
@@ -265,6 +280,32 @@
     "no_roles": "No se encontraron roles."
   },
   "materials": {
+    "form": {
+      "create": "Crear material",
+      "sections": {
+        "kind": "¿Qué tipo de material es?",
+        "kind_help": "Define cómo entra y sale del inventario.",
+        "basics": "Datos básicos",
+        "basics_help": "Cómo se llama, dónde se agrupa y en qué unidad se mide.",
+        "stock": "Inventario y vencimiento",
+        "stock_help": "Cuándo avisar por stock bajo y cómo vence."
+      },
+      "kinds": {
+        "raw": "Se compra y luego se usa o se procesa, como la papa sin pelar.",
+        "processed": "Se obtiene al transformar materias primas, como la papa pelada.",
+        "ready_to_use": "Se compra y se usa tal cual, como una salsa embotellada."
+      },
+      "is_perishable_help": "Actívalo si el material tiene fecha de vencimiento.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras.",
+        "unit": "Elige una unidad.",
+        "minimum_stock": "Escribe una cantidad de 0 o más.",
+        "default_expiration_days": "Escribe en cuántos días vence: un número entero de 1 o más.",
+        "raw_material": "Elige una materia prima.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "components": "Agrega al menos una materia prima."
+      }
+    },
     "menu_title": "Materiales",
     "index": "Lista de materiales",
     "processed_index": "Materiales procesados",
@@ -308,6 +349,14 @@
     }
   },
   "material_categories": {
+    "form": {
+      "create": "Crear categoría",
+      "section": "Datos de la categoría",
+      "section_help": "Un nombre corto, como Lácteos o Verduras.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras."
+      }
+    },
     "menu_title": "Categorías",
     "new": "Nueva categoría",
     "index": "Lista de categorías",
@@ -316,6 +365,14 @@
     "no_categories": "No se encontraron categorías."
   },
   "product_categories": {
+    "form": {
+      "create": "Crear categoría",
+      "section": "Datos de la categoría",
+      "section_help": "Un nombre corto, como Bebidas o Postres.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras."
+      }
+    },
     "menu_title": "Categorías",
     "new": "Nueva categoría",
     "index": "Lista de categorías",
@@ -379,6 +436,15 @@
     }
   },
   "suppliers": {
+    "form": {
+      "create": "Crear proveedor",
+      "section": "Datos del proveedor",
+      "section_help": "Solo el nombre es obligatorio. El contacto sirve para hacer pedidos.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras.",
+        "email": "Escribe un correo válido o déjalo vacío."
+      }
+    },
     "menu_title": "Proveedores",
     "index": "Lista de proveedores",
     "name": "Nombre",
@@ -569,6 +635,38 @@
     }
   },
   "inventory": {
+    "form": {
+      "sections": {
+        "what": "¿Qué pasó?",
+        "what_help": "Elige el tipo de movimiento.",
+        "batch": "¿De qué lote?",
+        "batch_help": "Solo lotes con stock. Busca por material o por número de lote.",
+        "product_batch_help": "Busca por producto o por número de lote.",
+        "details": "Detalles",
+        "details_help": "Si no eliges fecha, se usa la fecha y hora actuales.",
+        "processing": "¿Qué vas a procesar?",
+        "processing_help": "Elige el material procesado. Los lotes de materia prima se asignan solos, primero los que vencen antes."
+      },
+      "types_help": {
+        "manual_in": "Entra stock sin una compra, como una devolución de un préstamo.",
+        "manual_out": "Sale stock por otra razón, como un préstamo o un consumo interno.",
+        "adjustment_in": "Al contar hay más de lo que dice el sistema.",
+        "adjustment_out": "Al contar hay menos de lo que dice el sistema.",
+        "waste": "Se dañó, se cayó o se perdió.",
+        "expired": "Pasó su fecha de vencimiento."
+      },
+      "quantity": "Cantidad",
+      "quantity_with_unit": "Cantidad ({unit})",
+      "register": "Registrar movimiento",
+      "register_waste": "Registrar merma",
+      "notes": "Notas",
+      "processing_invalid": "Revisa los lotes y cantidades marcados en rojo.",
+      "validation": {
+        "batch": "Elige un lote.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "reason": "Escribe el motivo."
+      }
+    },
     "menu_title": "Inventario",
     "summary": "Resumen",
     "alerts": "Alertas",
@@ -668,6 +766,21 @@
     }
   },
   "recipes": {
+    "form": {
+      "sections": {
+        "yield": "Rendimiento",
+        "yield_help": "Cuánto produce esta receta y el costo de alimentos que esperas.",
+        "instructions": "Preparación",
+        "instructions_help": "Opcional. Los pasos para preparar la receta."
+      },
+      "validation": {
+        "yield_quantity": "Escribe un número entero de 1 o más.",
+        "target": "Escribe un porcentaje entre 1 y 100, o déjalo vacío.",
+        "material": "Elige un material.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "ingredients": "Agrega al menos un ingrediente."
+      }
+    },
     "title": "Recetas",
     "description": "Administra fichas técnicas, costo teórico y costo de alimentos.",
     "empty": "No hay recetas activas.",

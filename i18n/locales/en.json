@@ -254,6 +254,21 @@
     "no_users": "No users found."
   },
   "roles": {
+    "form": {
+      "create": "Create role",
+      "sections": {
+        "basics": "Role details",
+        "basics_help": "A name that describes the job, such as Cashier or Kitchen.",
+        "permissions": "Permissions",
+        "permissions_help": "What people with this role can see and do.",
+        "hierarchy": "Hierarchy",
+        "hierarchy_help": "Drag the role to its place in the list."
+      },
+      "validation": {
+        "name": "Enter a name of at least 3 letters.",
+        "hierarchy": "Drag the role to its place in the hierarchy."
+      }
+    },
     "menu_title": "Roles",
     "index": "Role list",
     "name": "Name",
@@ -265,6 +280,32 @@
     "no_roles": "No roles found."
   },
   "materials": {
+    "form": {
+      "create": "Create material",
+      "sections": {
+        "kind": "What kind of material is it?",
+        "kind_help": "Defines how it enters and leaves the inventory.",
+        "basics": "Basic details",
+        "basics_help": "Its name, its group and the unit it is measured in.",
+        "stock": "Stock and expiration",
+        "stock_help": "When to warn about low stock and how it expires."
+      },
+      "kinds": {
+        "raw": "Bought and then used or processed, like unpeeled potatoes.",
+        "processed": "Made by transforming raw materials, like peeled potatoes.",
+        "ready_to_use": "Bought and used as is, like a bottled sauce."
+      },
+      "is_perishable_help": "Turn it on if the material has an expiration date.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters.",
+        "unit": "Choose a unit.",
+        "minimum_stock": "Enter a quantity of 0 or more.",
+        "default_expiration_days": "Enter in how many days it expires: a whole number of 1 or more.",
+        "raw_material": "Choose a raw material.",
+        "quantity": "Enter a quantity greater than 0.",
+        "components": "Add at least one raw material."
+      }
+    },
     "menu_title": "Materials",
     "index": "Material list",
     "processed_index": "Processed materials",
@@ -308,6 +349,14 @@
     }
   },
   "material_categories": {
+    "form": {
+      "create": "Create category",
+      "section": "Category details",
+      "section_help": "A short name, such as Dairy or Vegetables.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters."
+      }
+    },
     "menu_title": "Categories",
     "new": "New category",
     "index": "Category list",
@@ -316,6 +365,14 @@
     "no_categories": "No categories found."
   },
   "product_categories": {
+    "form": {
+      "create": "Create category",
+      "section": "Category details",
+      "section_help": "A short name, such as Drinks or Desserts.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters."
+      }
+    },
     "menu_title": "Categories",
     "new": "New category",
     "index": "Category list",
@@ -379,6 +436,15 @@
     }
   },
   "suppliers": {
+    "form": {
+      "create": "Create supplier",
+      "section": "Supplier details",
+      "section_help": "Only the name is required. The contact is used to place orders.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters.",
+        "email": "Enter a valid email or leave it empty."
+      }
+    },
     "menu_title": "Suppliers",
     "index": "Supplier list",
     "name": "Name",
@@ -569,6 +635,38 @@
     }
   },
   "inventory": {
+    "form": {
+      "sections": {
+        "what": "What happened?",
+        "what_help": "Choose the type of movement.",
+        "batch": "Which batch?",
+        "batch_help": "Only batches with stock. Search by material or batch number.",
+        "product_batch_help": "Search by product or batch number.",
+        "details": "Details",
+        "details_help": "If you do not choose a date, the current date and time are used.",
+        "processing": "What are you processing?",
+        "processing_help": "Choose the processed material. Raw material batches are assigned for you, those expiring first."
+      },
+      "types_help": {
+        "manual_in": "Stock comes in without a purchase, like a returned loan.",
+        "manual_out": "Stock goes out for another reason, like a loan or internal use.",
+        "adjustment_in": "A count finds more than the system says.",
+        "adjustment_out": "A count finds less than the system says.",
+        "waste": "It was damaged, dropped or lost.",
+        "expired": "It is past its expiration date."
+      },
+      "quantity": "Quantity",
+      "quantity_with_unit": "Quantity ({unit})",
+      "register": "Record movement",
+      "register_waste": "Record waste",
+      "notes": "Notes",
+      "processing_invalid": "Check the batches and quantities marked in red.",
+      "validation": {
+        "batch": "Choose a batch.",
+        "quantity": "Enter a quantity greater than 0.",
+        "reason": "Enter the reason."
+      }
+    },
     "menu_title": "Inventory",
     "summary": "Summary",
     "alerts": "Alerts",
@@ -668,6 +766,21 @@
     }
   },
   "recipes": {
+    "form": {
+      "sections": {
+        "yield": "Yield",
+        "yield_help": "How much this recipe makes and the food cost you expect.",
+        "instructions": "Preparation",
+        "instructions_help": "Optional. The steps to prepare the recipe."
+      },
+      "validation": {
+        "yield_quantity": "Enter a whole number of 1 or more.",
+        "target": "Enter a percentage between 1 and 100, or leave it empty.",
+        "material": "Choose a material.",
+        "quantity": "Enter a quantity greater than 0.",
+        "ingredients": "Add at least one ingredient."
+      }
+    },
     "title": "Recipes",
     "description": "Manage technical recipes, theoretical cost and food cost.",
     "empty": "No active recipes found.",

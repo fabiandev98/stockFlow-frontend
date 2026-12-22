@@ -1,13 +1,22 @@
 <script setup lang="ts">
 import { z } from "zod";
-import { FetchError } from "ofetch";
 import type { FormSubmitEvent } from "#ui/types";
-import { computed, reactive, ref, useI18n, useToast } from "#imports";
+import {
+  computed,
+  reactive,
+  ref,
+  useI18n,
+  useToast,
+  useUnsavedChanges,
+} from "#imports";
 import { useProductCategoryModule } from "~/composables/useProductCategoryModule";
+import { PERMISSION } from "~/constants/permissions";
 import type {
   ProductCategory,
   ProductCategoryPayload,
 } from "~/types/product";
+import { apiErrorMessage } from "~/utils/api-errors";
+import { focusFirstError } from "~/utils/form-errors";
 
 const props = defineProps<{
   category?: ProductCategory;
@@ -26,7 +35,7 @@ const isUpdating = computed<boolean>(() => !!props.category);
 const isSubmitting = ref<boolean>(false);
 
 const schema = z.object({
-  name: z.string().min(2),
+  name: z.string().trim().min(2, t("product_categories.form.validation.name")),
 });
 
 type Schema = z.output<typeof schema>;
@@ -35,12 +44,14 @@ const state = reactive<Schema>({
   name: props.category?.name ?? "",
 });
 
+const { markSaved } = useUnsavedChanges(state);
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   isSubmitting.value = true;
 
   try {
     const payload: ProductCategoryPayload = {
-      name: event.data.name,
+      name: event.data.name.trim(),
     };
 
     const result = isUpdating.value
@@ -57,22 +68,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       color: "success",
     });
 
+    markSaved();
     emit("success", result);
-
-    if (!isUpdating.value) {
-      state.name = "";
-    }
   } catch (error: unknown) {
     toast.add({
-      title: t("common.generic_error_title"),
-      description:
-        error instanceof FetchError
-          ? t("common.generic_error", {
-              context: `${error.statusCode} - ${
-                error.data?.message ?? error.message
-              }`,
-            })
-          : t("common.generic_unknown_error"),
+      title: t("common.save_failed"),
+      description: apiErrorMessage(error, t),
       color: "error",
     });
   } finally {
@@ -82,13 +83,29 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <UFormField :label="$t('product_categories.name')" name="name" required>
-      <UInput v-model="state.name" class="w-full" />
-    </UFormField>
+  <UForm
+    :schema="schema"
+    :state="state"
+    class="relative space-y-6"
+    @submit="onSubmit"
+    @error="focusFirstError"
+  >
+    <div class="max-w-2xl space-y-6">
+      <SharedFormSection
+        :title="$t('product_categories.form.section')"
+        :description="$t('product_categories.form.section_help')"
+      >
+        <UFormField :label="$t('product_categories.name')" name="name" required>
+          <UInput v-model="state.name" class="w-full" />
+        </UFormField>
+      </SharedFormSection>
+    </div>
 
-    <UButton type="submit" :loading="isSubmitting" color="primary">
-      {{ isUpdating ? $t("common.save_changes") : $t("common.submit") }}
-    </UButton>
+    <SharedFormActions
+      :submit-label="isUpdating ? $t('common.save_changes') : $t('product_categories.form.create')"
+      :loading="isSubmitting"
+      cancel-to="/product-categories"
+      :cancel-permission="PERMISSION.PRODUCT_CATEGORIES_READ"
+    />
   </UForm>
 </template>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, navigateTo, reactive, ref, useAsyncData, useI18n, useInventoryModule, useLocalePath, useMaterialModule, useRemoteOptions, useToast } from "#imports";
-import { FetchError } from "ofetch";
+import { computed, navigateTo, reactive, ref, useAsyncData, useI18n, useInventoryModule, useLocalePath, useMaterialModule, useRemoteOptions, useToast, useUnsavedChanges } from "#imports";
 import type { Material, ProcessedMaterialComponent } from "~/types/material";
 import type { StockBatch } from "~/types/purchase";
+import { PERMISSION } from "~/constants/permissions";
+import { apiErrorMessage } from "~/utils/api-errors";
 import { formatDisplayDate, todayInputDate } from "~/utils/date-format";
 import { formatQuantity } from "~/utils/quantity-format";
 
@@ -20,6 +21,7 @@ const selectedMaterialId = ref<number | null>(null);
 const nextKey = ref(1);
 const items = ref<ProcessingItem[]>([]);
 const state = reactive({ processed_at: todayInputDate(), notes: null as string | null });
+const { markSaved } = useUnsavedChanges(reactive({ items, state }));
 const processedMaterials = await useRemoteOptions("material-processing-materials", (filters) => fetchMaterials({ filters: { processing_type: "processed", ...filters } }));
 const { data: stockBatches } = await useAsyncData("material-processing-stock-batches", () => fetchStockBatches({ filters: { status: "available" }, perPage: 250 }));
 
@@ -80,29 +82,35 @@ function setOutputQuantity(item: ProcessingItem, value: string | number | null):
   updateQuantity(item);
 }
 async function submit(): Promise<void> {
-  if (saving.value || items.value.length === 0 || items.value.some(invalidItem)) return;
+  if (saving.value || items.value.length === 0) return;
+  if (items.value.some(invalidItem)) {
+    toast.add({ title: t("common.save_failed"), description: t("inventory.form.processing_invalid"), color: "warning" });
+    return;
+  }
   saving.value = true;
   try {
     await createMaterialProcessingBatch({ processed_at: state.processed_at, notes: state.notes?.trim() || null, items: items.value.map((item) => ({ output_material_id: item.material.id, output_quantity: item.output_quantity, expiration_date: item.expiration_date, inputs: item.inputs.map(({ stock_batch_id, quantity }) => ({ stock_batch_id, quantity })) })) });
     toast.add({ title: t("inventory.processing_saved"), color: "success" });
+    markSaved();
     await navigateTo(lp("/inventory/movements"));
   } catch (error: unknown) {
-    toast.add({ title: t("common.generic_error_title"), description: error instanceof FetchError ? t("common.generic_error", { context: `${error.statusCode} - ${error.data?.message ?? error.message}` }) : t("common.generic_unknown_error"), color: "error" });
+    toast.add({ title: t("common.save_failed"), description: apiErrorMessage(error, t), color: "error" });
   } finally { saving.value = false; }
 }
 </script>
 
 <template>
-  <form class="space-y-6" @submit.prevent="submit">
-    <div class="rounded-xl border border-default p-5">
+  <form class="relative space-y-6" @submit.prevent="submit">
+    <div class="max-w-5xl space-y-6">
+    <SharedFormSection :title="$t('inventory.form.sections.processing')" :description="$t('inventory.form.sections.processing_help')">
       <div class="grid gap-4 md:grid-cols-2">
         <UFormField :label="$t('inventory.processed_material')"><SharedRemoteSelect v-model="selectedMaterialId" :source="processedMaterials" :label="(material) => material.name" :taken-ids="addedMaterialIds" :placeholder="$t('inventory.select_processed_material')" :loading="loadingMaterialId !== null" @update:model-value="addProcessedMaterial" /></UFormField>
         <UFormField :label="$t('inventory.movement_date')" required><UInput v-model="state.processed_at" type="date" class="w-full" /></UFormField>
       </div>
-    </div>
+    </SharedFormSection>
 
     <p v-if="!items.length" class="rounded-lg border border-dashed border-default p-5 text-sm text-muted">{{ $t("inventory.select_processed_material") }}</p>
-    <section v-for="item in items" :key="item.key" class="space-y-3 rounded-xl border border-default p-5">
+    <section v-for="item in items" :key="item.key" class="space-y-3 rounded-xl border border-default bg-elevated p-4 sm:p-6">
       <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="font-semibold">{{ item.material.name }}</h2><p class="mt-1 text-sm text-muted">{{ $t("materials.processing_components_help") }}</p></div><div class="flex items-end gap-2"><UFormField :label="$t('inventory.output_quantity')" required><UInput :model-value="item.output_quantity" type="number" min="0.0001" step="0.0001" @update:model-value="setOutputQuantity(item, $event)" @keydown.enter.prevent /></UFormField><UButton type="button" color="error" variant="ghost" icon="i-lucide-trash" @click="removeItem(item.key)" /></div></div>
       <div v-for="component in components(item)" :key="component.id" class="space-y-2">
         <div v-if="isExcluded(item, component.raw_material_id)" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-default bg-elevated/30 p-4">
@@ -120,7 +128,10 @@ async function submit(): Promise<void> {
       </div>
       <UFormField :label="$t('purchases.expiration_date')"><UInput v-model="item.expiration_date" type="date" class="max-w-md" /></UFormField>
     </section>
-    <UFormField :label="$t('inventory.reason')"><UInput v-model="state.notes" class="w-full" /></UFormField>
-    <UButton type="submit" color="primary" icon="i-lucide-scissors" :loading="saving" :disabled="!items.length">{{ $t("inventory.process_material") }}</UButton>
+    <SharedFormSection :title="$t('inventory.form.sections.details')">
+      <UFormField :label="$t('inventory.form.notes')"><UTextarea v-model="state.notes" :rows="2" class="w-full" /></UFormField>
+    </SharedFormSection>
+    </div>
+    <SharedFormActions :submit-label="$t('inventory.process_material')" :loading="saving" :disabled="!items.length" cancel-to="/inventory/movements" :cancel-permission="PERMISSION.STOCK_MOVEMENTS_READ" />
   </form>
 </template>
