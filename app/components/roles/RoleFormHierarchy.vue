@@ -56,7 +56,8 @@ function processRoles(data: Role[]): RoleHierarchy[] {
     let maxHierarchy = roles.reduce((max: number, obj: RoleHierarchy) => {
       return obj.hierarchy > max ? obj.hierarchy : max;
     }, -Infinity);
-    maxHierarchy = maxHierarchy > 0 ? maxHierarchy + 1 : 1;
+    // Right below the lowest role, and never at or above the user's own role.
+    maxHierarchy = Math.max(maxHierarchy, userHierarchy.value) + 1;
     roles.push({
       id: -1,
       name: t("roles.new_role_hierarchy_position"),
