@@ -4,6 +4,8 @@
     "404": "Not found"
   },
   "common": {
+    "save_failed": "Could not save",
+    "connection_error": "Could not reach the server. Check your connection and try again.",
     "generic_error_title": "Error",
     "generic_unknown_error": "An unknown error occurred. Contact support.",
     "generic_error": "An error occurred: {context}",
@@ -23,6 +25,18 @@
     "expires_on": "Expires",
     "filter": "Filter",
     "search": "Search",
+    "search_placeholder": "Type to search…",
+    "select_placeholder": "Select an option",
+    "searching": "Searching…",
+    "search_failed": "The search failed. Try again.",
+    "no_results": "No results",
+    "search_more": "Showing {shown} of {total}. Type to find the rest.",
+    "unsaved_changes": {
+      "title": "You have unsaved changes",
+      "message": "If you leave now, what you entered will be lost.",
+      "leave": "Leave without saving",
+      "stay": "Keep editing"
+    },
     "crud": {
       "resource_created": "{resource} created",
       "resource_created_description": "{resource} has been successfully created.",
@@ -80,6 +94,7 @@
     "period": "Period",
     "start_date": "Start date",
     "end_date": "End date",
+    "invalid_date_range": "The end date must be on or after the start date",
     "expiration_window_days": "Expiration days",
     "configure_view": "Configure view",
     "configure_view_with_count": "Configure view ({visible}/{total})",
@@ -225,6 +240,7 @@
     }
   },
   "users": {
+    "name_required": "Enter the name.",
     "menu_title": "Users",
     "index": "User list",
     "profile": "Profile",
@@ -238,6 +254,21 @@
     "no_users": "No users found."
   },
   "roles": {
+    "form": {
+      "create": "Create role",
+      "sections": {
+        "basics": "Role details",
+        "basics_help": "A name that describes the job, such as Sales or Warehouse.",
+        "permissions": "Permissions",
+        "permissions_help": "What people with this role can see and do.",
+        "hierarchy": "Hierarchy",
+        "hierarchy_help": "Drag the role to its place in the list."
+      },
+      "validation": {
+        "name": "Enter a name of at least 3 letters.",
+        "hierarchy": "Drag the role to its place in the hierarchy."
+      }
+    },
     "menu_title": "Roles",
     "index": "Role list",
     "name": "Name",
@@ -249,6 +280,32 @@
     "no_roles": "No roles found."
   },
   "materials": {
+    "form": {
+      "create": "Create material",
+      "sections": {
+        "kind": "What kind of material is it?",
+        "kind_help": "Defines how it enters and leaves the inventory.",
+        "basics": "Basic details",
+        "basics_help": "Its name, its group and the unit it is measured in.",
+        "stock": "Stock and expiration",
+        "stock_help": "When to warn about low stock and how it expires."
+      },
+      "kinds": {
+        "raw": "Bought to be used or turned into another material.",
+        "processed": "Made by transforming one or more raw materials.",
+        "ready_to_use": "Bought and used as is, without transforming it."
+      },
+      "is_perishable_help": "Turn it on if the material has an expiration date.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters.",
+        "unit": "Choose a unit.",
+        "minimum_stock": "Enter a quantity of 0 or more.",
+        "default_expiration_days": "Enter in how many days it expires: a whole number of 1 or more.",
+        "raw_material": "Choose a raw material.",
+        "quantity": "Enter a quantity greater than 0.",
+        "components": "Add at least one raw material."
+      }
+    },
     "menu_title": "Materials",
     "index": "Material list",
     "processed_index": "Processed materials",
@@ -292,6 +349,14 @@
     }
   },
   "material_categories": {
+    "form": {
+      "create": "Create category",
+      "section": "Category details",
+      "section_help": "A short name that groups similar materials, such as Supplies or Packaging.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters."
+      }
+    },
     "menu_title": "Categories",
     "new": "New category",
     "index": "Category list",
@@ -300,6 +365,14 @@
     "no_categories": "No categories found."
   },
   "product_categories": {
+    "form": {
+      "create": "Create category",
+      "section": "Category details",
+      "section_help": "A short name that groups similar products.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters."
+      }
+    },
     "menu_title": "Categories",
     "new": "New category",
     "index": "Category list",
@@ -310,10 +383,31 @@
   "products": {
     "menu_title": "Products",
     "index": "Product list",
+    "create": "Create product",
+    "save": "Save changes",
+    "is_active_help": "Inactive products are not listed when registering sales.",
+    "compositions_help": "What is taken from stock for each unit sold.",
+    "sections": {
+      "kind": "How is it sold?",
+      "kind_help": "Defines where this product's stock comes from.",
+      "basics": "Basic details",
+      "basics_help": "Its name, category and price."
+    },
+    "kind": {
+      "composed": "It is made",
+      "composed_help": "It is made from materials. Each sale takes them from stock.",
+      "simple": "It is sold as is",
+      "simple_help": "It is bought ready to sell. Its stock comes from purchases."
+    },
+    "validation": {
+      "name": "Enter a name with at least 2 letters.",
+      "sale_price": "Enter a price of 0 or more.",
+      "material": "Choose a material.",
+      "quantity": "The quantity must be 0.01 or more."
+    },
     "name": "Name",
     "category": "Category",
     "sale_price": "Sale price",
-    "formatted_sale_price": "Formatted price",
     "type": "Type",
     "product_type": "Product type",
     "assign_fefo": "Assign FEFO",
@@ -322,9 +416,7 @@
     "is_composed": "Composed from materials",
     "composed": "Composed",
     "simple": "Simple",
-    "composed_help": "This product consumes materials when it is sold.",
     "duplicate_composition_material": "A material can only be added once.",
-    "simple_help": "This product is purchased and sold directly. Its stock comes from purchases.",
     "available_to_sell": "Available to sell",
     "is_active": "Active",
     "active": "Active",
@@ -339,12 +431,20 @@
     "hints": {
       "name": "Name shown in sales, purchases, and reports.",
       "sale_price": "Default price used when registering sales.",
-      "product_type": "Simple products are bought directly; composed products consume materials.",
       "composition_material": "Material consumed when this product is sold.",
       "quantity_required": "Amount of material needed to produce one unit of this product."
     }
   },
   "suppliers": {
+    "form": {
+      "create": "Create supplier",
+      "section": "Supplier details",
+      "section_help": "Only the name is required. The contact is used to place orders.",
+      "validation": {
+        "name": "Enter a name of at least 2 letters.",
+        "email": "Enter a valid email or leave it empty."
+      }
+    },
     "menu_title": "Suppliers",
     "index": "Supplier list",
     "name": "Name",
@@ -382,6 +482,28 @@
     "no_suppliers": "No suppliers found."
   },
   "purchases": {
+    "register": "Register purchase",
+    "save": "Save changes",
+    "search_item": "Add material or product",
+    "search_item_placeholder": "Search for a material or product to add it",
+    "no_items": "No items yet. Search for them above to add them.",
+    "expires": "Expiration",
+    "does_not_expire": "Does not expire",
+    "expiration_optional": "Optional",
+    "expiration_default": "Empty: after {days} days",
+    "sections": {
+      "details": "Purchase details",
+      "details_help": "Who you bought from and when.",
+      "items": "What did you buy?",
+      "items_help": "Each item enters the inventory as a new batch."
+    },
+    "validation": {
+      "purchase_date": "Choose the purchase date.",
+      "quantity": "Enter 0.01 or more.",
+      "unit_cost": "Enter a cost of 0 or more.",
+      "expiration_date": "Enter when it expires.",
+      "items": "Add at least one material or product."
+    },
     "menu_title": "Purchases",
     "index": "Purchase list",
     "resource_name": "Purchase",
@@ -437,6 +559,29 @@
     }
   },
   "sales": {
+    "search_product": "Add product",
+    "search_product_placeholder": "Search for a product to add it",
+    "no_products_in_stock": "No product in stock matches.",
+    "no_items": "No products yet. Search for them above to add them.",
+    "price_each": "{price} each",
+    "available": "Available: {quantity}",
+    "only_available": "Only {quantity} available",
+    "sections": {
+      "products": "What was sold?",
+      "products_help": "Only products in stock are listed. Choosing one that is already listed adds one unit.",
+      "payment": "Discount and tax",
+      "payment_help": "Leave them at 0 if they do not apply.",
+      "details": "Sale details",
+      "details_help": "When the sale happened and any extra notes."
+    },
+    "validation": {
+      "sale_date": "Choose the sale date.",
+      "covers": "Enter a whole number of 1 or more, or leave it empty.",
+      "discount_amount": "Enter a discount of 0 or more.",
+      "tax_rate": "Enter a percentage between 0 and 100.",
+      "quantity": "Enter a whole number of 1 or more.",
+      "items": "Add at least one product."
+    },
     "menu_title": "Sales",
     "index": "Sale list",
     "resource_name": "Sale",
@@ -490,6 +635,38 @@
     }
   },
   "inventory": {
+    "form": {
+      "sections": {
+        "what": "What happened?",
+        "what_help": "Choose the type of movement.",
+        "batch": "Which batch?",
+        "batch_help": "Only batches with stock. Search by material or batch number.",
+        "product_batch_help": "Search by product or batch number.",
+        "details": "Details",
+        "details_help": "If you do not choose a date, the current date and time are used.",
+        "processing": "What are you processing?",
+        "processing_help": "Choose the processed material. Raw material batches are assigned for you, those expiring first."
+      },
+      "types_help": {
+        "manual_in": "Stock comes in without a purchase, like a returned loan.",
+        "manual_out": "Stock goes out for another reason, like a loan or internal use.",
+        "adjustment_in": "A count finds more than the system says.",
+        "adjustment_out": "A count finds less than the system says.",
+        "waste": "It was damaged, dropped or lost.",
+        "expired": "It is past its expiration date."
+      },
+      "quantity": "Quantity",
+      "quantity_with_unit": "Quantity ({unit})",
+      "register": "Record movement",
+      "register_waste": "Record waste",
+      "notes": "Notes",
+      "processing_invalid": "Check the batches and quantities marked in red.",
+      "validation": {
+        "batch": "Choose a batch.",
+        "quantity": "Enter a quantity greater than 0.",
+        "reason": "Enter the reason."
+      }
+    },
     "menu_title": "Inventory",
     "summary": "Summary",
     "alerts": "Alerts",
@@ -589,6 +766,21 @@
     }
   },
   "recipes": {
+    "form": {
+      "sections": {
+        "yield": "Yield",
+        "yield_help": "How much it makes and what share of the price you expect it to cost.",
+        "instructions": "Instructions",
+        "instructions_help": "Optional. The steps to make the product."
+      },
+      "validation": {
+        "yield_quantity": "Enter a whole number of 1 or more.",
+        "target": "Enter a percentage between 1 and 100, or leave it empty.",
+        "material": "Choose a material.",
+        "quantity": "Enter a quantity greater than 0.",
+        "ingredients": "Add at least one ingredient."
+      }
+    },
     "title": "Recipes",
     "description": "Manage technical recipes, theoretical cost and food cost.",
     "empty": "No active recipes found.",
@@ -612,5 +804,167 @@
     "cost_per_unit": "Cost per unit",
     "food_cost": "Food cost",
     "gross_margin": "Gross margin"
+  },
+  "pages": {
+    "sales": {
+      "index": {
+        "title": "Sales",
+        "description": "Browse registered sales and open each one to see its detail, cancel it or register returns."
+      },
+      "create": {
+        "title": "New sale",
+        "description": "Add the products sold; stock is deducted automatically when you register it."
+      }
+    },
+    "purchases": {
+      "index": {
+        "title": "Purchases",
+        "description": "What you receive from your suppliers. Each purchase creates inventory batches."
+      },
+      "create": {
+        "title": "New purchase",
+        "description": "Register the products or materials received, their cost and the quality of the delivery."
+      },
+      "edit": {
+        "title": "Edit purchase",
+        "description": "It can only be edited while its batches have not been used."
+      }
+    },
+    "products": {
+      "index": {
+        "title": "Products",
+        "description": "What you sell: price, category and available units."
+      },
+      "create": {
+        "title": "New product",
+        "description": "Set the sale price and whether it is sold as is or made from materials."
+      },
+      "edit": {
+        "title": "Edit product",
+        "description": "Change the price, the category or the materials it is made from."
+      }
+    },
+    "product_categories": {
+      "index": {
+        "title": "Product categories",
+        "description": "Group products to filter them and analyze sales."
+      },
+      "create": {
+        "title": "New product category",
+        "description": "Create a group to organize your products."
+      },
+      "edit": {
+        "title": "Edit product category",
+        "description": "Change the category name or description."
+      }
+    },
+    "materials": {
+      "index": {
+        "title": "Materials",
+        "description": "Raw materials and supplies, with the minimum stock that triggers alerts."
+      },
+      "create": {
+        "title": "New material",
+        "description": "Set the unit, the minimum stock and whether the material expires or is processed."
+      },
+      "edit": {
+        "title": "Edit material",
+        "description": "Change the details, the minimum stock or the composition of the material."
+      },
+      "processed": {
+        "title": "Processed materials",
+        "description": "Materials obtained by transforming raw materials, with their average yield."
+      }
+    },
+    "material_categories": {
+      "index": {
+        "title": "Material categories",
+        "description": "Group materials to filter them and analyze costs."
+      },
+      "create": {
+        "title": "New material category",
+        "description": "Create a group to organize your materials."
+      },
+      "edit": {
+        "title": "Edit material category",
+        "description": "Change the category name or description."
+      }
+    },
+    "suppliers": {
+      "index": {
+        "title": "Suppliers",
+        "description": "Contact details and delivery quality of each supplier."
+      },
+      "create": {
+        "title": "New supplier",
+        "description": "Register the supplier's contact details."
+      },
+      "edit": {
+        "title": "Edit supplier",
+        "description": "Update the supplier's contact details."
+      }
+    },
+    "users": {
+      "index": {
+        "title": "Users",
+        "description": "People with access to the system and the role of each one."
+      },
+      "create": {
+        "title": "New user",
+        "description": "Create access for a person and assign a role."
+      },
+      "edit": {
+        "title": "Edit user",
+        "description": "Change the user's details, role or password."
+      },
+      "profile": {
+        "title": "My profile",
+        "description": "Update your details and your password."
+      }
+    },
+    "roles": {
+      "index": {
+        "title": "Roles",
+        "description": "Define what each type of user can see and do."
+      },
+      "create": {
+        "title": "New role",
+        "description": "Choose the permissions and the role's position in the hierarchy."
+      },
+      "edit": {
+        "title": "Edit role",
+        "description": "Change the permissions or the role's position in the hierarchy."
+      }
+    },
+    "inventory": {
+      "summary": {
+        "title": "Inventory summary",
+        "description": "Available stock of each material and its next expiration."
+      },
+      "batches": {
+        "title": "Batches",
+        "description": "Each stock entry with its cost and expiration. Batches that expire first are used first."
+      },
+      "movements": {
+        "title": "Inventory movements",
+        "description": "History of material entries, outputs, waste and adjustments."
+      },
+      "movements_create": {
+        "title": "New movement",
+        "description": "Register an entry, waste or stock adjustment for a material."
+      },
+      "product_movements": {
+        "title": "Product waste",
+        "description": "Finished products written off due to damage, expiration or another cause."
+      },
+      "product_movements_create": {
+        "title": "Register product waste",
+        "description": "Write off units of a finished product."
+      },
+      "process_material": {
+        "title": "Process material",
+        "description": "Turn raw material batches into a processed material and compute the actual yield."
+      }
+    }
   }
 }

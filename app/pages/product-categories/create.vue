@@ -16,5 +16,13 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <ProductCategoryForm @success="handleSubmit" />
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.product_categories.create.title')"
+      :description="$t('pages.product_categories.create.description')"
+      back="/product-categories"
+      :back-permission="PERMISSION.PRODUCT_CATEGORIES_READ"
+    />
+    <ProductCategoryForm @success="handleSubmit" />
+  </div>
 </template>

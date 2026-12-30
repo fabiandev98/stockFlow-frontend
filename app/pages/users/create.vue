@@ -50,12 +50,20 @@ async function handleSubmit(user: User) {
 </script>
 
 <template>
-  <UserForm
-    mode="create"
-    :show-role-field="true"
-    :available-roles="availableRoles"
-    @submit-success="handleSubmit"
-  />
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.users.create.title')"
+      :description="$t('pages.users.create.description')"
+      back="/users"
+      :back-permission="PERMISSION.USERS_READ"
+    />
+    <UserForm
+      mode="create"
+      :show-role-field="true"
+      :available-roles="availableRoles"
+      @submit-success="handleSubmit"
+    />
+  </div>
 </template>
 
 <style scoped></style>

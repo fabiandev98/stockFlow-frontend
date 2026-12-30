@@ -54,6 +54,12 @@ export class InventoryRepository extends Repository {
     });
   }
 
+  stockBatchById(id: number) {
+    return this.api<InventoryStockBatch>(`/stock-batches/${id}`, {
+      method: "GET",
+    });
+  }
+
   stockMovements(queryString?: string) {
     const endpoint = queryString
       ? `/stock-movements?${queryString}`
@@ -68,6 +74,10 @@ export class InventoryRepository extends Repository {
     const endpoint = queryString ? `/product-batches?${queryString}` : "/product-batches";
 
     return this.api<LaravelPaginationWrapper<ProductBatch>>(endpoint, { method: "GET" });
+  }
+
+  productBatchById(id: number) {
+    return this.api<ProductBatch>(`/product-batches/${id}`, { method: "GET" });
   }
 
   productStockMovements(queryString?: string) {

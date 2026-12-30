@@ -39,10 +39,13 @@ const schema = computed(() => {
     return z.object({
       ...baseSchema,
       password: z.string().min(8, t("auth.password_min_len")),
-      password_confirmation: z.string().min(8, t("users.password_min_8")),
+      password_confirmation: z.string().min(8, t("auth.password_min_len")),
       ...(props.showRoleField && {
         role_id: z.number(t("users.role_required")).min(1),
       }),
+    }).refine((data) => data.password === data.password_confirmation, {
+      message: t("auth.passwords_dont_match"),
+      path: ["password_confirmation"],
     });
   }
 
@@ -55,11 +58,12 @@ const schema = computed(() => {
 });
 
 const state = reactive<Partial<UserFormData>>({
-  name: props.user?.name,
-  email: props.user?.email,
+  // Empty strings, not undefined, so validation shows its own messages.
+  name: props.user?.name ?? "",
+  email: props.user?.email ?? "",
   role_id: props.user?.role?.id,
-  password: undefined,
-  password_confirmation: undefined,
+  password: "",
+  password_confirmation: "",
 });
 
 const form = useTemplateRef("userForm");

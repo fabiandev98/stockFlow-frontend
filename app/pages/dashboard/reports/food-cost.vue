@@ -15,7 +15,7 @@ onMounted(() => { isClientReady.value = true; });
 const { data: summary, pending } = useLazyAsyncData(
   "food-cost-summary",
   () => fetchSummary(params.value),
-  { watch: [params], server: false, dedupe: "defer" },
+  { watch: [params], server: false, dedupe: "cancel" },
 );
 </script>
 

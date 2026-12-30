@@ -41,7 +41,15 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <RoleForm :role="data" @success="handleSubmit" />
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.roles.edit.title')"
+      :description="$t('pages.roles.edit.description')"
+      back="/roles"
+      :back-permission="PERMISSION.ROLES_READ"
+    />
+    <RoleForm :role="data" @success="handleSubmit" />
+  </div>
 </template>
 
 <style scoped></style>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { z } from "zod";
-import { FetchError } from "ofetch";
 import {
   computed,
   navigateTo,
@@ -10,91 +9,111 @@ import {
   useI18n,
   useInventoryModule,
   useLocalePath,
+  useRemoteOptions,
   useRoute,
   useToast,
+  useUnsavedChanges,
 } from "#imports";
+import { PERMISSION } from "~/constants/permissions";
 import type { ProductBatch } from "~/types/purchase";
 import type { ProductStockMovementPayload } from "~/types/inventory";
+import { apiErrorMessage } from "~/utils/api-errors";
+import { formatDisplayDate } from "~/utils/date-format";
+import { focusFirstError, requiredId } from "~/utils/form-errors";
 import { formatQuantity } from "~/utils/quantity-format";
+
+const WASTE_TYPES = ["waste", "expired"] as const;
 
 type ProductStockMovementFormState = Omit<
   ProductStockMovementPayload,
   "product_batch_id"
 > & {
-  product_batch_id: number | undefined;
+  product_batch_id: number | null;
 };
 
 const { t } = useI18n();
 const lp = useLocalePath();
 const route = useRoute();
 const toast = useToast();
-const { fetchProductBatches, createProductStockMovement } = useInventoryModule();
+const { fetchProductBatches, fetchProductBatchById, createProductStockMovement } = useInventoryModule();
 const isSubmitting = ref(false);
 
-const { data: productBatches } = await useAsyncData(
+// The alerts screen links here with the batch to discard already chosen.
+const requestedBatchId = Number(route.query.batch) || null;
+const { data: requestedBatch } = await useAsyncData(
+  `product-stock-movement-form-batch-${requestedBatchId}`,
+  async () =>
+    requestedBatchId ? await fetchProductBatchById(requestedBatchId) : null
+);
+
+const productBatches = await useRemoteOptions(
   "product-stock-movement-form-batches",
-  () => fetchProductBatches({})
+  (filters) => fetchProductBatches({ filters }),
+  [requestedBatch.value]
 );
 
 const schema = z.object({
-  product_batch_id: z.number().min(1),
-  type: z.enum(["waste", "expired"]),
-  quantity: z.number().min(0.01),
-  reason: z.string().trim().min(1),
+  product_batch_id: requiredId(t("inventory.form.validation.batch")),
+  type: z.enum(WASTE_TYPES),
+  quantity: z
+    .number({ error: t("inventory.form.validation.quantity") })
+    .gt(0, t("inventory.form.validation.quantity")),
+  reason: z.string().trim().min(1, t("inventory.form.validation.reason")),
   movement_date: z.string().nullable(),
 });
 
+type Schema = z.output<typeof schema>;
+
 const state = reactive<ProductStockMovementFormState>({
-  product_batch_id: Number(route.query.batch) || undefined,
+  product_batch_id: requestedBatch.value?.id ?? null,
   type: route.query.type === "expired" ? "expired" : "waste",
   quantity: 1,
   reason: "",
   movement_date: null,
 });
 
-const batchItems = computed(() => (productBatches.value?.data ?? []).map((batch) => ({
-  label: batchLabel(batch),
-  value: batch.id,
-})));
-const selectedBatch = computed(() =>
-  (productBatches.value?.data ?? []).find((batch) => batch.id === state.product_batch_id)
-);
+const { markSaved } = useUnsavedChanges(state);
+
+const wasteTypes = WASTE_TYPES.map((type) => ({
+  label: t(`inventory.movement_types.${type}`),
+  description: t(`inventory.form.types_help.${type}`),
+  value: type,
+}));
+
+const selectedBatch = computed(() => productBatches.find(state.product_batch_id));
 const availableQuantity = computed(() => Number(selectedBatch.value?.available_quantity ?? 0));
-const exceedsAvailableStock = computed(() => state.quantity > availableQuantity.value);
+const exceedsAvailableStock = computed(() => !!selectedBatch.value && state.quantity > availableQuantity.value);
 const availableStockLabel = computed(() => formatQuantity(availableQuantity.value));
 
 function batchLabel(batch: ProductBatch): string {
   const product = batch.product?.name ?? `#${batch.product_id}`;
-  const expiration = batch.expiration_date ? ` - ${batch.expiration_date}` : "";
-  return `#${batch.id} - ${product} (${formatQuantity(batch.available_quantity)})${expiration}`;
+  return `#${batch.id} - ${product} (${formatQuantity(batch.available_quantity)})`;
 }
 
-async function onSubmit() {
-  if (!state.product_batch_id || exceedsAvailableStock.value) {
-    toast.add({
-      title: t("common.generic_error_title"),
-      description: t("inventory.quantity_exceeds_available", { available: availableStockLabel.value }),
-      color: "error",
-    });
-    return;
-  }
+function batchExpiration(batch: ProductBatch): string | undefined {
+  return batch.expiration_date
+    ? `${t("common.expires_on")}: ${formatDisplayDate(batch.expiration_date)}`
+    : undefined;
+}
+
+async function onSubmit(event: { data: Schema }) {
+  if (exceedsAvailableStock.value) return;
 
   isSubmitting.value = true;
   try {
     await createProductStockMovement({
-      ...state,
-      product_batch_id: state.product_batch_id,
-      reason: state.reason.trim(),
-      movement_date: state.movement_date || null,
+      ...event.data,
+      product_batch_id: event.data.product_batch_id!,
+      reason: event.data.reason.trim(),
+      movement_date: event.data.movement_date || null,
     });
     toast.add({ title: t("common.crud.resource_created", { resource: t("inventory.product_waste") }), color: "success" });
+    markSaved();
     await navigateTo(lp("/inventory/product-movements"));
   } catch (error: unknown) {
     toast.add({
-      title: t("common.generic_error_title"),
-      description: error instanceof FetchError
-        ? t("common.generic_error", { context: `${error.statusCode} - ${error.data?.message ?? error.message}` })
-        : t("common.generic_unknown_error"),
+      title: t("common.save_failed"),
+      description: apiErrorMessage(error, t),
       color: "error",
     });
   } finally {
@@ -104,28 +123,80 @@ async function onSubmit() {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-5" @submit="onSubmit">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <UFormField :label="$t('inventory.product_batch')" name="product_batch_id" required>
-        <USelect v-model="state.product_batch_id" :items="batchItems" value-key="value" label-key="label" class="w-full" />
-      </UFormField>
-      <UFormField :label="$t('inventory.movement_type')" name="type" required>
-        <USelect v-model="state.type" :items="[{ label: $t('inventory.movement_types.waste'), value: 'waste' }, { label: $t('inventory.movement_types.expired'), value: 'expired' }]" value-key="value" label-key="label" class="w-full" />
-      </UFormField>
+  <!-- "relative" keeps the hidden inputs of radios inside the scroll area. -->
+  <UForm
+    :schema="schema"
+    :state="state"
+    class="relative space-y-6"
+    @submit="onSubmit"
+    @error="focusFirstError"
+  >
+    <div class="max-w-4xl space-y-6">
+      <SharedFormSection
+        :title="$t('inventory.form.sections.what')"
+        :description="$t('inventory.form.sections.what_help')"
+      >
+        <UFormField name="type">
+          <URadioGroup
+            v-model="state.type"
+            :items="wasteTypes"
+            variant="card"
+            :aria-label="$t('inventory.movement_type')"
+            :ui="{ fieldset: 'grid gap-3 sm:grid-cols-2', item: 'cursor-pointer' }"
+          />
+        </UFormField>
+      </SharedFormSection>
+
+      <SharedFormSection
+        :title="$t('inventory.form.sections.batch')"
+        :description="$t('inventory.form.sections.product_batch_help')"
+      >
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <UFormField :label="$t('inventory.product_batch')" name="product_batch_id" required>
+            <SharedRemoteSelect
+              v-model="state.product_batch_id"
+              :source="productBatches"
+              :label="batchLabel"
+              :description="batchExpiration"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="$t('inventory.form.quantity')"
+            :help="selectedBatch && !exceedsAvailableStock ? $t('inventory.available_quantity_hint', { quantity: availableStockLabel }) : undefined"
+            :error="exceedsAvailableStock ? $t('inventory.quantity_exceeds_available', { available: availableStockLabel }) : undefined"
+            name="quantity"
+            required
+          >
+            <UInput v-model.number="state.quantity" type="number" min="0.01" step="0.01" class="w-full" />
+          </UFormField>
+        </div>
+      </SharedFormSection>
+
+      <SharedFormSection
+        :title="$t('inventory.form.sections.details')"
+        :description="$t('inventory.form.sections.details_help')"
+      >
+        <UFormField :label="$t('inventory.reason')" name="reason" required>
+          <UTextarea v-model="state.reason" :rows="2" class="w-full" />
+        </UFormField>
+
+        <UFormField
+          :label="$t('inventory.movement_date')"
+          name="movement_date"
+          class="md:max-w-sm"
+        >
+          <UInput v-model="state.movement_date" type="datetime-local" class="w-full" />
+        </UFormField>
+      </SharedFormSection>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <UFormField :label="$t('purchases.quantity')" name="quantity" required>
-        <UInput v-model.number="state.quantity" type="number" min="0.01" step="0.01" class="w-full" />
-        <p v-if="selectedBatch" class="mt-1 text-xs text-neutral-500">{{ $t('inventory.available_quantity_hint', { quantity: availableStockLabel }) }}</p>
-        <p v-if="exceedsAvailableStock" class="mt-1 text-xs text-red-600">{{ $t('inventory.quantity_exceeds_available', { available: availableStockLabel }) }}</p>
-      </UFormField>
-      <UFormField :label="$t('inventory.movement_date')" name="movement_date">
-        <UInput v-model="state.movement_date" type="datetime-local" class="w-full" />
-      </UFormField>
-    </div>
-    <UFormField :label="$t('inventory.reason')" name="reason" required>
-      <UTextarea v-model="state.reason" class="w-full" />
-    </UFormField>
-    <UButton type="submit" :loading="isSubmitting" :disabled="exceedsAvailableStock" color="primary">{{ $t('common.submit') }}</UButton>
+
+    <SharedFormActions
+      :submit-label="$t('inventory.form.register_waste')"
+      :loading="isSubmitting"
+      :disabled="exceedsAvailableStock"
+      cancel-to="/inventory/product-movements"
+      :cancel-permission="PERMISSION.STOCK_MOVEMENTS_READ"
+    />
   </UForm>
 </template>

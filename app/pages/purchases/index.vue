@@ -96,40 +96,47 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchPurchases"
-    data-key="purchases"
-    :empty-message="t('purchases.no_purchases')"
-    global-filter-enabled
-  >
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <UButton
-          v-if="userCan(PERMISSION.PURCHASES_READ)"
-          icon="i-lucide-eye"
-          color="neutral"
-          size="sm"
-          :to="lp('/purchases/show-' + row.original.id)"
-        />
-        <ButtonDelete
-          v-if="userCan(PERMISSION.PURCHASES_DELETE)"
-          :loading="isDeleting"
-          @click="handleDelete(row.original, refresh)"
-        />
-        <ButtonUpdate
-          v-if="userCan(PERMISSION.PURCHASES_UPDATE)"
-          :route="lp('/purchases/edit-' + row.original.id)"
-        />
-      </div>
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.purchases.index.title')"
+      :description="$t('pages.purchases.index.description')"
+      :actions="[{ label: $t('pages.purchases.create.title'), to: '/purchases/create', permission: PERMISSION.PURCHASES_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchPurchases"
+      data-key="purchases"
+      :empty-message="t('purchases.no_purchases')"
+      global-filter-enabled
+    >
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <UButton
+            v-if="userCan(PERMISSION.PURCHASES_READ)"
+            icon="i-lucide-eye"
+            color="neutral"
+            size="sm"
+            :to="lp('/purchases/show-' + row.original.id)"
+          />
+          <ButtonDelete
+            v-if="userCan(PERMISSION.PURCHASES_DELETE)"
+            :loading="isDeleting"
+            @click="handleDelete(row.original, refresh)"
+          />
+          <ButtonUpdate
+            v-if="userCan(PERMISSION.PURCHASES_UPDATE)"
+            :route="lp('/purchases/edit-' + row.original.id)"
+          />
+        </div>
+      </template>
 
-    <template #purchase_date-cell="{ row }">
-      {{ formatDisplayDate(row.original.purchase_date) }}
-    </template>
+      <template #purchase_date-cell="{ row }">
+        {{ formatDisplayDate(row.original.purchase_date) }}
+      </template>
 
-    <template #total_cost-cell="{ row }">
-      {{ formatPeso(row.original.total_cost) }}
-    </template>
-  </SharedLazyLoadedDatatable>
+      <template #total_cost-cell="{ row }">
+        {{ formatPeso(row.original.total_cost) }}
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

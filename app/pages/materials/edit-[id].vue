@@ -41,5 +41,13 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <MaterialForm :material="data" @success="handleSubmit" />
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.materials.edit.title')"
+      :description="$t('pages.materials.edit.description')"
+      back="/materials"
+      :back-permission="PERMISSION.MATERIALS_READ"
+    />
+    <MaterialForm :material="data" @success="handleSubmit" />
+  </div>
 </template>

@@ -91,25 +91,32 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchMaterials"
-    data-key="materials"
-    :empty-message="t('materials.no_materials')"
-    global-filter-enabled
-  >
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <ButtonDelete
-          v-if="userCan(PERMISSION.MATERIALS_DELETE)"
-          :loading="isDeleting"
-          @click="handleDelete(row.original, refresh)"
-        />
-        <ButtonUpdate
-          v-if="userCan(PERMISSION.MATERIALS_UPDATE)"
-          :route="lp('/materials/edit-' + row.original.id)"
-        />
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.materials.index.title')"
+      :description="$t('pages.materials.index.description')"
+      :actions="[{ label: $t('pages.materials.create.title'), to: '/materials/create', permission: PERMISSION.MATERIALS_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchMaterials"
+      data-key="materials"
+      :empty-message="t('materials.no_materials')"
+      global-filter-enabled
+    >
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <ButtonDelete
+            v-if="userCan(PERMISSION.MATERIALS_DELETE)"
+            :loading="isDeleting"
+            @click="handleDelete(row.original, refresh)"
+          />
+          <ButtonUpdate
+            v-if="userCan(PERMISSION.MATERIALS_UPDATE)"
+            :route="lp('/materials/edit-' + row.original.id)"
+          />
+        </div>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

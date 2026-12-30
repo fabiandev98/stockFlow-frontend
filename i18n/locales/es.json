@@ -4,6 +4,8 @@
     "404": "No encontrado"
   },
   "common": {
+    "save_failed": "No se pudo guardar",
+    "connection_error": "No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.",
     "generic_error_title": "Error",
     "generic_unknown_error": "Ha ocurrido un error desconocido, contacte al soporte.",
     "generic_error": "Ocurrió un error: {context}",
@@ -23,6 +25,18 @@
     "expires_on": "Vence",
     "filter": "Filtrar",
     "search": "Buscar",
+    "search_placeholder": "Escribe para buscar…",
+    "select_placeholder": "Selecciona una opción",
+    "searching": "Buscando…",
+    "search_failed": "No se pudo buscar. Intenta de nuevo.",
+    "no_results": "Sin resultados",
+    "search_more": "Mostrando {shown} de {total}. Escribe para encontrar los demás.",
+    "unsaved_changes": {
+      "title": "Tienes cambios sin guardar",
+      "message": "Si sales ahora, se perderá lo que escribiste.",
+      "leave": "Salir sin guardar",
+      "stay": "Seguir editando"
+    },
     "crud": {
       "resource_created": "{resource} creado",
       "resource_created_description": "{resource} se ha creado exitosamente.",
@@ -80,6 +94,7 @@
     "period": "Período",
     "start_date": "Fecha inicial",
     "end_date": "Fecha final",
+    "invalid_date_range": "La fecha final debe ser igual o posterior a la inicial",
     "expiration_window_days": "Días para vencimiento",
     "configure_view": "Configurar vista",
     "configure_view_with_count": "Configurar vista ({visible}/{total})",
@@ -225,6 +240,7 @@
     }
   },
   "users": {
+    "name_required": "Escribe el nombre.",
     "menu_title": "Usuarios",
     "index": "Lista de usuarios",
     "profile": "Perfil",
@@ -238,6 +254,21 @@
     "no_users": "No se encontraron usuarios."
   },
   "roles": {
+    "form": {
+      "create": "Crear rol",
+      "sections": {
+        "basics": "Datos del rol",
+        "basics_help": "Un nombre que describa el puesto, como Ventas o Bodega.",
+        "permissions": "Permisos",
+        "permissions_help": "Lo que podrá ver y hacer quien tenga este rol.",
+        "hierarchy": "Jerarquía",
+        "hierarchy_help": "Arrastra el rol a su lugar en la lista."
+      },
+      "validation": {
+        "name": "Escribe un nombre de al menos 3 letras.",
+        "hierarchy": "Arrastra el rol a su lugar en la jerarquía."
+      }
+    },
     "menu_title": "Roles",
     "index": "Lista de roles",
     "name": "Nombre",
@@ -249,6 +280,32 @@
     "no_roles": "No se encontraron roles."
   },
   "materials": {
+    "form": {
+      "create": "Crear material",
+      "sections": {
+        "kind": "¿Qué tipo de material es?",
+        "kind_help": "Define cómo entra y sale del inventario.",
+        "basics": "Datos básicos",
+        "basics_help": "Cómo se llama, dónde se agrupa y en qué unidad se mide.",
+        "stock": "Inventario y vencimiento",
+        "stock_help": "Cuándo avisar por stock bajo y cómo vence."
+      },
+      "kinds": {
+        "raw": "Se compra para usarlo o para transformarlo en otro material.",
+        "processed": "Se obtiene al transformar una o más materias primas.",
+        "ready_to_use": "Se compra y se usa tal cual, sin transformarlo."
+      },
+      "is_perishable_help": "Actívalo si el material tiene fecha de vencimiento.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras.",
+        "unit": "Elige una unidad.",
+        "minimum_stock": "Escribe una cantidad de 0 o más.",
+        "default_expiration_days": "Escribe en cuántos días vence: un número entero de 1 o más.",
+        "raw_material": "Elige una materia prima.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "components": "Agrega al menos una materia prima."
+      }
+    },
     "menu_title": "Materiales",
     "index": "Lista de materiales",
     "processed_index": "Materiales procesados",
@@ -292,6 +349,14 @@
     }
   },
   "material_categories": {
+    "form": {
+      "create": "Crear categoría",
+      "section": "Datos de la categoría",
+      "section_help": "Un nombre corto que agrupe materiales parecidos, como Insumos o Empaques.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras."
+      }
+    },
     "menu_title": "Categorías",
     "new": "Nueva categoría",
     "index": "Lista de categorías",
@@ -300,6 +365,14 @@
     "no_categories": "No se encontraron categorías."
   },
   "product_categories": {
+    "form": {
+      "create": "Crear categoría",
+      "section": "Datos de la categoría",
+      "section_help": "Un nombre corto que agrupe productos parecidos.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras."
+      }
+    },
     "menu_title": "Categorías",
     "new": "Nueva categoría",
     "index": "Lista de categorías",
@@ -310,10 +383,31 @@
   "products": {
     "menu_title": "Productos",
     "index": "Lista de productos",
+    "create": "Crear producto",
+    "save": "Guardar cambios",
+    "is_active_help": "Los productos inactivos no aparecen al registrar ventas.",
+    "compositions_help": "Lo que se descuenta del inventario por cada unidad vendida.",
+    "sections": {
+      "kind": "¿Cómo se vende?",
+      "kind_help": "Define de dónde sale el stock de este producto.",
+      "basics": "Datos básicos",
+      "basics_help": "Cómo se llama, dónde se agrupa y cuánto cuesta."
+    },
+    "kind": {
+      "composed": "Se elabora",
+      "composed_help": "Se hace con materiales. Cada venta los descuenta del inventario.",
+      "simple": "Se vende tal cual",
+      "simple_help": "Se compra listo para vender. Su stock viene de las compras."
+    },
+    "validation": {
+      "name": "Escribe un nombre de al menos 2 letras.",
+      "sale_price": "Escribe un precio de 0 o más.",
+      "material": "Elige un material.",
+      "quantity": "La cantidad debe ser 0,01 o más."
+    },
     "name": "Nombre",
     "category": "Categoría",
     "sale_price": "Precio de venta",
-    "formatted_sale_price": "Precio formateado",
     "type": "Tipo",
     "product_type": "Tipo de producto",
     "assign_fefo": "Asignar FEFO",
@@ -322,9 +416,7 @@
     "is_composed": "Se compone de materiales",
     "composed": "Compuesto",
     "simple": "Simple",
-    "composed_help": "Este producto descuenta materiales cuando se vende.",
     "duplicate_composition_material": "Un material solo puede agregarse una vez.",
-    "simple_help": "Este producto se compra y se vende directamente. Su stock viene de las compras.",
     "available_to_sell": "Disponible para vender",
     "is_active": "Activo",
     "active": "Activo",
@@ -339,12 +431,20 @@
     "hints": {
       "name": "Nombre visible en ventas, compras y reportes.",
       "sale_price": "Precio por defecto al registrar ventas.",
-      "product_type": "Simple se compra directo; compuesto consume materiales.",
       "composition_material": "Material que se descuenta cuando se vende este producto.",
       "quantity_required": "Cantidad de material necesaria para producir una unidad."
     }
   },
   "suppliers": {
+    "form": {
+      "create": "Crear proveedor",
+      "section": "Datos del proveedor",
+      "section_help": "Solo el nombre es obligatorio. El contacto sirve para hacer pedidos.",
+      "validation": {
+        "name": "Escribe un nombre de al menos 2 letras.",
+        "email": "Escribe un correo válido o déjalo vacío."
+      }
+    },
     "menu_title": "Proveedores",
     "index": "Lista de proveedores",
     "name": "Nombre",
@@ -382,6 +482,28 @@
     "no_suppliers": "No se encontraron proveedores."
   },
   "purchases": {
+    "register": "Registrar compra",
+    "save": "Guardar cambios",
+    "search_item": "Agregar material o producto",
+    "search_item_placeholder": "Busca un material o producto para agregarlo",
+    "no_items": "Aún no hay ítems. Búscalos arriba para agregarlos.",
+    "expires": "Vencimiento",
+    "does_not_expire": "No vence",
+    "expiration_optional": "Opcional",
+    "expiration_default": "Vacío: a los {days} días",
+    "sections": {
+      "details": "Datos de la compra",
+      "details_help": "A quién le compraste y cuándo.",
+      "items": "¿Qué compraste?",
+      "items_help": "Cada ítem entra al inventario como un lote nuevo."
+    },
+    "validation": {
+      "purchase_date": "Elige la fecha de la compra.",
+      "quantity": "Escribe 0,01 o más.",
+      "unit_cost": "Escribe un costo de 0 o más.",
+      "expiration_date": "Escribe cuándo vence.",
+      "items": "Agrega al menos un material o producto."
+    },
     "menu_title": "Compras",
     "index": "Lista de compras",
     "resource_name": "Compra",
@@ -437,6 +559,29 @@
     }
   },
   "sales": {
+    "search_product": "Agregar producto",
+    "search_product_placeholder": "Busca un producto para agregarlo",
+    "no_products_in_stock": "Ningún producto con stock coincide.",
+    "no_items": "Aún no hay productos. Búscalos arriba para agregarlos.",
+    "price_each": "{price} c/u",
+    "available": "Disponible: {quantity}",
+    "only_available": "Solo hay {quantity} disponibles",
+    "sections": {
+      "products": "¿Qué se vendió?",
+      "products_help": "Solo aparecen los productos con stock. Si eliges uno que ya está en la lista, se suma una unidad.",
+      "payment": "Descuento e impuesto",
+      "payment_help": "Déjalos en 0 si no aplican.",
+      "details": "Detalles de la venta",
+      "details_help": "Cuándo fue la venta y notas adicionales."
+    },
+    "validation": {
+      "sale_date": "Elige la fecha de la venta.",
+      "covers": "Escribe un número entero de 1 o más, o déjalo vacío.",
+      "discount_amount": "Escribe un descuento de 0 o más.",
+      "tax_rate": "Escribe un porcentaje entre 0 y 100.",
+      "quantity": "Escribe un número entero de 1 o más.",
+      "items": "Agrega al menos un producto."
+    },
     "menu_title": "Ventas",
     "index": "Lista de ventas",
     "resource_name": "Venta",
@@ -490,6 +635,38 @@
     }
   },
   "inventory": {
+    "form": {
+      "sections": {
+        "what": "¿Qué pasó?",
+        "what_help": "Elige el tipo de movimiento.",
+        "batch": "¿De qué lote?",
+        "batch_help": "Solo lotes con stock. Busca por material o por número de lote.",
+        "product_batch_help": "Busca por producto o por número de lote.",
+        "details": "Detalles",
+        "details_help": "Si no eliges fecha, se usa la fecha y hora actuales.",
+        "processing": "¿Qué vas a procesar?",
+        "processing_help": "Elige el material procesado. Los lotes de materia prima se asignan solos, primero los que vencen antes."
+      },
+      "types_help": {
+        "manual_in": "Entra stock sin una compra, como una devolución de un préstamo.",
+        "manual_out": "Sale stock por otra razón, como un préstamo o un consumo interno.",
+        "adjustment_in": "Al contar hay más de lo que dice el sistema.",
+        "adjustment_out": "Al contar hay menos de lo que dice el sistema.",
+        "waste": "Se dañó, se cayó o se perdió.",
+        "expired": "Pasó su fecha de vencimiento."
+      },
+      "quantity": "Cantidad",
+      "quantity_with_unit": "Cantidad ({unit})",
+      "register": "Registrar movimiento",
+      "register_waste": "Registrar merma",
+      "notes": "Notas",
+      "processing_invalid": "Revisa los lotes y cantidades marcados en rojo.",
+      "validation": {
+        "batch": "Elige un lote.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "reason": "Escribe el motivo."
+      }
+    },
     "menu_title": "Inventario",
     "summary": "Resumen",
     "alerts": "Alertas",
@@ -589,6 +766,21 @@
     }
   },
   "recipes": {
+    "form": {
+      "sections": {
+        "yield": "Rendimiento",
+        "yield_help": "Cuánto produce y qué porcentaje del precio esperas que cueste.",
+        "instructions": "Instrucciones",
+        "instructions_help": "Opcional. Los pasos para elaborar el producto."
+      },
+      "validation": {
+        "yield_quantity": "Escribe un número entero de 1 o más.",
+        "target": "Escribe un porcentaje entre 1 y 100, o déjalo vacío.",
+        "material": "Elige un material.",
+        "quantity": "Escribe una cantidad mayor que 0.",
+        "ingredients": "Agrega al menos un ingrediente."
+      }
+    },
     "title": "Recetas",
     "description": "Administra fichas técnicas, costo teórico y costo de alimentos.",
     "empty": "No hay recetas activas.",
@@ -612,5 +804,167 @@
     "cost_per_unit": "Costo por unidad",
     "food_cost": "Costo de alimentos",
     "gross_margin": "Margen bruto"
+  },
+  "pages": {
+    "sales": {
+      "index": {
+        "title": "Ventas",
+        "description": "Consulta las ventas registradas y abre cada una para ver el detalle, anularla o registrar devoluciones."
+      },
+      "create": {
+        "title": "Nueva venta",
+        "description": "Agrega los productos vendidos; el stock se descuenta automáticamente al registrarla."
+      }
+    },
+    "purchases": {
+      "index": {
+        "title": "Compras",
+        "description": "Lo que recibes de tus proveedores. Cada compra crea lotes en el inventario."
+      },
+      "create": {
+        "title": "Nueva compra",
+        "description": "Registra los productos o materiales recibidos, su costo y la calidad de la entrega."
+      },
+      "edit": {
+        "title": "Editar compra",
+        "description": "Solo se puede editar mientras sus lotes no se hayan usado."
+      }
+    },
+    "products": {
+      "index": {
+        "title": "Productos",
+        "description": "Lo que vendes: precio, categoría y unidades disponibles."
+      },
+      "create": {
+        "title": "Nuevo producto",
+        "description": "Define el precio de venta y si se vende tal cual o se elabora con materiales."
+      },
+      "edit": {
+        "title": "Editar producto",
+        "description": "Cambia el precio, la categoría o los materiales con que se elabora."
+      }
+    },
+    "product_categories": {
+      "index": {
+        "title": "Categorías de productos",
+        "description": "Agrupa los productos para filtrarlos y analizar las ventas."
+      },
+      "create": {
+        "title": "Nueva categoría de productos",
+        "description": "Crea un grupo para organizar tus productos."
+      },
+      "edit": {
+        "title": "Editar categoría de productos",
+        "description": "Cambia el nombre o la descripción de la categoría."
+      }
+    },
+    "materials": {
+      "index": {
+        "title": "Materiales",
+        "description": "Materias primas e insumos, con el stock mínimo que activa las alertas."
+      },
+      "create": {
+        "title": "Nuevo material",
+        "description": "Define la unidad, el stock mínimo y si el material vence o se procesa."
+      },
+      "edit": {
+        "title": "Editar material",
+        "description": "Cambia los datos, el stock mínimo o la composición del material."
+      },
+      "processed": {
+        "title": "Materiales procesados",
+        "description": "Materiales que se obtienen al transformar materias primas, con su rendimiento promedio."
+      }
+    },
+    "material_categories": {
+      "index": {
+        "title": "Categorías de materiales",
+        "description": "Agrupa los materiales para filtrarlos y analizar los costos."
+      },
+      "create": {
+        "title": "Nueva categoría de materiales",
+        "description": "Crea un grupo para organizar tus materiales."
+      },
+      "edit": {
+        "title": "Editar categoría de materiales",
+        "description": "Cambia el nombre o la descripción de la categoría."
+      }
+    },
+    "suppliers": {
+      "index": {
+        "title": "Proveedores",
+        "description": "Datos de contacto y calidad de las entregas de cada proveedor."
+      },
+      "create": {
+        "title": "Nuevo proveedor",
+        "description": "Registra los datos de contacto del proveedor."
+      },
+      "edit": {
+        "title": "Editar proveedor",
+        "description": "Actualiza los datos de contacto del proveedor."
+      }
+    },
+    "users": {
+      "index": {
+        "title": "Usuarios",
+        "description": "Personas con acceso al sistema y el rol de cada una."
+      },
+      "create": {
+        "title": "Nuevo usuario",
+        "description": "Crea el acceso de una persona y asígnale un rol."
+      },
+      "edit": {
+        "title": "Editar usuario",
+        "description": "Cambia los datos, el rol o la contraseña del usuario."
+      },
+      "profile": {
+        "title": "Mi perfil",
+        "description": "Actualiza tus datos y tu contraseña."
+      }
+    },
+    "roles": {
+      "index": {
+        "title": "Roles",
+        "description": "Define qué puede ver y hacer cada tipo de usuario."
+      },
+      "create": {
+        "title": "Nuevo rol",
+        "description": "Elige los permisos y la posición del rol en la jerarquía."
+      },
+      "edit": {
+        "title": "Editar rol",
+        "description": "Cambia los permisos o la posición del rol en la jerarquía."
+      }
+    },
+    "inventory": {
+      "summary": {
+        "title": "Resumen de inventario",
+        "description": "Stock disponible de cada material y su próximo vencimiento."
+      },
+      "batches": {
+        "title": "Lotes",
+        "description": "Cada entrada de stock con su costo y vencimiento. Se consumen primero los que vencen antes."
+      },
+      "movements": {
+        "title": "Movimientos de inventario",
+        "description": "Historial de entradas, salidas, mermas y ajustes de materiales."
+      },
+      "movements_create": {
+        "title": "Nuevo movimiento",
+        "description": "Registra una entrada, una merma o un ajuste de stock de un material."
+      },
+      "product_movements": {
+        "title": "Mermas de productos",
+        "description": "Productos terminados dados de baja por daño, vencimiento u otra causa."
+      },
+      "product_movements_create": {
+        "title": "Registrar merma de producto",
+        "description": "Da de baja unidades de un producto terminado."
+      },
+      "process_material": {
+        "title": "Procesar material",
+        "description": "Convierte lotes de materia prima en un material procesado y calcula el rendimiento real."
+      }
+    }
   }
 }

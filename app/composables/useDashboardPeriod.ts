@@ -1,4 +1,4 @@
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useState } from "#imports";
 import type { DashboardSummaryParams } from "~/types/dashboard";
 
@@ -19,15 +19,22 @@ export function useDashboardPeriod(includeExpirationWindow = false) {
   const customEndDate = ref(referenceDate.value);
   const expirationWindowDays = ref(7);
 
+  // While a custom range is being edited it can be momentarily invalid (start
+  // after end, or a cleared field). Keep requesting the last valid range so an
+  // intermediate edit never sends a request the API would reject.
+  const appliedCustomRange = ref({ start_date: customStartDate.value, end_date: customEndDate.value });
+  watch([customStartDate, customEndDate], ([start, end]) => {
+    if (isValidRange(start, end)) {
+      appliedCustomRange.value = { start_date: start, end_date: end };
+    }
+  });
+
   const params = computed<DashboardSummaryParams>(() => {
     const today = parseDateInput(referenceDate.value);
     let range: Pick<DashboardSummaryParams, "start_date" | "end_date">;
 
     if (selectedPeriod.value === "custom") {
-      range = {
-        start_date: customStartDate.value,
-        end_date: customEndDate.value,
-      };
+      range = { ...appliedCustomRange.value };
     } else if (selectedPeriod.value === "today") {
       const date = formatDateInput(today);
       range = { start_date: date, end_date: date };
@@ -60,6 +67,13 @@ export function useDashboardPeriod(includeExpirationWindow = false) {
     expirationWindowDays,
     params,
   };
+}
+
+const DATE_INPUT = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidRange(start: string, end: string): boolean {
+  // ISO dates compare correctly as strings.
+  return DATE_INPUT.test(start) && DATE_INPUT.test(end) && start <= end;
 }
 
 function parseDateInput(value: string): Date {

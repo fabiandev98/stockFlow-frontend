@@ -100,27 +100,34 @@ async function handleDelete(
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchRoles"
-    data-key="roles"
-    :empty-message="t('roles.no_roles')"
-  >
-    <!-- Actions column -->
-    <template #action-cell="{ row, refresh }">
-      <div class="flex gap-2">
-        <template v-if="roleCan(row.original.hierarchy)">
-          <ButtonDelete
-            v-if="userCan(PERMISSION.ROLES_DELETE)"
-            :loading="isDeleting"
-            @click="handleDelete(row.original, refresh)"
-          />
-          <ButtonUpdate
-            v-if="userCan(PERMISSION.ROLES_UPDATE)"
-            :route="lp('/roles/edit-' + row.original.id)"
-          />
-        </template>
-      </div>
-    </template>
-  </SharedLazyLoadedDatatable>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.roles.index.title')"
+      :description="$t('pages.roles.index.description')"
+      :actions="[{ label: $t('pages.roles.create.title'), to: '/roles/create', permission: PERMISSION.ROLES_CREATE }]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchRoles"
+      data-key="roles"
+      :empty-message="t('roles.no_roles')"
+    >
+      <!-- Actions column -->
+      <template #action-cell="{ row, refresh }">
+        <div class="flex gap-2">
+          <template v-if="roleCan(row.original.hierarchy)">
+            <ButtonDelete
+              v-if="userCan(PERMISSION.ROLES_DELETE)"
+              :loading="isDeleting"
+              @click="handleDelete(row.original, refresh)"
+            />
+            <ButtonUpdate
+              v-if="userCan(PERMISSION.ROLES_UPDATE)"
+              :route="lp('/roles/edit-' + row.original.id)"
+            />
+          </template>
+        </div>
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>

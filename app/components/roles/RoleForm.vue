@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { z } from "zod";
-import { FetchError } from "ofetch";
 import type { FormSubmitEvent } from "#ui/types";
 import type { Role, NewRole } from "~/types/role";
 import { useRoleModule } from "~/composables/useRoleModule";
-import { computed, reactive, ref, useI18n, useToast } from "#imports";
+import {
+  computed,
+  reactive,
+  ref,
+  useI18n,
+  useToast,
+  useUnsavedChanges,
+  watch,
+} from "#imports";
 import { PERMISSION, type Permission } from "~/constants/permissions";
+import { apiErrorMessage } from "~/utils/api-errors";
+import { focusFirstError } from "~/utils/form-errors";
 import RoleFormHierarchy from "./RoleFormHierarchy.vue";
 import RoleFormPermissions from "./RoleFormPermissions.vue";
 
@@ -25,12 +34,12 @@ const { t } = useI18n();
 const isUpdating = computed<boolean>(() => !!props.role);
 
 const schema = z.object({
-  name: z.string().min(3),
+  name: z.string().trim().min(3, t("roles.form.validation.name")),
   description: z.string().nullable(),
   permissions: z
     .array(z.enum(Object.values(PERMISSION) as [Permission, ...Permission[]]))
     .min(1, t("roles.select_permissions_min_len")),
-  hierarchy: z.number().min(1),
+  hierarchy: z.number().min(1, t("roles.form.validation.hierarchy")),
 });
 
 type Schema = z.output<typeof schema>;
@@ -44,12 +53,23 @@ const state = reactive<Schema>({
 
 const isSubmitting = ref<boolean>(false);
 
+const { markSaved } = useUnsavedChanges(state);
+
+// A new role gets its default place once the hierarchy loads: that is not a change.
+const stopWatchingDefault = watch(
+  () => state.hierarchy,
+  (_hierarchy, previous) => {
+    if (previous === -1) markSaved();
+    stopWatchingDefault();
+  }
+);
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   isSubmitting.value = true;
 
   try {
     const payload: NewRole = {
-      name: event.data.name,
+      name: event.data.name.trim(),
       description: event.data.description ?? "",
       permissions: event.data.permissions,
       hierarchy: event.data.hierarchy,
@@ -69,32 +89,14 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       color: "success",
     });
 
+    markSaved();
     emit("success", result);
-
-    if (!isUpdating.value) {
-      Object.assign(state, {
-        name: "",
-        description: null,
-        permissions: [],
-        hierarchy: -1,
-      });
-    }
   } catch (error: unknown) {
-    if (error instanceof FetchError) {
-      toast.add({
-        title: t("common.generic_error_title"),
-        description: t("forms.generic_error", {
-          context: error.statusCode,
-        }),
-        color: "error",
-      });
-    } else {
-      toast.add({
-        title: t("common.generic_error_title"),
-        description: t("forms.generic_unknown_error"),
-        color: "error",
-      });
-    }
+    toast.add({
+      title: t("common.save_failed"),
+      description: apiErrorMessage(error, t),
+      color: "error",
+    });
   } finally {
     isSubmitting.value = false;
   }
@@ -102,37 +104,53 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" @submit="onSubmit">
-    <UFormField :label="$t('roles.name')" name="name" class="mb-4" required>
-      <UInput v-model="state.name" class="w-full" />
-    </UFormField>
-
-    <UFormField
-      :label="$t('roles.description')"
-      name="description"
-      class="mb-4"
+  <!-- "relative" keeps the hidden inputs of checkboxes inside the scroll area. -->
+  <UForm
+    :schema="schema"
+    :state="state"
+    class="relative space-y-6"
+    @submit="onSubmit"
+    @error="focusFirstError"
+  >
+    <SharedFormSection
+      :title="$t('roles.form.sections.basics')"
+      :description="$t('roles.form.sections.basics_help')"
+      class="max-w-4xl"
     >
-      <UTextarea v-model="state.description" class="w-full" />
-    </UFormField>
+      <UFormField :label="$t('roles.name')" name="name" required>
+        <UInput v-model="state.name" class="w-full" />
+      </UFormField>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-6">
-      <div class="md:col-span-8">
+      <UFormField :label="$t('roles.description')" name="description">
+        <UTextarea v-model="state.description" :rows="2" class="w-full" />
+      </UFormField>
+    </SharedFormSection>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <SharedFormSection
+        :title="$t('roles.form.sections.permissions')"
+        :description="$t('roles.form.sections.permissions_help')"
+        class="lg:col-span-8"
+      >
         <RoleFormPermissions v-model="state.permissions" name="permissions" />
-      </div>
+      </SharedFormSection>
 
-      <div class="md:col-span-4">
-        <UFormField
-          :label="$t('roles.select_hierarchy')"
-          name="hierarchy"
-          required
-        >
+      <SharedFormSection
+        :title="$t('roles.form.sections.hierarchy')"
+        :description="$t('roles.form.sections.hierarchy_help')"
+        class="lg:col-span-4"
+      >
+        <UFormField name="hierarchy">
           <RoleFormHierarchy v-model="state.hierarchy" :updating="isUpdating" />
         </UFormField>
-      </div>
+      </SharedFormSection>
     </div>
 
-    <UButton type="submit" :loading="isSubmitting" class="mt-6">
-      {{ $t("common.submit") }}
-    </UButton>
+    <SharedFormActions
+      :submit-label="isUpdating ? $t('common.save_changes') : $t('roles.form.create')"
+      :loading="isSubmitting"
+      cancel-to="/roles"
+      :cancel-permission="PERMISSION.ROLES_READ"
+    />
   </UForm>
 </template>

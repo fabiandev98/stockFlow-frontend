@@ -3,7 +3,6 @@ import {
   definePageMeta,
   useI18n,
   useInventoryModule,
-  useLocalePath,
 } from "#imports";
 import type { TableColumn } from "@nuxt/ui";
 import SharedLazyLoadedDatatable from "~/components/shared/SharedLazyLoadedDatatable.vue";
@@ -17,7 +16,6 @@ definePageMeta({
 });
 
 const { t } = useI18n();
-const lp = useLocalePath();
 const { fetchStockMovements } = useInventoryModule();
 
 const columns: TableColumn<StockMovement>[] = [
@@ -38,42 +36,45 @@ function quantity(value: string | number | null | undefined, unit?: string): str
 </script>
 
 <template>
-  <SharedLazyLoadedDatatable
-    :columns="columns"
-    :fetch-function="fetchStockMovements"
-    data-key="stock-movements"
-    :empty-message="t('inventory.no_movements')"
-    global-filter-enabled
-  >
-    <template #header>
-      <div class="flex gap-2">
-        <UButton icon="i-lucide-scissors" color="neutral" variant="soft" :to="lp('/inventory/process-material')">{{ $t("inventory.process_material") }}</UButton>
-        <UButton icon="i-lucide-plus" color="primary" :to="lp('/inventory/movements/create')">{{ $t("inventory.new_movement") }}</UButton>
-      </div>
-    </template>
+  <div>
+    <SharedPageHeader
+      :title="$t('pages.inventory.movements.title')"
+      :description="$t('pages.inventory.movements.description')"
+      :actions="[
+        { label: $t('pages.inventory.process_material.title'), to: '/inventory/process-material', permission: PERMISSION.STOCK_MOVEMENTS_CREATE, icon: 'i-lucide-scissors', secondary: true },
+        { label: $t('pages.inventory.movements_create.title'), to: '/inventory/movements/create', permission: PERMISSION.STOCK_MOVEMENTS_CREATE },
+      ]"
+    />
+    <SharedLazyLoadedDatatable
+      :columns="columns"
+      :fetch-function="fetchStockMovements"
+      data-key="stock-movements"
+      :empty-message="t('inventory.no_movements')"
+      global-filter-enabled
+    >
+      <template #material-cell="{ row }">
+        {{ row.original.material?.name ?? `#${row.original.material_id}` }}
+      </template>
 
-    <template #material-cell="{ row }">
-      {{ row.original.material?.name ?? `#${row.original.material_id}` }}
-    </template>
+      <template #batch-cell="{ row }">
+        #{{ row.original.stock_batch_id }}
+      </template>
 
-    <template #batch-cell="{ row }">
-      #{{ row.original.stock_batch_id }}
-    </template>
+      <template #type-cell="{ row }">
+        {{ $t(`inventory.movement_types.${row.original.type}`) }}
+      </template>
 
-    <template #type-cell="{ row }">
-      {{ $t(`inventory.movement_types.${row.original.type}`) }}
-    </template>
+      <template #quantity-cell="{ row }">
+        {{ quantity(row.original.quantity, row.original.material?.unit) }}
+      </template>
 
-    <template #quantity-cell="{ row }">
-      {{ quantity(row.original.quantity, row.original.material?.unit) }}
-    </template>
+      <template #user-cell="{ row }">
+        {{ row.original.user?.name ?? "-" }}
+      </template>
 
-    <template #user-cell="{ row }">
-      {{ row.original.user?.name ?? "-" }}
-    </template>
-
-    <template #movement_date-cell="{ row }">
-      {{ formatDisplayDate(row.original.movement_date) }}
-    </template>
-  </SharedLazyLoadedDatatable>
+      <template #movement_date-cell="{ row }">
+        {{ formatDisplayDate(row.original.movement_date) }}
+      </template>
+    </SharedLazyLoadedDatatable>
+  </div>
 </template>
